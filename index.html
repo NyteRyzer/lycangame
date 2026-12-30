@@ -746,7 +746,7 @@ class Proj {
     if (this.kind === 'hawk') { for (let i = 0; i < 6; i++) particle({ x: this.x, y: this.y, vx: rnd(-2, 2), vy: rnd(-2, 1), g: 0.08, life: 40, max: 40, size: 5, col: '#6a4a2e', kind: 'feather', vr: rnd(-0.2, 0.2) }); }
   }
 }
-const SOLID_PROJ = new Set(['brick', 'cat', 'bottle', 'wave']);
+const SOLID_PROJ = new Set(['brick', 'cat', 'bottle', 'wave', 'npcfire']);
 
 function updateProjectiles() {
   for (const p of G.projs) {
@@ -823,76 +823,118 @@ function pushApart(a, b) {
 }
 
 // =====================================================================
-//  SURVIVAL: waves of street goons (Renegade brawler sprites, sprites/goons)
+//  SURVIVAL: an original cast of park troublemakers, built from the supplied asset packs
+//  (sprites/goons and sprites/npc, made by tools/build_assets.py)
 // =====================================================================
-const GOON_ANIMS = { idle: { row: 0, n: 4 }, walk: { row: 1, n: 4 }, punch: { row: 2, n: 2 }, kick: { row: 3, n: 2 }, hurt: { row: 4, n: 1 }, ko: { row: 5, n: 1 }, down: { row: 6, n: 1 }, getup: { row: 7, n: 1 } };
-const GOON_IMG = {};
-for (const k of ['sms', 'nes']) { const img = new Image(); img.onload = () => { GOON_IMG[k] = img; }; img.src = `sprites/goons/${k}.png`; }
-const GOON_LINES = ["This is our park now!", "Who's the guy with the smokes?", "Get 'em, boys!", "Nice glasses, nerd.", "You owe us money, bud.", "Hand over the dope!"];
-const GOON_HIT = ['Oof!', 'My ribs!', 'Ow!', 'Not cool, man!'];
-class Goon {
-  constructor(x, wave) {
-    this.kind = Math.random() < 0.5 ? 'sms' : 'nes';
-    const hp = 16 + wave * 4;
-    this.def = { id: 'goon', name: 'PARK GOON', hp, pow: 1 + wave * 0.04 };
-    this.x = x; this.y = FLOOR; this.vx = 0; this.vy = 0; this.facing = x < W / 2 ? 1 : -1;
+// anims: name -> [row, frames, ticks per frame]. attacks: hits lists the attack ticks that can land.
+const NPC_TYPES = {
+  goon: { name: 'STREET GOON', sheets: ['goons/sms', 'goons/nes'], cell: 32, foot: 32, scale: 5.2, h: 150, hp: 16, hpWave: 4, spd: [1.4, 2.1], reach: [64, 86], score: 100,
+    anims: { idle: [0, 4, 12], walk: [1, 4, 8], punch: [2, 2], kick: [3, 2], hurt: [4, 1], ko: [5, 1], down: [6, 1], getup: [7, 1] },
+    attacks: [{ anim: 'punch', dur: 26, hits: [12], dmg: 5, reach: 88, kb: 3.5, hy: 120, w: 6 }, { anim: 'kick', dur: 32, hits: [16], dmg: 7, reach: 104, kb: 5, hy: 80, w: 4 }],
+    lines: ['This is our park now!', "Who's the guy with the smokes?", "Get 'em, boys!", 'Nice glasses, nerd.', 'You owe us money, bud.'], hitLines: ['Oof!', 'My ribs!', 'Not cool, man!'] },
+  hotshot: { name: 'HOTSHOT', sheets: ['npc/hotshot'], cell: 64, foot: 57, scale: 3.4, h: 160, hp: 14, hpWave: 3, spd: [2.6, 3.2], reach: [70, 92], score: 150,
+    anims: { idle: [0, 4, 10], walk: [1, 6, 5], punch: [2, 2], kick: [3, 2], hurt: [4, 1], ko: [5, 1], down: [6, 1], getup: [7, 1] },
+    attacks: [{ anim: 'punch', dur: 16, hits: [7], dmg: 4, reach: 86, kb: 2.5, hy: 120, w: 5, chain: 3 }, { anim: 'kick', dur: 26, hits: [12], dmg: 7, reach: 108, kb: 6, hy: 100, w: 3, lunge: 6 }],
+    lines: ['Too slow, old man!', 'Watch the hair!', 'I train every day, bud.', 'Hiyaaa!'], hitLines: ['Lucky shot!', 'Ow, the hair!'] },
+  bouncer: { name: 'BOUNCER', sheets: ['npc/bouncer'], cell: 128, foot: 128, scale: 2.5, h: 180, hp: 44, hpWave: 6, spd: [0.9, 1.2], reach: [72, 86], score: 250, armor: 8,
+    anims: { idle: [0, 20, 4], walk: [1, 18, 3], punch: [2, 24], kick: [3, 21], hurt: [4, 6, 3], ko: [5, 24, 3], getup: [6, 10, 3] },
+    attacks: [{ anim: 'punch', dur: 60, hits: [10, 22, 34, 46], dmg: 4, reach: 94, kb: 2, lastKb: 8, hy: 120, w: 5 }, { anim: 'kick', dur: 48, hits: [24], dmg: 11, reach: 114, kb: 9, kd: true, hy: 110, w: 3 }],
+    lines: ["You're not on the list.", 'Party\'s over, pal.', 'I eat guys like you for breakfast.'], hitLines: ['Is that it?', 'Cute.'] },
+  cloud: { name: 'STORM CLOUD', sheets: ['npc/cloud'], cell: 112, foot: 52, scale: 2.2, flying: true, hp: 12, hpWave: 2, spd: [1.1, 1.4], score: 200,
+    anims: { idle: [0, 4, 8], zap: [1, 12, 4], rainA: [2, 5, 6], rain: [3, 4, 6], rainB: [4, 5, 6], hurt: [5, 5, 3], ko: [6, 6, 6] },
+    lines: ['*rumble*', '*crackle*'], hitLines: ['*fzzt*'] },
+  spirit: { name: 'SWAMP SPIRIT', sheets: ['npc/spirit'], cell: 112, foot: 106, scale: 2.1, flying: true, boss: true, hp: 150, hpWave: 10, spd: [0.9, 0.9], score: 2000,
+    anims: { idle: [0, 14, 5], pillar: [1, 14, 4], throw: [2, 14, 4], hurt: [3, 7, 3], ko: [4, 9, 6] },
+    lines: ['WHO WOKE ME FROM THE SWAMP?', 'THIS PARK IS MINE.'], hitLines: ['GRRRAAH!'] },
+};
+const NPC_IMG = {};
+for (const t of Object.values(NPC_TYPES)) for (const s of t.sheets) if (!(s in NPC_IMG)) { NPC_IMG[s] = null; const img = new Image(); img.onload = () => { NPC_IMG[s] = img; }; img.src = `sprites/${s}.png`; }
+class Npc {
+  constructor(type, x, wave) {
+    const T = this.T = NPC_TYPES[type];
+    this.type = type; this.sheet = pick(T.sheets); this.wave = wave;
+    const hp = T.hp + wave * T.hpWave;
+    this.def = { id: type, name: T.name, hp, pow: 1 + wave * 0.04 };
+    this.x = x; this.vx = 0; this.vy = 0; this.facing = x < W / 2 ? 1 : -1;
+    this.y = T.boss ? FLOOR - 16 : T.flying ? FLOOR - 225 : FLOOR; this.homeY = this.y;
     this.hp = hp; this.state = 'walk'; this.t = 0; this.stun = 0; this.inv = 20; this.side = 1; this.meter = 0; this.combo = 0; this.wins = 0;
-    this.atk = null; this.cool = rnd(40, 90); this.flash = 0; this.dizzy = 0; this.speech = null; this.anim = Math.floor(rnd(0, 40));
-    this.spd = rnd(1.4, 2.1) + wave * 0.07; this.reach = rnd(64, 86); this.wave = wave; this.dead = false; this.fade = 0; this.entered = false;
-    if (Math.random() < 0.35) this.say(pick(GOON_LINES), 80);
+    this.atk = null; this.cool = T.boss ? 90 : rnd(40, 90); this.flash = 0; this.dizzy = 0; this.speech = null; this.anim = Math.floor(rnd(0, 40));
+    this.spd = rnd(T.spd[0], T.spd[1]) + (T.flying ? 0 : wave * 0.07); this.reach = T.reach ? rnd(T.reach[0], T.reach[1]) : 0;
+    this.dead = false; this.fade = 0; this.entered = !!T.flying;
+    if (T.boss || Math.random() < 0.35) this.say(pick(T.lines), 90);
   }
   say(text, t = 70) { this.speech = { text, t, max: t }; }
-  hittable() { return !this.dead && this.inv <= 0 && this.state !== 'ko' && this.state !== 'down' && this.state !== 'getup'; }
-  hurt() { return { x: this.x - 24, y: this.y - 150, w: 48, h: 150 }; }
+  hittable() { return !this.dead && this.inv <= 0 && this.state !== 'ko' && this.state !== 'down' && this.state !== 'getup' && this.state !== 'leave'; }
+  hurt() {
+    if (this.T.boss) return { x: this.x - 52, y: this.y - 200, w: 104, h: 196 };
+    if (this.T.flying) return { x: this.x - 48, y: this.y - 42, w: 96, h: 84 };
+    return { x: this.x - 24, y: this.y - this.T.h, w: 48, h: this.T.h };
+  }
   receive(h, att) {
     if (this.state === 'ko') return 'none';
-    const d = h.dir || (att ? (Math.sign(this.x - att.x) || 1) : 1);
+    const T = this.T, d = h.dir || (att ? (Math.sign(this.x - att.x) || 1) : 1);
     const dmg = h.dmg * (att && att.def ? att.def.pow : 1);
-    this.hp -= dmg; this.flash = 8; this.sq = 0.8;
+    this.hp -= dmg; this.flash = 8;
     if (att && att !== this && att.meter !== undefined) att.meter = Math.min(100, att.meter + dmg * 1.6);
     if (this.hp <= 0) {
-      this.hp = 0; this.state = 'ko'; this.vy = -9; this.vx = d * 7; this.t = 0;
-      G.surv.kos++; G.surv.score += 100 * this.wave; pop(this.x, this.y - 170, pick(['K.O.!', 'GOODNIGHT!', 'DECENT!', 'BYE, BUD!']), '#ffe14d', 28);
+      this.hp = 0; this.state = 'ko'; this.t = 0; this.atk = null;
+      if (!T.flying) { this.vy = -9; this.vx = d * 7; }
+      G.surv.kos++; G.surv.score += T.score * Math.max(1, this.wave);
+      pop(this.x, this.y - (T.flying && !T.boss ? 60 : 180), T.boss ? 'BOSS DOWN!' : pick(['K.O.!', 'GOODNIGHT!', 'DECENT!', 'BYE, BUD!']), '#ffe14d', T.boss ? 40 : 28);
+      if (T.boss) { G.shake = 18; addFX('hit', this.x, this.y - 110, 8, { rate: 4 }); Snd.play('boom'); }
       return 'hit';
     }
-    if (h.kd || dmg >= 11) { this.state = 'down'; this.vy = -6; this.vx = d * (h.kb || 6) * 0.8; this.stun = 50; }
-    else { this.state = 'hurt'; this.stun = h.hs || 14; this.vx = d * (h.kb || 3); }
-    if (Math.random() < 0.15) this.say(pick(GOON_HIT), 40);
+    if (Math.random() < 0.15) this.say(pick(T.hitLines), 40);
+    if (T.boss) { if (dmg >= 10 && !this.atk) { this.state = 'hurt'; this.t = 0; this.stun = 14; } return 'hit'; }
+    if (T.armor && dmg < T.armor && !h.kd) return 'hit'; // bouncers shrug off light hits
+    this.atk = null;
+    if (T.flying) { this.state = 'hurt'; this.t = 0; this.stun = 16; this.vx = d * 2; return 'hit'; }
+    if (h.kd || dmg >= 11) { this.state = 'down'; this.t = 0; this.vy = -6; this.vx = d * (h.kb || 6) * 0.8; this.stun = 50; }
+    else { this.state = 'hurt'; this.t = 0; this.stun = h.hs || 14; this.vx = d * (h.kb || 3); }
     return 'hit';
+  }
+  strike(p, a, last) { // one landing check for a melee hit
+    const dx = p.x - this.x;
+    Snd.play('whoosh');
+    if (!p.hittable() || Math.abs(dx) > a.reach || Math.sign(dx || 1) !== this.facing || Math.abs(p.y - this.y) > 90) return;
+    const r = p.receive({ dmg: a.dmg, kb: last && a.lastKb ? a.lastKb : a.kb, hs: 14, bs: 9, kd: a.kd && last }, this);
+    const hx = p.x - this.facing * 12, hy = this.y - a.hy;
+    if (r === 'hit') { spark(hx, hy, '#ffd34d', a.dmg >= 9 ? 14 : 7); Snd.play(a.dmg >= 9 ? 'heavy' : 'hit'); G.shake = Math.max(G.shake, a.dmg >= 9 ? 7 : 3); G.hitstop = 3; }
+    else if (r === 'block') { spark(hx, hy, '#8fd3ff', 6); Snd.play('block'); }
   }
   update(p) {
     this.anim++; this.t++;
     if (this.inv > 0) this.inv--; if (this.flash > 0) this.flash--; if (this.dizzy > 0) this.dizzy--;
     if (this.speech && --this.speech.t <= 0) this.speech = null;
-    if (this.state === 'hitstun') this.state = 'hurt'; // Julian's rush holds goons in place this way
-    const dx = p.x - this.x, dist = Math.abs(dx);
+    if (this.state === 'hitstun') this.state = 'hurt'; // Julian's rush holds enemies in place this way
+    if (this.T.boss) this.updSpirit(p); else if (this.T.flying) this.updCloud(p); else this.updBrawler(p);
+  }
+  updBrawler(p) {
+    const T = this.T, dx = p.x - this.x, dist = Math.abs(dx);
     switch (this.state) {
-      case 'walk': case 'idle': {
+      case 'walk': case 'idle':
         this.facing = dx >= 0 ? 1 : -1;
         if (p.state === 'ko' || G.surv.over) { this.vx = 0; this.state = 'idle'; break; }
-        if (--this.cool <= 0 && dist < this.reach + 14 && Math.abs(p.y - this.y) < 80) {
-          this.state = 'attack'; this.atkKind = Math.random() < 0.6 ? 'punch' : 'kick'; this.t = 0; this.vx = 0; this.hitDone = false; break;
+        if (--this.cool <= 0 && dist < this.reach + 16 && Math.abs(p.y - this.y) < 80) {
+          const total = T.attacks.reduce((s, a) => s + a.w, 0); let r = rnd(0, total);
+          this.atk = T.attacks.find(a => (r -= a.w) < 0) || T.attacks[0]; this.chain = this.atk.chain || 1;
+          this.state = 'attack'; this.t = 0; this.vx = 0; break;
         }
         if (dist > this.reach) { this.vx = this.facing * this.spd * (this.dizzy ? 0.5 : 1); this.state = 'walk'; }
         else { this.vx = 0; this.state = 'idle'; }
         break;
-      }
       case 'attack': {
-        const kick = this.atkKind === 'kick', act = kick ? 16 : 12, dur = kick ? 32 : 26;
-        if (this.t === act && !this.hitDone) {
-          this.hitDone = true; Snd.play('whoosh');
-          if (p.hittable() && dist < (kick ? 104 : 88) && Math.sign(dx || 1) === this.facing && Math.abs(p.y - this.y) < 90) {
-            const r = p.receive({ dmg: kick ? 7 : 5, kb: kick ? 5 : 3.5, hs: 14, bs: 9 }, this);
-            const hx = p.x - this.facing * 12, hy = this.y - (kick ? 80 : 120);
-            if (r === 'hit') { spark(hx, hy, '#ffd34d', kick ? 10 : 6); Snd.play('hit'); G.shake = Math.max(G.shake, 3); G.hitstop = 3; }
-            else if (r === 'block') { spark(hx, hy, '#8fd3ff', 6); Snd.play('block'); }
-          }
+        const a = this.atk;
+        this.vx = a.lunge && this.t < a.dur / 2 ? this.facing * a.lunge : this.vx * 0.7;
+        a.hits.forEach((h, i) => { if (this.t === h) this.strike(p, a, i === a.hits.length - 1); });
+        if (this.t >= a.dur) {
+          if (--this.chain > 0 && Math.abs(p.x - this.x) < a.reach + 10) { this.t = 0; break; }
+          this.state = 'idle'; this.atk = null; this.cool = Math.max(22, rnd(45, 100) - this.wave * 4);
         }
-        if (this.t >= dur) { this.state = 'idle'; this.cool = Math.max(22, rnd(45, 100) - this.wave * 4); }
         break;
       }
       case 'hurt': this.vx *= 0.85; if (--this.stun <= 0) this.state = 'idle'; break;
-      case 'down': this.vx *= 0.9; if (this.y >= FLOOR && --this.stun <= 0) { this.state = 'getup'; this.stun = 16; } break;
+      case 'down': this.vx *= 0.9; if (this.y >= FLOOR && --this.stun <= 0) { this.state = 'getup'; this.t = 0; this.stun = T.anims.getup[1] * (T.anims.getup[2] || 16); } break;
       case 'getup': if (--this.stun <= 0) { this.state = 'idle'; this.inv = 18; } break;
       case 'ko': this.vx *= 0.93; if (this.y >= FLOOR && ++this.fade > 70) this.dead = true; break;
     }
@@ -900,6 +942,113 @@ class Goon {
     if (this.y < FLOOR || this.vy < 0) { this.vy += 0.8; this.y += this.vy; if (this.y >= FLOOR) { this.y = FLOOR; this.vy = 0; dust(this.x, FLOOR); if (this.state !== 'attack') Snd.play('thud'); } }
     if (this.entered) this.x = clamp(this.x, 30, W - 30); else if (this.x > 40 && this.x < W - 40) this.entered = true;
   }
+  // floats over the player, then calls lightning or rain down on them
+  updCloud(p) {
+    const dx = p.x - this.x;
+    this.y = this.homeY + Math.sin(this.anim * 0.05) * 10;
+    switch (this.state) {
+      case 'walk': case 'idle':
+        this.state = 'idle';
+        this.x += clamp(dx, -this.spd, this.spd);
+        if (this.storms >= 4) { this.state = 'leave'; break; } // a cloud only hangs around for four storms
+        if (--this.cool <= 0 && Math.abs(dx) < 140 && !G.surv.over && p.state !== 'ko') { this.state = Math.random() < 0.6 ? 'zap' : 'rain'; this.t = 0; this.storms = (this.storms || 0) + 1; }
+        break;
+      case 'zap':
+        if (this.t < 18) this.x += clamp(dx, -0.8, 0.8);
+        if (this.t === 24) {
+          Snd.play('boom'); G.shake = Math.max(G.shake, 6); addFX('pop', this.x, FLOOR - 30, 5);
+          if (p.hittable() && Math.abs(p.x - this.x) < 56) { const r = p.receive({ dmg: 9, kb: 4, hs: 18, bs: 10, kd: true, dir: Math.sign(dx) || 1 }, this); if (r === 'hit') spark(p.x, p.y - 100, '#ffd34d', 12); }
+        }
+        if (this.t >= 48) { this.state = 'idle'; this.cool = rnd(110, 180); }
+        break;
+      case 'rain':
+        if (this.t > 30 && this.t < 100 && this.t % 10 === 0 && p.hittable() && Math.abs(p.x - this.x) < 52) p.receive({ dmg: 1.5, kb: 0.5, hs: 6, bs: 4, dir: Math.sign(dx) || 1 }, this);
+        if (this.t >= 130) { this.state = 'idle'; this.cool = rnd(110, 180); }
+        break;
+      case 'hurt': this.x += this.vx; this.vx *= 0.9; if (--this.stun <= 0) this.state = 'idle'; break;
+      case 'ko': if (++this.fade > 40) this.dead = true; break;
+      case 'leave': this.homeY -= 3; if (this.y < -80) this.dead = true; return;
+    }
+    this.x = clamp(this.x, 50, W - 50);
+  }
+  // the boss hovers at a distance, hurls fireballs, and erupts in flame when you get close
+  updSpirit(p) {
+    const dx = p.x - this.x, dist = Math.abs(dx);
+    this.y = this.homeY + Math.sin(this.anim * 0.04) * 8;
+    this.facing = dx >= 0 ? 1 : -1;
+    switch (this.state) {
+      case 'walk': case 'idle': {
+        this.state = 'idle';
+        const want = clamp(p.x - this.facing * 260, 90, W - 90);
+        this.x += clamp(want - this.x, -this.spd, this.spd);
+        if (--this.cool <= 0 && !G.surv.over && p.state !== 'ko') { this.state = dist < 160 ? 'pillar' : 'throw'; this.t = 0; }
+        break;
+      }
+      case 'pillar':
+        if (this.t >= 20 && this.t <= 32 && this.t % 6 === 2) { addFX('hit', this.x + rnd(-60, 60), FLOOR - rnd(40, 140), 3.5); Snd.play('boom'); }
+        if (this.t === 26 && p.hittable() && dist < 160) { const r = p.receive({ dmg: 11, kb: 9, hs: 20, bs: 12, kd: true }, this); if (r === 'hit') { spark(p.x, p.y - 100, '#ff8a3d', 14); G.shake = 10; } }
+        if (this.t >= 56) { this.state = 'idle'; this.cool = rnd(60, 100); }
+        break;
+      case 'throw': {
+        const shots = this.wave >= 10 ? [24, 36] : [24];
+        if (shots.includes(this.t)) {
+          G.projs.push(new Proj({ owner: this, kind: 'npcfire', dir: this.facing, x: this.x + this.facing * 50, y: FLOOR - (this.t === 24 ? 110 : 50), vx: this.facing * 7.5, w: 56, h: 34, dmg: 9, kb: 6, hs: 18, bs: 10, life: 200 }));
+          Snd.play('whoosh');
+        }
+        if (this.t >= 56) { this.state = 'idle'; this.cool = rnd(60, 110); }
+        break;
+      }
+      case 'hurt': if (--this.stun <= 0) this.state = 'idle'; break;
+      case 'ko': if (++this.fade > 60) this.dead = true; break;
+    }
+  }
+  frame() { // [animation, frame]
+    const T = this.T, A = T.anims, st = this.state, seq = (name, rate) => [name, Math.min(A[name][1] - 1, Math.floor(this.t / (rate || A[name][2] || 6)))];
+    if (T.boss) {
+      if (st === 'pillar' || st === 'throw') return [st, Math.min(13, Math.floor(this.t / 4))];
+      if (st === 'hurt') return seq('hurt'); if (st === 'ko') return seq('ko');
+      return ['idle', Math.floor(this.anim / 5)];
+    }
+    if (T.flying) {
+      if (st === 'zap') return ['zap', Math.min(11, Math.floor(this.t / 4))];
+      if (st === 'rain') return this.t < 30 ? ['rainA', Math.floor(this.t / 6)] : this.t < 100 ? ['rain', Math.floor(this.t / 6) % 4] : ['rainB', Math.min(4, Math.floor((this.t - 100) / 6))];
+      if (st === 'hurt') return seq('hurt'); if (st === 'ko') return seq('ko');
+      return ['idle', Math.floor(this.anim / 8)];
+    }
+    switch (st) {
+      case 'walk': return ['walk', Math.floor(this.anim / A.walk[2])];
+      case 'attack': { const a = this.atk, n = A[a.anim][1]; return [a.anim, Math.min(n - 1, Math.floor(this.t / a.dur * n))]; }
+      case 'hurt': return seq('hurt');
+      case 'down': case 'ko':
+        if (A.down) return [this.y < FLOOR ? 'ko' : 'down', 0];
+        return seq('ko', 2);
+      case 'getup': return seq('getup');
+    }
+    return ['idle', Math.floor(this.anim / A.idle[2])];
+  }
+}
+function drawNPC(g) {
+  const T = g.T, img = NPC_IMG[g.sheet]; if (!img) return;
+  const [anim, fr] = g.frame(), A = T.anims[anim], cell = T.cell;
+  // lightning and rain reach the ground from the cloud
+  if (g.type === 'cloud' && g.state === 'zap' && g.t >= 20 && g.t <= 30) {
+    c.save(); c.strokeStyle = '#eafcff'; c.lineWidth = 5; c.shadowColor = '#7ee0ff'; c.shadowBlur = 18; c.beginPath(); c.moveTo(g.x, g.y + 20);
+    for (let yy = g.y + 50; yy < FLOOR; yy += 34) c.lineTo(g.x + rnd(-22, 22), yy); c.lineTo(g.x, FLOOR); c.stroke(); c.restore();
+  }
+  if (g.type === 'cloud' && g.state === 'rain' && g.t > 30 && g.t < 100) {
+    c.save(); c.strokeStyle = 'rgba(190,230,140,0.7)'; c.lineWidth = 2;
+    for (let i = 0; i < 16; i++) { const rx = g.x + ((i * 37 + g.t * 3) % 100) - 50, ry = g.y + 40 + ((i * 53 + g.t * 9) % (FLOOR - g.y - 40)); c.beginPath(); c.moveTo(rx, ry); c.lineTo(rx - 2, ry + 18); c.stroke(); }
+    c.restore();
+  }
+  c.save(); c.translate(g.x, g.y);
+  const lift = Math.max(0, FLOOR - g.y), s = T.flying ? 0.6 : 1;
+  c.fillStyle = 'rgba(0,0,0,0.35)'; c.beginPath(); c.ellipse(0, lift, (T.boss ? 70 : 40) * s, 8 * s, 0, 0, Math.PI * 2); c.fill();
+  if (g.state === 'ko' && g.fade > 30 && g.fade % 6 < 3) c.globalAlpha = 0.35;
+  c.scale((T.flying ? 1 : g.facing) * T.scale, T.scale); c.imageSmoothingEnabled = false;
+  const sx = (fr % A[1]) * cell, sy = A[0] * cell;
+  c.drawImage(img, sx, sy, cell, cell, -cell / 2, -T.foot, cell, cell);
+  if (g.flash > 0 && g.flash % 4 < 2) { c.globalCompositeOperation = 'lighter'; c.globalAlpha = 0.6; c.drawImage(img, sx, sy, cell, cell, -cell / 2, -T.foot, cell, cell); }
+  c.restore();
 }
 function survivalBest() { try { return +localStorage.getItem('sunnyvale.survival.best') || 0; } catch (e) { return 0; } }
 function startSurvival(def) {
@@ -910,9 +1059,22 @@ function startSurvival(def) {
   G.phase = 'fight'; G.phaseT = 0; G.freeze = null; G.slow = 0; G.hitstop = 0; G.banner = null;
   G.surv = { def, wave: 0, kos: 0, score: 0, goons: [], toSpawn: 0, spawnT: 0, breakT: 60, over: false, overT: 0, best: survivalBest() };
 }
+function npcForWave(w) {
+  const r = Math.random(), clouds = G.surv.goons.filter(g => g.type === 'cloud' && g.state !== 'ko').length;
+  if (w >= 3 && r < 0.12 && clouds === 0) return 'cloud';
+  if (w >= 4 && r < 0.32) return 'bouncer';
+  if (w >= 2 && r < 0.58) return 'hotshot';
+  return 'goon';
+}
 function nextWave() {
   const S = G.surv; S.wave++;
   S.toSpawn = 3 + S.wave * 2; S.spawnT = 30;
+  if (S.wave % 5 === 0) {
+    S.goons.push(new Npc('spirit', Math.random() < 0.5 ? 120 : W - 120, S.wave)); S.toSpawn = Math.ceil(S.toSpawn / 2);
+    G.shake = 14; Snd.play('boom');
+    banner('BOSS: SWAMP SPIRIT', 'Something crawled out of the swamp behind the park.', 110, '#ff6ad5');
+    return;
+  }
   banner(`WAVE ${S.wave}`, pick(['Here come the goons.', 'They brought friends.', 'Smokes, let\'s go.', 'Somebody call Randy.', 'Worst case Ontario.']), 70);
   Snd.play('bell');
 }
@@ -948,17 +1110,18 @@ function updSurvival() {
       for (const c2 of G.clicks) { if (inRect(c2, SURV_BTNS[0])) return startSurvival(S.def); if (inRect(c2, SURV_BTNS[1])) return toTitle(); }
     }
   }
-  const alive = S.goons.filter(g => !g.dead && g.state !== 'ko');
+  const alive = S.goons.filter(g => !g.dead && g.state !== 'ko' && g.state !== 'leave');
+  const walkers = alive.filter(g => !g.T.flying);
   const near = alive.reduce((b, g) => (!b || Math.abs(g.x - p.x) < Math.abs(b.x - p.x)) ? g : b, null);
   const tgt = near || { x: p.x + p.facing * 200, y: FLOOR, state: 'idle', hp: 1, def: { hp: 1 }, hittable: () => false, hurt: () => ({ x: -999, y: 0, w: 0, h: 0 }), receive: () => 'none' };
   p.update(S.over ? {} : readPad(0), tgt);
   for (const g of S.goons) {
     g.update(p);
-    if (g.state !== 'ko') pushApart(p, g);
+    if (g.state !== 'ko' && !g.T.flying) pushApart(p, g);
     resolveMelee(p, g);
   }
-  for (let i = 0; i < alive.length; i++) for (let j = i + 1; j < alive.length; j++) { // goons don't stack on one spot
-    const a = alive[i], b = alive[j], dx = b.x - a.x;
+  for (let i = 0; i < walkers.length; i++) for (let j = i + 1; j < walkers.length; j++) { // enemies don't stack on one spot
+    const a = walkers[i], b = walkers[j], dx = b.x - a.x;
     if (Math.abs(dx) < 34) { const k = (34 - Math.abs(dx)) / 2 * (dx >= 0 ? 1 : -1); a.x -= k; b.x += k; }
   }
   updateProjectiles();
@@ -968,11 +1131,12 @@ function updSurvival() {
   S.goons = S.goons.filter(g => !g.dead);
   if (S.over) return;
   // spawning and waves
-  const living = S.goons.filter(g => g.state !== 'ko').length;
+  const living = S.goons.filter(g => g.state !== 'ko' && g.state !== 'leave').length;
   if (S.toSpawn > 0) {
     if (--S.spawnT <= 0 && living < Math.min(2 + Math.floor(S.wave / 2), 5)) {
       const fromLeft = Math.random() < 0.5;
-      S.goons.push(new Goon(fromLeft ? -40 : W + 40, S.wave)); S.toSpawn--; S.spawnT = Math.max(30, rnd(70, 120) - S.wave * 5);
+      const type = npcForWave(S.wave);
+      S.goons.push(new Npc(type, NPC_TYPES[type].flying ? rnd(120, W - 120) : fromLeft ? -40 : W + 40, S.wave)); S.toSpawn--; S.spawnT = Math.max(30, rnd(70, 120) - S.wave * 5);
     }
   } else if (living === 0) {
     if (S.breakT === 0 && S.wave > 0) {
@@ -983,34 +1147,14 @@ function updSurvival() {
     if (++S.breakT > 110) { S.breakT = 0; nextWave(); }
   }
 }
-function drawGoon(g) {
-  const img = GOON_IMG[g.kind]; if (!img) return;
-  let anim = 'idle', fr = 0;
-  switch (g.state) {
-    case 'walk': anim = 'walk'; fr = Math.floor(g.anim / 8); break;
-    case 'idle': anim = 'idle'; fr = Math.floor(g.anim / 12); break;
-    case 'attack': anim = g.atkKind; fr = g.t < (g.atkKind === 'kick' ? 16 : 12) ? 0 : 1; break;
-    case 'hurt': anim = 'hurt'; break;
-    case 'down': case 'ko': anim = g.y < FLOOR ? 'ko' : 'down'; break;
-    case 'getup': anim = 'getup'; break;
-  }
-  const A = GOON_ANIMS[anim], sc = 5.2;
-  c.save(); c.translate(g.x, g.y);
-  c.fillStyle = 'rgba(0,0,0,0.35)'; c.beginPath(); c.ellipse(0, Math.max(0, FLOOR - g.y), 40, 8, 0, 0, Math.PI * 2); c.fill();
-  if (g.state === 'ko' && g.fade > 30 && g.fade % 6 < 3) c.globalAlpha = 0.35;
-  c.scale(g.facing * sc, sc); c.imageSmoothingEnabled = false;
-  c.drawImage(img, (fr % A.n) * 32, A.row * 32, 32, 32, -16, -32, 32, 32);
-  if (g.flash > 0 && g.flash % 4 < 2) { c.globalCompositeOperation = 'lighter'; c.globalAlpha = 0.6; c.drawImage(img, (fr % A.n) * 32, A.row * 32, 32, 32, -16, -32, 32, 32); }
-  c.restore();
-}
 function renderSurvival() {
   const S = G.surv, p = G.f[0];
   c.save();
   if (G.shake > 0) c.translate(rnd(-G.shake, G.shake), rnd(-G.shake, G.shake) * 0.6);
   drawStage();
   for (const h of G.haz) drawHazard(h, false);
-  for (const g of S.goons) if (g.state === 'ko' || g.state === 'down') drawGoon(g);
-  for (const g of S.goons) if (g.state !== 'ko' && g.state !== 'down') drawGoon(g);
+  const layer = g => g.T.boss ? 0 : g.state === 'ko' || g.state === 'down' ? 1 : g.T.flying ? 3 : 2;
+  for (const g of [...S.goons].sort((a, b) => layer(a) - layer(b))) drawNPC(g);
   drawFighter(p);
   for (const pr of G.projs) drawProj(pr);
   for (const h of G.haz) drawHazard(h, true);
@@ -1038,6 +1182,13 @@ function renderSurvival() {
   c.fillStyle = OUT; rrect(mx - 3, my - 3, mw + 6, 20, 5); c.fill(); c.fillStyle = '#231b28'; c.fillRect(mx, my, mw, 14);
   c.fillStyle = p.meter >= 100 ? (G.frame % 10 < 5 ? '#7ee0ff' : '#fff') : '#4fb0e0'; c.fillRect(mx, my, mw * p.meter / 100, 14);
   txt(p.meter >= 100 ? `${p.def.meter} READY!` : p.def.meter, mx, my - 12, 13, p.meter >= 100 ? '#7ee0ff' : '#f3e9d2', 'left', DISP, 3);
+  const boss = S.goons.find(g => g.T.boss && g.state !== 'ko');
+  if (boss) {
+    const bw = 420, bx = W / 2 - bw / 2, by = H - 44;
+    c.fillStyle = OUT; rrect(bx - 3, by - 3, bw + 6, 20, 5); c.fill(); c.fillStyle = '#2a0f22'; c.fillRect(bx, by, bw, 14);
+    c.fillStyle = '#ff6ad5'; c.fillRect(bx, by, bw * clamp(boss.hp / boss.def.hp, 0, 1), 14);
+    txt(boss.T.name, W / 2, by - 13, 15, '#ff9be6', 'center', DISP, 4);
+  }
   txt(`WAVE ${Math.max(1, S.wave)}`, W - 24, 36, 26, '#ffb02e', 'right', DISP, 5);
   txt(`SCORE ${S.score}`, W - 24, 66, 16, '#f3e9d2', 'right', DISP, 4);
   txt(`GOONS DOWN ${S.kos}   BEST ${S.best}`, W - 24, 90, 14, '#a39482', 'right', BODY, 3);
@@ -2173,6 +2324,7 @@ function drawProj(p) {
     case 'car': drawCar(p.x, p.y, p.dir, p.t); break;
     case 'hawk': drawHawk(p.x, p.y, Math.atan2(p.vy, p.vx), p.t); break;
     case 'burger': drawBurger(p.x, p.y, Math.sin(p.t * 0.2) * 0.3); break;
+    case 'npcfire': drawFXFrame('fireball_pink', Math.floor(p.t / 4), p.x, p.y, 1.1, p.dir < 0); break;
     case 'shock': {
       c.translate(p.x, p.y); c.scale(p.dir, 1);
       const g = c.createLinearGradient(-30, 0, 24, 0); g.addColorStop(0, 'rgba(255,176,46,0)'); g.addColorStop(1, 'rgba(255,176,46,0.9)');

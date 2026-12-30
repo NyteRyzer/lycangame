@@ -19,6 +19,9 @@ The hit sparks, slashes, dash streaks, fireballs and Survival goons come from fr
 - **Effects** and **Thrust** sprite sheets: hit, block, slash and dash effects (`sprites/fx/hit.png`, `block.png`, `slash.png`, `pop.png`, `thrust.png`)
 - **Fireballs by Weentermakesgames** (pixel-art set): J-Roc's Mic Check, plus the flaming trails on Lahey's bottle and Ricky's hash brick (`sprites/fx/fireball_*.png`)
 - **NES and SMS BRAWLER Character "Renegade"**: the two kinds of Survival goon (`sprites/goons/`)
+- **Char_3**: the Hotshot, a fast Survival enemy with punch chains and a lunging kick (`sprites/npc/hotshot.png`)
+- **Split animations** (Pixel Moon Studio's parkour template): the Bouncer, recoloured from the template's placeholder colours, with a four-hit combo and a knockdown kick (`sprites/npc/bouncer.png`)
+- **Free Fantasy Enemy Pack 1**: the Storm Cloud, which zaps and rains on you from above, and the Swamp Spirit boss that shows up every fifth wave (`sprites/npc/cloud.png`, `spirit.png`)
 
 To rebuild those strips from the original downloads, extract the packs into one folder and run `python3 tools/build_assets.py <folder>`.
 
@@ -52,6 +55,6 @@ In single player, P1 can also use the P2 keys. `P` pauses, `Esc` backs out, `M` 
 - Best-of-3 rounds with a 99-second timer, combos, knockdowns, chip damage, projectile clashes and hit-stop.
 - Super cut-ins, speech bubbles full of catchphrases, and character-specific win and lose lines.
 - Mirror matches give player 2 an alternate outfit.
-- **Survival mode**: pick a fighter and take on endless waves of street goons. Each cleared wave restores some health and meter, and your best score is saved in the browser.
+- **Survival mode**: pick a fighter and take on endless waves of park troublemakers: street goons, fast Hotshots, armoured Bouncers that shrug off light hits, Storm Clouds you have to jump at, and a Swamp Spirit boss every fifth wave. Each cleared wave restores some health and meter, and your best score is saved in the browser.
 - Three stages: Sunnyvale Trailer Park (with Cory & Trevor and Steve French cameos), the Community Day wrestling ring from "The Green Bastard", and the C Block jail yard.
 - Lines, taunts and gags come from research on the show and movies. See `docs/research.md` for what was used and the sources.
