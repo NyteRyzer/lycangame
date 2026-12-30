@@ -6,7 +6,7 @@ An unofficial Trailer Park Boys fan parody fighting game drawn in a 2D comic-boo
 
 ## Art
 
-Ricky, Julian and Bubbles use hand-drawn sprites cut from `art/reference-sheet.jpg` (idle, attack and run poses for each).
+Ricky, Julian and Bubbles use hand-drawn sprites cut from `art/reference-sheet.jpg` (idle, attack and run poses for each). To re-cut the sprites after changing the sheet, run `python3 tools/cut_sprites.py`. It needs Pillow, NumPy and SciPy. The crop boxes at the top of the script say where each pose sits on the sheet.
 
 Mr. Lahey, Randy, J-Roc and the cameo NPCs (Cory & Trevor and the Green Bastard) are 2D cartoon sprites drawn as vector art in `tools/npc/npc_art.js`. To change a pose or outfit, edit that file and run `node tools/npc/render_npcs.js`, which writes the images into `sprites/`. If these characters get a proper sprite sheet later, cut it with `tools/cut_sprites.py` instead.
 
@@ -21,8 +21,6 @@ The hit sparks, slashes, dash streaks, fireballs and Survival goons come from fr
 - **NES and SMS BRAWLER Character "Renegade"**: the two kinds of Survival goon (`sprites/goons/`)
 
 To rebuild those strips from the original downloads, extract the packs into one folder and run `python3 tools/build_assets.py <folder>`.
-
-To re-cut the sprites after changing the sheet, run `python3 tools/cut_sprites.py`. It needs Pillow, NumPy and SciPy. The crop boxes at the top of the script say where each pose sits on the sheet.
 
 ## The Boys
 
