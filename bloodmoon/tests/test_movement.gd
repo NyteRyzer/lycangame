@@ -30,7 +30,7 @@ func test_half_tilted_stick_walks_slower() -> void:
 func test_movement_follows_the_camera() -> void:
 	add_floor()
 	var player := await add_player()
-	player.view_yaw = PI / 2.0  # camera turned left, so forward is -X
+	player.camera.yaw = PI / 2.0  # turned left, so forward is -X
 	player.input_source.move = FORWARD
 	await seconds(1.0)
 	check(player.global_position.x < -1.0 and absf(player.global_position.z) < 0.2, "should walk toward -X")

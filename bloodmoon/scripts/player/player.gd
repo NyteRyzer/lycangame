@@ -33,6 +33,7 @@ var _model_drop := 0.0
 
 @onready var animator: CharacterAnimator = $Animator
 @onready var ledges: LedgeDetector = $LedgeDetector
+@onready var camera: ThirdPersonCamera = $CameraRig
 @onready var _model: Node3D = $Model
 @onready var _shape: CollisionShape3D = $Shape
 @onready var _cylinder: CylinderShape3D = _shape.shape
@@ -187,6 +188,15 @@ func _ease_model(height_before: float, grounded_before: bool, delta: float) -> v
 	_model_drop *= exp(-14.0 * delta)
 	_model.position.y = _model_drop
 	_model.rotation.y = facing
+
+
+## How far below its true height the model is drawn while easing over a curb.
+func model_drop() -> float:
+	return _model_drop
+
+
+func set_body_visible(shown: bool) -> void:
+	_model.visible = shown
 
 
 # ------------------------------------------------------------------ height
