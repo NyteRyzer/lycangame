@@ -30,10 +30,10 @@
 **Files:** Create `project.godot`, `.gitignore`, `tests/run_tests.gd`, `tests/test_case.gd`, `tests/test_hunter_model.gd`, `tools/build_hunter.py`, `tools/gltf_io.py`, `assets/characters/hunter/hunter.glb`
 
 **Interfaces (produces):**
-- `hunter.glb`: `Skeleton3D` with the 65 pack bones, meshes for body, hair, shirt, jacket, jeans and boots, and an `AnimationPlayer` with clips `Idle_Loop, Walk_Loop, Sprint_Loop, Jump_Start, Jump_Loop, Jump_Land, Slide_Start, Slide_Loop, Slide_Exit, Climb_1m, Phone_Loop, Read_Loop`.
+- `hunter.glb`: `Skeleton3D` with the 65 pack bones, meshes for body, hair, shirt, jacket, jeans and boots, and an `AnimationPlayer` with clips `Idle, Walk, Sprint, Jump_Start, Jump_Air, Jump_Land, Slide_Start, Slide_Hold, Slide_Exit, Climb, Phone, Read` (Godot drops the `_Loop` ending on import).
 - `TestCase` with `check(condition, message)`, `near(actual, expected, tolerance, message)`, `await frames(n)`; test files are `tests/test_*.gd` with `test_*` methods.
 
-- [ ] Write `test_hunter_model.gd`: all 12 clips exist; `*_Loop` clips loop; feet stay within 4 cm of the ground through `Walk_Loop`; `Sprint_Loop` has an airborne moment; model is 1.75 to 1.95 m tall.
+- [ ] Write `test_hunter_model.gd`: all 12 clips exist; held clips loop; feet stay within 4 cm of the ground through `Walk`; `Sprint` has an airborne moment; model is 1.75 to 1.95 m tall.
 - [ ] Run it; expect failure because the GLB is missing.
 - [ ] Write the tool: retarget Library 2 clips by global rotation difference (rest poses differ), take the walk's legs from `Walk_Carry_Loop` with new arm swing, key the sprint from running joint angles, extrude and smooth body faces into clothes that share the body's skin weights.
 - [ ] Run tests; expect pass. Render the poses and look at them. Commit.

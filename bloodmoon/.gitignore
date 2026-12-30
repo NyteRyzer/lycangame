@@ -1,0 +1,5 @@
+# Godot rebuilds this folder the first time the project opens.
+.godot/
+/export/
+*.tmp
+__pycache__/
