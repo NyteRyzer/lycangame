@@ -12,6 +12,16 @@ Mr. Lahey, Randy, J-Roc and the cameo NPCs (Cory & Trevor and the Green Bastard)
 
 Sounds and the stages are generated in code.
 
+### Asset packs
+
+The hit sparks, slashes, dash streaks, fireballs and Survival goons come from free asset packs the project owner supplied:
+
+- **Effects** and **Thrust** sprite sheets: hit, block, slash and dash effects (`sprites/fx/hit.png`, `block.png`, `slash.png`, `pop.png`, `thrust.png`)
+- **Fireballs by Weentermakesgames** (pixel-art set): J-Roc's Mic Check, plus the flaming trails on Lahey's bottle and Ricky's hash brick (`sprites/fx/fireball_*.png`)
+- **NES and SMS BRAWLER Character "Renegade"**: the two kinds of Survival goon (`sprites/goons/`)
+
+To rebuild those strips from the original downloads, extract the packs into one folder and run `python3 tools/build_assets.py <folder>`.
+
 To re-cut the sprites after changing the sheet, run `python3 tools/cut_sprites.py`. It needs Pillow, NumPy and SciPy. The crop boxes at the top of the script say where each pose sits on the sheet.
 
 ## The Boys
@@ -44,5 +54,6 @@ In single player, P1 can also use the P2 keys. `P` pauses, `Esc` backs out, `M` 
 - Best-of-3 rounds with a 99-second timer, combos, knockdowns, chip damage, projectile clashes and hit-stop.
 - Super cut-ins, speech bubbles full of catchphrases, and character-specific win and lose lines.
 - Mirror matches give player 2 an alternate outfit.
+- **Survival mode**: pick a fighter and take on endless waves of street goons. Each cleared wave restores some health and meter, and your best score is saved in the browser.
 - Three stages: Sunnyvale Trailer Park (with Cory & Trevor and Steve French cameos), the Community Day wrestling ring from "The Green Bastard", and the C Block jail yard.
 - Lines, taunts and gags come from research on the show and movies. See `docs/research.md` for what was used and the sources.
