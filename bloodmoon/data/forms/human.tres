@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="FormConfig" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/forms/form_config.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/characters/hunter/hunter.glb" id="2"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Human"
+model = ExtResource("2")
+clips = Dictionary[StringName, StringName]({
+&"air": &"Jump_Air",
+&"climb": &"Climb",
+&"idle": &"Idle",
+&"jump": &"Jump_Start",
+&"land": &"Jump_Land",
+&"phone": &"Phone",
+&"read": &"Read",
+&"slide": &"Slide_Hold",
+&"slide_exit": &"Slide_Exit",
+&"slide_start": &"Slide_Start",
+&"sprint": &"Sprint",
+&"walk": &"Walk"
+})

@@ -1,0 +1,12 @@
+class_name PlayerInput
+extends Node
+## Turns Input Map actions into a PlayerIntent.
+
+func poll() -> PlayerIntent:
+	var intent := PlayerIntent.new()
+	intent.move = Input.get_vector(&"move_left", &"move_right", &"move_back", &"move_forward")
+	intent.sprint = Input.is_action_pressed(&"sprint")
+	intent.jump = Input.is_action_just_pressed(&"jump")
+	intent.dodge = Input.is_action_just_pressed(&"dodge")
+	intent.interact = Input.is_action_just_pressed(&"interact")
+	return intent

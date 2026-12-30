@@ -42,9 +42,9 @@
 **Files:** Create `scripts/forms/form_config.gd`, `data/forms/human.tres`, `scripts/player/{player,player_intent,player_input,character_animator,ledge_detector}.gd`, `scripts/player/states/{player_state,ground_state,air_state,slide_state,climb_state,busy_state}.gd`, `scenes/player/player.tscn`, `tests/test_movement.gd`
 
 **Interfaces (produces):**
-- `FormConfig` fields: `walk_speed 2.4`, `sprint_speed 5.8`, `acceleration`, `deceleration`, `air_control`, `jump_height 1.1`, `slide_speed`, `slide_time`, `slide_cooldown`, `crawl_speed`, `climb_min 0.5`, `climb_max 1.7`, `step_height 0.35`, `stand_height`, `slide_height`, `radius`, `clips: Dictionary[StringName, StringName]` (role to clip).
-- `Player`: `form`, `input_source` (object with `poll() -> PlayerIntent`), `state_name() -> StringName`, `change_state(name)`, `begin_busy(clip_role)`, `end_busy()`, `horizontal_speed()`, `respawn()`.
-- `PlayerIntent`: `move: Vector2`, `look: Vector2`, `sprint`, `jump`, `dodge`, `interact`.
+- `FormConfig` fields: `walk_speed 2.2`, `sprint_speed 5.8`, `acceleration`, `deceleration`, `air_control`, `jump_height 1.1`, `slide_speed`, `slide_time`, `slide_cooldown`, `crawl_speed`, `climb_min 0.5`, `climb_max 1.7`, `step_height 0.35`, `stand_height`, `slide_height`, `radius`, `clips: Dictionary[StringName, StringName]` (role to clip).
+- `Player`: `form`, `input_source` (object with `poll() -> PlayerIntent`), `view_yaw: float` (set by the camera; look is read every drawn frame, not every physics step), `state_name() -> StringName`, `change_state(name)`, `begin_busy(clip_role)`, `end_busy()`, `horizontal_speed()`, `respawn()`.
+- `PlayerIntent`: `move: Vector2` (right, forward), `sprint`, `jump`, `dodge`, `interact`.
 
 - [ ] Write `test_movement.gd`: reaches walk and sprint speed; stops; jump apex within 0.1 m of `jump_height`; jump works 0.1 s after leaving an edge; slide covers 3 to 6 m and cools down; climbs a 1.5 m crate; does not climb a 3 m wall or a ledge with no headroom; crosses a 15 cm curb both ways at both speeds; stays low under a 1.1 m bar and gets out; returns to safe ground after falling.
 - [ ] Run; expect failure. Implement. Run; expect pass. Commit.

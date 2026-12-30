@@ -24,3 +24,9 @@ gdscript/warnings/untyped_declaration=1
 
 3d/physics_engine="Jolt Physics"
 common/physics_interpolation=true
+
+[layer_names]
+
+3d_physics/layer_1="World"
+3d_physics/layer_2="Player"
+3d_physics/layer_3="Interactable"
