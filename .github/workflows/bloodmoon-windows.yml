@@ -31,7 +31,7 @@ jobs:
           base=https://github.com/godotengine/godot/releases/download/$GODOT_VERSION/Godot_v$GODOT_VERSION
           mkdir -p "$RUNNER_TEMP/g" "$RUNNER_TEMP/out" && cd "$RUNNER_TEMP/g"
           curl -fsSL -o e.zip "${base}_win64.exe.zip" & curl -fsSL -o t.zip "${base}_export_templates.tpz" & wait
-          unzip -q e.zip && unzip -q t.zip templates/windows_release_x86_64.exe templates/windows_release_x86_64_console.exe templates/version.txt
+          7z x -y e.zip > /dev/null && 7z x -y t.zip templates/windows_release_x86_64.exe templates/windows_release_x86_64_console.exe templates/version.txt > /dev/null
           to="$APPDATA/Godot/export_templates/$TEMPLATES"; mkdir -p "$to" && mv templates/* "$to/"
           echo "GODOT=$RUNNER_TEMP/g/Godot_v${GODOT_VERSION}_win64_console.exe" >> "$GITHUB_ENV"
       - name: Import
