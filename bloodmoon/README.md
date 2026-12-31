@@ -12,7 +12,7 @@ It is a complete short game: three cases, a main story and three endings, about 
 
 1. Install [Godot 4.5](https://godotengine.org/download/archive/4.5-stable/), the standard version.
 2. In Godot's project list choose **Import** and pick `bloodmoon/project.godot`.
-3. The first opening takes a minute or so while Godot prepares the models. Then press **F5** to play.
+3. The first opening takes a minute or so while Godot prepares the models. Then press **F5** to play, and choose **New game**. The first time, the game gets your graphics card ready behind a black screen with a bar. That can take a minute or more the first time.
 
 It needs a graphics card that supports Vulkan, Direct3D 12 or Metal, which covers most gaming PCs of the last eight years or so and any Mac with Apple silicon. If it runs slowly, press Esc and switch **Graphics** to low. The same menu shows the frame rate.
 
@@ -59,7 +59,7 @@ Changing costs **Instinct**, the three claw marks at the lower right. Staying ch
 - A case needs evidence. Look, talk, and photograph things. With enough of it the journal lets you decide what you are hunting. You are allowed to be wrong.
 - Then prepare. Silver for werewolves and shapeshifters, salt and iron for ghosts, wolfsbane if you would rather not kill. The bag page is where things are made, and Self is where skills are learned.
 - Some things happen only at night. Beds let time pass. The full moon is on Sunday, November 5, and comes round again.
-- The game saves when you arrive somewhere, sleep, or get out of the car. **Continue** in the main menu goes back there.
+- The game saves by itself: when you arrive somewhere, sleep, get out of the car, learn something from somebody, or leave. In the middle of a fight it does not. **Continue** in the main menu goes back there.
 - People run from beasts, and tell others. Turn human before you knock.
 
 ## Try this in Blackwood
@@ -80,7 +80,7 @@ From the start, go to the barricades behind you and take the trail beside the si
 
 | Do this | You should see |
 | --- | --- |
-| Press F5 | The hunter on a wet street, the moon at the far end, control hints at the lower left for a few seconds |
+| Start a new game | The hunter on a wet street, the moon at the far end, control hints at the lower left for a few seconds |
 | Walk, then hold Shift | A walk, then a run. The view widens a little while running |
 | Run across a curb | No bump or snag |
 | Turn the camera until a wall is behind you | It moves in closer and does not go through the wall |
@@ -90,7 +90,7 @@ From the start, go to the barricades behind you and take the trail beside the si
 | Farther in, run at the painters' platform and press Ctrl | You slide under it. Press nothing and you stay low until there is room to stand |
 | Climb the loading dock at the end, then the crate on its left, then the roof | A view back along the alley |
 | Open the door on the right side of the alley. Close it while standing in the way | It opens away from you, and waits instead of pushing you |
-| Try to leave past the barricades | You can't. The street is closed at both ends |
+| Try to leave past the barricades | You can't, until the first case is closed and the bridge is mended |
 | Press Esc | The game pauses. Resume or quit |
 | Plug in a controller and press anything | Prompts switch to controller buttons |
 

@@ -14,7 +14,7 @@ The roadmap is in the [game bible](GAME_BIBLE.md), section 12.
 
 ### Known gaps
 
-- **Frame rate on a real graphics card is unmeasured.** It was built and checked without one. If it runs slowly, the first things to switch off are volumetric fog and screen-space reflections, both in the `Night` node of `ashford_block.tscn`.
+- **Frame rate on a real graphics card is unmeasured.** It was built and checked without one. A small virtual Mac drew the first street at about 50 frames a second. If it runs slowly, try Low graphics, which turns off thick fog among other things.
 - **A real controller has not been tried.** The buttons are bound and tested in code only.
 - **Idle, walk and sprint are stand-ins** made by a script. Replace them with [Universal Animation Library 1](https://quaternius.com/packs/universalanimationlibrary.html) (free).
 - **The clothes are stand-ins** grown from the body mesh.
@@ -32,7 +32,7 @@ The roadmap is in the [game bible](GAME_BIBLE.md), section 12.
 ### Known gaps
 
 - **The werewolves are stand-ins** made by a script. The real ones replace the `model` in `hybrid.tres` and `wolf.tres`.
-- **The Mac app has never been run on a Mac.** Its contents were played on Linux.
+- **The Mac app has only been run on GitHub's virtual Macs**, from the menu into the first street. See `.github/workflows/bloodmoon-mac.yml`.
 - Instinct's numbers are a first guess.
 
 ## Milestone 3: Combat prototype (done)
