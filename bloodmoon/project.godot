@@ -13,6 +13,7 @@ config_version=5
 config/name="BLOODMOON"
 config/description="An open-world supernatural action RPG. Milestone 2: three forms."
 config/version="0.3"
+run/flush_stdout_on_print=true
 run/main_scene="res://scenes/ui/main_menu.tscn"
 config/features=PackedStringArray("4.5", "Forward Plus")
 boot_splash/bg_color=Color(0.03, 0.035, 0.05, 1)

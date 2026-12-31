@@ -146,6 +146,10 @@ func is_down() -> bool:
 	return _act == Act.DOWN
 
 
+func hittable() -> Hittable:
+	return _hittable
+
+
 func eyes() -> Vector3:
 	return global_position + Vector3.UP * form.stand_height * 0.88
 

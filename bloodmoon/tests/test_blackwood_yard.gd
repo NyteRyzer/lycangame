@@ -21,6 +21,7 @@ var _hud: Hud
 
 func _open() -> void:
 	_yard = (load(YARD) as PackedScene).instantiate()
+	empty_of_enemies(_yard)
 	add_child(_yard)
 	_player = _yard.get_node("Player")
 	_player.input_source = ScriptedInput.new()
@@ -63,7 +64,7 @@ func _walk_to(x: float, z: float, sprint: bool = false, close: float = 0.25) -> 
 
 func _change(form: int) -> void:
 	_player.input_source.form = form
-	await seconds(2.2)
+	await seconds(3.0)
 
 
 ## Runs north at the ravine and leaves the edge with a jump or an attack. True if it lands across.

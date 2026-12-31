@@ -18,6 +18,8 @@
 [ext_resource type="Script" path="res://scripts/combat/hittable.gd" id="14"]
 [ext_resource type="PackedScene" path="res://scenes/effects/hit_burst.tscn" id="15"]
 
+[ext_resource type="PackedScene" path="res://scenes/effects/ground_burst.tscn" id="16"]
+
 [sub_resource type="CylinderShape3D" id="target"]
 resource_local_to_scene = true
 height = 1.8
@@ -36,6 +38,7 @@ floor_snap_length = 0.36
 floor_max_angle = 0.8
 script = ExtResource("1")
 change_effect = ExtResource("12")
+burst_effect = ExtResource("16")
 hit_effect = ExtResource("15")
 forms = Array[ExtResource("8")]([ExtResource("2"), ExtResource("9"), ExtResource("10")])
 

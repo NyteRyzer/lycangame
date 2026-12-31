@@ -8,7 +8,7 @@
 [ext_resource type="Script" path="res://scripts/ui/form_wheel.gd" id="5"]
 [ext_resource type="Script" path="res://scripts/ui/instinct_meter.gd" id="6"]
 [ext_resource type="Theme" path="res://assets/ui/theme.tres" id="7"]
-[ext_resource type="Script" path="res://scripts/ui/health_bar.gd" id="8"]
+[ext_resource type="Script" path="res://scripts/ui/thin_bar.gd" id="8"]
 [ext_resource type="Shader" path="res://assets/ui/hurt_edge.gdshader" id="9"]
 
 [sub_resource type="ShaderMaterial" id="hurt_edge"]

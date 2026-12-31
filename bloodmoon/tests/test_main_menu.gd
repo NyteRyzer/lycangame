@@ -30,7 +30,8 @@ func _press(key: Key) -> void:
 
 
 func _wait_for(scene_name: String) -> bool:
-	for i in 60 * 10:
+	var give_up := Time.get_ticks_msec() + 30000  # files are read in real time, not the game's
+	while Time.get_ticks_msec() < give_up:
 		await frames(1)
 		if get_tree().current_scene and get_tree().current_scene.name == scene_name:
 			return true

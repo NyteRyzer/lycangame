@@ -83,6 +83,11 @@ enum Hands { NONE, CLAWS, HUMAN }
 ## A scene whose root is a Sense.
 @export var sense: PackedScene
 
+@export_group("Changing")
+## Bones that swell as this body gives way, and by how much. A body that has just appeared
+## starts from `unready` instead and grows into its own shape.
+@export var strain: Dictionary[StringName, float] = {}
+@export var unready: Dictionary[StringName, float] = {}
 @export_group("Instinct")
 ## Spent on changing into this form.
 @export var instinct_cost: float = 0.0

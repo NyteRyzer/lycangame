@@ -39,7 +39,7 @@ func open(player: Player, labels: Array[String]) -> void:
 	_aim = Vector2.ZERO
 	visible = true
 	player.choosing = true
-	Engine.time_scale = SLOWED
+	TimeFlow.slow(&"choosing", SLOWED)
 	queue_redraw()
 
 
@@ -47,7 +47,7 @@ func open(player: Player, labels: Array[String]) -> void:
 func close() -> int:
 	if visible:
 		visible = false
-		Engine.time_scale = 1.0
+		TimeFlow.let_go(&"choosing")
 		if is_instance_valid(_player):
 			_player.choosing = false
 	return _picked

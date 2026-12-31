@@ -26,17 +26,17 @@ func test_low_graphics_from_the_pause_menu() -> void:
 	await seconds(0.3)
 	var hud := level.get_node("Hud") as Hud
 	var air := get_viewport().find_world_3d().environment
-	check(air.volumetric_fog_enabled and air.ssr_enabled and air.ssao_enabled, "should start with everything on")
+	check(air.volumetric_fog_enabled and air.ssao_enabled, "should start with everything on")
 	hud.set_paused(true)
 	await frames(2)
 	var button := hud.get_node("%Graphics") as Button
 	check(button.text == "Graphics: high", "button says '%s'" % button.text)
 	button.pressed.emit()
 	check(button.text == "Graphics: low", "button says '%s'" % button.text)
-	check(not (air.volumetric_fog_enabled or air.ssr_enabled or air.ssao_enabled), "should turn the dear effects off")
+	check(not (air.volumetric_fog_enabled or air.ssao_enabled), "should turn the dear effects off")
 	check(air.fog_enabled, "should keep the plain fog")
 	button.pressed.emit()
-	check(air.volumetric_fog_enabled and air.ssr_enabled and air.ssao_enabled, "should turn them back on")
+	check(air.volumetric_fog_enabled and air.ssao_enabled, "should turn them back on")
 	hud.set_paused(false)
 	after_each()
 

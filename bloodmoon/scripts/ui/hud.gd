@@ -60,10 +60,10 @@ var _health_for := 0.0
 @onready var _graphics: Button = %Graphics
 @onready var _menu: Button = %Menu
 @onready var _speed: Label = %Speed
-@onready var _health: HealthBar = %Health
+@onready var _health: ThinBar = %Health
 @onready var _foe_box: Control = %Foe
 @onready var _foe_name: Label = %FoeName
-@onready var _foe_health: HealthBar = %FoeHealth
+@onready var _foe_health: ThinBar = %FoeHealth
 @onready var _hurt_edge: ColorRect = %HurtEdge
 
 
@@ -186,6 +186,11 @@ func _show_fight(delta: float) -> void:
 	_hurt_edge.visible = edge > 0.01
 	(_hurt_edge.material as ShaderMaterial).set_shader_parameter(&"strength", edge)
 	_name_foe(delta, quiet)
+
+
+## Closes the edges in for an instant.
+func pulse(strength: float) -> void:
+	_hurt = maxf(_hurt, strength)
 
 
 ## The nearest of those fighting, or the one last struck.

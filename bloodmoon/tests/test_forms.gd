@@ -5,7 +5,7 @@ const HUMAN := 0
 const HYBRID := 1
 const WOLF := 2
 ## Long enough for a whole change.
-const CHANGE_TIME := 2.2
+const CHANGE_TIME := 3.0
 
 
 func _change(player: Player, index: int) -> void:
@@ -58,10 +58,10 @@ func test_changing_costs_once_and_only_when_it_happens() -> void:
 	await seconds(0.3)
 	check(_is(player, HUMAN) and player.state_name() == &"change", "should be on the way")
 	near(player.instinct.amount, 100.0, 0.01, "nothing should be paid yet")
-	await seconds(0.4)
+	await seconds(ChangeState.LONG - 0.1)
 	check(_is(player, HYBRID), "should have changed")
 	near(player.instinct.amount, 100.0 - cost, 1.0, "Instinct after changing")
-	await seconds(0.6)  # still getting up; the next press waits its turn
+	await seconds(0.9)  # still getting up; the next press waits its turn
 	await _change(player, HUMAN)
 	check(_is(player, HUMAN), "should be human again")
 	check(player.instinct.amount > 100.0 - cost - 3.0, "turning back should be free")

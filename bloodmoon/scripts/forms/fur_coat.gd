@@ -15,6 +15,15 @@ const SHADER := preload("res://assets/characters/fur.gdshader")
 ## The same for what is left of the clothes.
 @export var cloth_tint := Color.WHITE
 
+## How much of its full length the fur has reached.
+var growth := 1.0:
+	set(value):
+		growth = value
+		for layer in _layers:
+			layer.set_shader_parameter(&"length_scale", length_scale * growth)
+
+var _layers: Array[ShaderMaterial] = []
+
 
 func _ready() -> void:
 	var cloth := find_child("Jeans", true, false) as MeshInstance3D
@@ -44,4 +53,5 @@ func _layer(height: float) -> ShaderMaterial:
 	material.set_shader_parameter(&"length_scale", length_scale)
 	material.set_shader_parameter(&"density", density)
 	material.set_shader_parameter(&"tint", tint)
+	_layers.append(material)
 	return material

@@ -58,6 +58,9 @@
 [ext_resource type="Resource" path="res://data/forms/wolf.tres" id="56_htjyl"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="57_vy1ix"]
 [ext_resource type="Script" path="res://scripts/ui/hud.gd" id="58_f31yl"]
+[ext_resource type="NavigationMesh" path="res://data/paths/blackwood_yard.res" id="60_paths"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/watchman.tscn" id="61_watch"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/werewolf.tscn" id="62_were"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_ll61h"]
 frequency = 0.008
@@ -89,9 +92,6 @@ reflected_light_source = 2
 tonemap_mode = 2
 tonemap_exposure = 1.25
 tonemap_white = 6.0
-ssr_enabled = true
-ssr_max_steps = 48
-ssr_fade_in = 0.2
 ssao_enabled = true
 ssao_radius = 1.2
 ssao_intensity = 1.8
@@ -2047,6 +2047,17 @@ transform = Transform3D(0.9702957, 0, 0.2419219, 0, 1, 0, -0.2419219, 0, 0.97029
 curve = SubResource("Curve3D_sf4gc")
 script = ExtResource("48_tqiah")
 material = SubResource("ShaderMaterial_2c4ee")
+
+[node name="Paths" type="NavigationRegion3D" parent="."]
+navigation_mesh = ExtResource("60_paths")
+
+[node name="Watchman" type="CharacterBody3D" parent="." instance=ExtResource("61_watch")]
+transform = Transform3D(-0.9396926, 0, -0.3420201, 0, 1, 0, 0.3420201, 0, -0.9396926, -2, 0.02, 6)
+beat = PackedVector3Array(0, 0, 0, -8.5, 0, 3.5, -1, 0, 5, 7.5, 0, 6, 4.5, 0, 3)
+
+[node name="Werewolf" type="CharacterBody3D" parent="." instance=ExtResource("62_were")]
+transform = Transform3D(-1, 0, 1.224647e-16, 0, 1, 0, -1.224647e-16, 0, -1, -15, 0.02, -24.5)
+beat = PackedVector3Array(0, 0, 0, 3, 0, 11, 18, 0, 10, 26, 0, 6, 18, 0, 10, 3, 0, 11)
 
 [node name="Player" type="CharacterBody3D" parent="." instance=ExtResource("50_3wd3d")]
 transform = Transform3D(0.9702957, 0, 0.2419219, 0, 1, 0, -0.2419219, 0, 0.9702957, 4, 0.02, 26.2)

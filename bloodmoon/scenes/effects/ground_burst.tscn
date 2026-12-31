@@ -1,0 +1,82 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/one_shot.gd" id="1"]
+
+[sub_resource type="Gradient" id="fade"]
+offsets = PackedFloat32Array(0, 0.08, 1)
+colors = PackedColorArray(0.36, 0.35, 0.34, 0, 0.36, 0.35, 0.34, 0.34, 0.3, 0.3, 0.31, 0)
+
+[sub_resource type="GradientTexture1D" id="fade_map"]
+gradient = SubResource("fade")
+
+[sub_resource type="Curve" id="swell"]
+_data = [Vector2(0, 0.3), 0.0, 0.0, 0, 0, Vector2(0.35, 0.8), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="swell_map"]
+curve = SubResource("swell")
+
+[sub_resource type="ParticleProcessMaterial" id="dust"]
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.1
+emission_ring_radius = 0.6
+emission_ring_inner_radius = 0.4
+emission_ring_cone_angle = 90.0
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 0.15, 0)
+spread = 20.0
+initial_velocity_min = 0.1
+initial_velocity_max = 0.6
+radial_velocity_min = 6.0
+radial_velocity_max = 8.5
+gravity = Vector3(0, 0.25, 0)
+damping_min = 7.0
+damping_max = 9.0
+scale_min = 0.8
+scale_max = 1.7
+scale_curve = SubResource("swell_map")
+color_ramp = SubResource("fade_map")
+
+[sub_resource type="Gradient" id="puff"]
+offsets = PackedFloat32Array(0, 1, 0.5)
+colors = PackedColorArray(1, 1, 1, 0.8, 1, 1, 1, 0, 1, 1, 1, 0.3)
+
+[sub_resource type="GradientTexture2D" id="puff_map"]
+gradient = SubResource("puff")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StandardMaterial3D" id="puff_look"]
+transparency = 1
+shading_mode = 2
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("puff_map")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+proximity_fade_enabled = true
+proximity_fade_distance = 0.4
+
+[sub_resource type="QuadMesh" id="puff_quad"]
+material = SubResource("puff_look")
+size = Vector2(0.9, 0.9)
+
+[node name="GroundBurst" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Dust" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
+cast_shadow = 0
+emitting = false
+amount = 54
+lifetime = 1.5
+one_shot = true
+explosiveness = 1.0
+visibility_aabb = AABB(-6, -1, -6, 12, 4, 12)
+process_material = SubResource("dust")
+draw_pass_1 = SubResource("puff_quad")

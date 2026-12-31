@@ -12,7 +12,6 @@ const FIRST_MAP := "res://scenes/locations/ashford_block.tscn"
 @onready var _rows: Control = $Rows
 @onready var _page: Control = %ControlsPage
 @onready var _back: Button = %Back
-@onready var _loading: Control = %Loading
 
 
 func _ready() -> void:
@@ -38,11 +37,7 @@ func _input(event: InputEvent) -> void:
 
 func _start() -> void:
 	_play.disabled = true
-	_loading.visible = true
-	# Loading holds everything up, so let the word appear first.
-	for i in 3:
-		await get_tree().process_frame
-	get_tree().change_scene_to_file(FIRST_MAP)
+	LoadingScreen.open(get_tree(), FIRST_MAP)
 
 
 func _switch_graphics() -> void:

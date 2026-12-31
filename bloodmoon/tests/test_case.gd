@@ -77,3 +77,11 @@ func add_scene(path: String, at: Vector3, turn_degrees: float = 0.0) -> Node3D:
 	node.rotation_degrees.y = turn_degrees
 	add_child(node)
 	return node
+
+
+## Takes whoever would attack out of a map, for tests about the place itself.
+func empty_of_enemies(map: Node) -> void:
+	for node in map.get_children():
+		if node is Enemy:
+			map.remove_child(node)
+			node.queue_free()

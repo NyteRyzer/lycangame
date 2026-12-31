@@ -13,6 +13,7 @@ var _changed := 0
 
 func _open(map: String) -> void:
 	var level := (load(map) as PackedScene).instantiate()
+	empty_of_enemies(level)
 	add_child(level)
 	_player = level.get_node("Player")
 	_player.input_source = ScriptedInput.new()

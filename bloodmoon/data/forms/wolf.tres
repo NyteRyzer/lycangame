@@ -98,3 +98,17 @@ clips = Dictionary[StringName, StringName]({
 attacks = Array[ExtResource("3")]([SubResource("bite"), SubResource("swipe")])
 running_attack = SubResource("pounce")
 sense = ExtResource("4")
+strain = Dictionary[StringName, float]({
+&"Head": 0.9,
+&"spine_03": 0.92
+})
+unready = Dictionary[StringName, float]({
+&"Head": 0.76,
+&"neck_01": 0.88,
+&"upperarm_l": 0.86,
+&"upperarm_r": 0.86,
+&"hand_l": 0.75,
+&"hand_r": 0.75,
+&"foot_l": 0.8,
+&"foot_r": 0.8
+})

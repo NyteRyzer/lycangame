@@ -95,5 +95,5 @@ func test_can_be_used_on_the_move_but_not_while_changing() -> void:
 	player.request_form(player.forms[1])
 	await frames(4)
 	player.input_source.sense = true
-	await seconds(1.0)
+	await seconds(3.0)
 	check(not player.sense().active, "a press while changing should not switch the next one on")

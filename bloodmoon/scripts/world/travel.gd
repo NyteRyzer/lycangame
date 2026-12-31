@@ -22,7 +22,7 @@ static func go(player: Player, map: String, arrive_at: StringName) -> void:
 	_form = player.forms.find(player.form)
 	_instinct = player.instinct.amount
 	_health = player.health.amount
-	player.get_tree().change_scene_to_file(map)
+	LoadingScreen.open(player.get_tree(), map)
 
 
 ## Begins the current map again from where the hunter came in, whole and human.
@@ -31,7 +31,7 @@ static func again(player: Player) -> void:
 	_form = 0
 	_instinct = Instinct.FULL
 	_health = Health.FULL
-	player.get_tree().change_scene_to_file(player.get_tree().current_scene.scene_file_path)
+	LoadingScreen.open(player.get_tree(), player.get_tree().current_scene.scene_file_path)
 
 
 ## Called by the hunter on appearing. True if they came from another map.

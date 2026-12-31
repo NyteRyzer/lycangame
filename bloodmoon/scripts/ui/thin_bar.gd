@@ -1,4 +1,4 @@
-class_name HealthBar
+class_name ThinBar
 extends Control
 ## A thin bar. What was just lost stays pale for a moment before it goes.
 
@@ -8,6 +8,8 @@ const LOST := Color(0.93, 0.9, 0.83, 0.85)
 @export var colour := Color(0.74, 0.13, 0.09)
 ## Fills from the middle outward.
 @export var centred := false
+## Fills from the left, as loading does. Health empties toward the right edge of the screen.
+@export var from_left := false
 
 ## From 0 to 1.
 var share := 1.0:
@@ -43,4 +45,6 @@ func _draw() -> void:
 
 func _fill(amount: float, with: Color) -> void:
 	var width := size.x * amount
-	draw_rect(Rect2(Vector2((size.x - width) * 0.5 if centred else size.x - width, 0), Vector2(width, size.y)), with)
+	var spare := size.x - width
+	var start := 0.0 if from_left else (spare * 0.5 if centred else spare)
+	draw_rect(Rect2(Vector2(start, 0), Vector2(width, size.y)), with)

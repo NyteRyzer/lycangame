@@ -20,7 +20,9 @@ until_seen() { # words in the log, seconds to wait
 key() { osascript -e "tell application \"System Events\" to key code $1" || echo "key press refused"; }
 hold() { osascript -e "tell application \"System Events\"" -e "key down \"$1\"" -e "delay $2" -e "key up \"$1\"" -e "end tell"; }
 if until_seen Menu 200; then
-  sleep 1; picture menu; key 36
+  sleep 1; picture menu
+  if [ "$LOW_GRAPHICS" = true ]; then key 125; key 36; sleep 1; picture menu_low; key 126; fi
+  echo "starting at $(now) s"; key 36; sleep 10; picture loading
   if until_seen AshfordBlock 420; then
     sleep 1; picture ashford
     hold w 2; echo "changing at $(now) s"; key 19; sleep 0.7; picture changing; sleep 3; picture hybrid

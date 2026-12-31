@@ -56,3 +56,24 @@ clips = Dictionary[StringName, StringName]({
 })
 attacks = Array[ExtResource("3")]([SubResource("punch_r"), SubResource("punch_l")])
 sense = ExtResource("4")
+strain = Dictionary[StringName, float]({
+&"spine_02": 1.07,
+&"spine_03": 1.13,
+&"neck_01": 1.1,
+&"Head": 0.95,
+&"upperarm_l": 1.1,
+&"upperarm_r": 1.1,
+&"lowerarm_l": 1.1,
+&"lowerarm_r": 1.1,
+&"hand_l": 1.28,
+&"hand_r": 1.28,
+&"foot_l": 1.14,
+&"foot_r": 1.14
+})
+unready = Dictionary[StringName, float]({
+&"hand_l": 1.25,
+&"hand_r": 1.25,
+&"spine_03": 1.08,
+&"foot_l": 1.1,
+&"foot_r": 1.1
+})

@@ -6,7 +6,7 @@ extends RefCounted
 const LINES_HIGH := 1080.0
 const LINES_LOW := 720.0
 ## What low graphics goes without, dearest first.
-const DEAR: Array[StringName] = [&"volumetric_fog_enabled", &"ssr_enabled", &"ssao_enabled"]
+const DEAR: Array[StringName] = [&"volumetric_fog_enabled", &"ssao_enabled"]
 
 static var low := false
 ## Where the choice is kept between games.
@@ -42,8 +42,12 @@ static func apply(viewport: Viewport) -> void:
 	viewport.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR if size == 1.0 else Viewport.SCALING_3D_MODE_FSR
 	viewport.scaling_3d_scale = size
 	var air := viewport.find_world_3d().environment
-	if air == null:
-		return
+	if air:
+		apply_to(air)
+
+
+## Turns the dear effects on or off in one map's air.
+static func apply_to(air: Environment) -> void:
 	for effect in DEAR:
 		if not air.has_meta(effect):  # what this map asks for
 			air.set_meta(effect, air.get(effect))

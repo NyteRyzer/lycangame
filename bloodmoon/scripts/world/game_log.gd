@@ -12,6 +12,10 @@ static func machine() -> void:
 			DisplayServer.window_get_size(), Graphics.label()])
 
 
+static func note(what: String) -> void:
+	print("%s after %.1f s" % [what, Time.get_ticks_msec() / 1000.0])
+
+
 ## Says when something can first be seen. Await it, or not.
 static func seen(what: String) -> void:
 	if DisplayServer.get_name() == "headless":

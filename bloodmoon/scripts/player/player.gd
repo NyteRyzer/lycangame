@@ -12,6 +12,8 @@ signal form_changed(form: FormConfig)
 signal refused(reason: StringName)
 ## Beaten, and going down.
 signal fell
+## Something in the body gave way while changing, the first to the sixth.
+signal wrenched(which: int)
 
 ## Below this height the hunter has left the map.
 const FALL_LIMIT := -12.0
@@ -27,6 +29,8 @@ const CHANGE_GRACE := 0.45
 
 ## Steam and torn cloth, played at the moment of changing.
 @export var change_effect: PackedScene
+## Dust thrown out along the ground when a beast breaks loose.
+@export var burst_effect: PackedScene
 ## Played where a blow lands.
 @export var hit_effect: PackedScene
 
@@ -78,6 +82,10 @@ func _enter_tree() -> void:
 	add_to_group(GROUP)
 
 
+func _exit_tree() -> void:
+	TimeFlow.let_go(&"changing")
+
+
 func _ready() -> void:
 	input_source = $Input
 	_states = {
@@ -124,9 +132,11 @@ func apply_form(new_form: FormConfig, fit: FormFit = null) -> void:
 	for child in _model.get_children():
 		_model.remove_child(child)
 		child.queue_free()
-	var body := form.model.instantiate()
-	_model.add_child(body)
-	animator.use_model(body, form)
+	var fresh := form.model.instantiate()
+	_model.add_child(fresh)
+	animator.use_model(fresh, form)
+	if is_human():
+		Tearing.wear(fresh)
 	_cylinder.radius = form.radius
 	health.softness = form.softness
 	health.footing = form.footing
@@ -279,6 +289,10 @@ func _live_with_form(delta: float) -> void:
 		_wanted_form = null
 
 
+func body() -> Node3D:
+	return _model.get_child(0)
+
+
 ## Makes the body look larger or smaller than it is, for the strain of changing.
 func set_swell(size: float) -> void:
 	_model.scale = Vector3.ONE * size
@@ -417,6 +431,14 @@ func _on_spent(blow: Blow) -> void:
 		_sense.set_active(false)
 	change_state(&"down", blow)
 	fell.emit()
+
+
+## Whether anything nearby is after the hunter.
+func is_hunted(within := 16.0) -> bool:
+	for enemy: Enemy in get_tree().get_nodes_in_group(Enemy.GROUP):
+		if enemy.is_hunting() and enemy.global_position.distance_to(global_position) < within:
+			return true
+	return false
 
 
 ## How far off this body can be heard right now, in metres.
