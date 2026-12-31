@@ -4,12 +4,12 @@ extends Path3D
 ## with its nose down sees it.
 
 const GROUP := &"scent_trails"
-const PUFF_SPACING := 0.16
-const PUFF_SIZE := Vector2(0.34, 0.6)
+const PUFF_SPACING := 0.09
+const PUFF_SIZE := Vector2(0.24, 0.30)
 const FADE_TIME := 0.5
 
 @export var material: ShaderMaterial
-@export var colour := Color(1.0, 0.62, 0.2)
+@export var colour := Color(0.95, 0.20, 0.30)
 
 var _puffs: MultiMeshInstance3D
 var _shown := 0.0
@@ -58,7 +58,7 @@ func _build() -> MultiMeshInstance3D:
 	for i in puffs.instance_count:
 		var along := i * PUFF_SPACING
 		var strand := i % 3
-		var weave := Vector3(sin(along * 0.9 + strand * 2.1), sin(along * 1.4 + strand * 1.7) * 0.6, cos(along * 0.7 + strand * 2.6)) * 0.26
+		var weave := Vector3(sin(along * 0.9 + strand * 2.1), sin(along * 1.4 + strand * 1.7) * 0.6, cos(along * 0.7 + strand * 2.6)) * 0.22
 		var size := random.randf_range(0.7, 1.5)
 		var place := curve.sample_baked(along) + weave
 		puffs.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3(PUFF_SIZE.x * size, PUFF_SIZE.y * size, 1.0)), place))

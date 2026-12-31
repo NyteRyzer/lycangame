@@ -5,7 +5,7 @@
 
 [resource]
 resource_name = "rock"
-albedo_color = Color(0.21, 0.185, 0.165, 1)
+albedo_color = Color(0.4, 0.36, 0.32, 1)
 albedo_texture = ExtResource("1_hm34u")
 roughness = 0.9
 normal_enabled = true

@@ -4,8 +4,8 @@ extends Sense
 ## shows as ripples, through walls and all.
 
 ## Ripple size grows with distance so far sounds can still be found.
-const SIZE_NEAR := 1.6
-const SIZE_PER_METRE := 0.09
+const SIZE_NEAR := 2.0
+const SIZE_PER_METRE := 0.13
 
 @export var ripple: PackedScene
 

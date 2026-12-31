@@ -60,14 +60,14 @@ MATERIALS = {
     "barn": dict(c=(0.20, 0.165, 0.135), r=0.92, tex="wood.png"),
     "log_end": dict(c=(0.46, 0.32, 0.19), r=0.9, tex="log_end.png"),
     "roof_tin": dict(c=(0.20, 0.13, 0.10), r=0.6, m=0.5, tex="grime.png", two=True),
-    "rock": dict(c=(0.21, 0.185, 0.16), r=0.95, tex="grime.png"),
+    "rock": dict(c=(0.24, 0.205, 0.175), r=0.95, tex="../../materials/textures/concrete_basecolor.jpg"),
     "red_cloth": dict(c=(0.30, 0.018, 0.02), r=0.9, two=True),
     "rope": dict(c=(0.24, 0.19, 0.12), r=0.95),
     "yellow_paint": dict(c=(0.55, 0.32, 0.03), r=0.5, m=0.2, tex="grime.png"),
     "work_glow": dict(c=(1, 0.95, 0.85), r=0.5, glow=(1.0, 0.88, 0.66), power=14),
     "phone_glow": dict(c=(0.5, 0.75, 1.0), r=0.4, tex="phone_screen.png", glow=(0.6, 0.8, 1.0), power=2.2),
     "turf": dict(c=(0.075, 0.06, 0.035), r=0.95, tex="grime.png", two=True),
-    "grass": dict(c=(0.21, 0.23, 0.11), r=0.95, two=True),
+    "grass": dict(c=(0.085, 0.10, 0.05), r=0.95, two=True),
     "page_yard": dict(c=(1, 1, 1), r=0.8, tex="../print/yard_sign.png"),
     "page_trail": dict(c=(1, 1, 1), r=0.8, tex="../print/trail_sign.png"),
     "page_calendar": dict(c=(1, 1, 1), r=0.9, tex="../print/calendar.png"),
@@ -1074,10 +1074,10 @@ def boulder(seed):
 
 def grass_tuft(seed):
     p, rng = Prop(), np.random.default_rng(seed)
-    for _ in range(16):
+    for _ in range(24):
         a, lean, tall = rng.uniform(0, 6.3), rng.uniform(0.12, 0.40), rng.uniform(0.18, 0.46)
         foot = np.array([rng.normal(0, 0.09), 0, rng.normal(0, 0.09)])
-        out, side = np.array([np.cos(a), 0, np.sin(a)]), np.array([-np.sin(a), 0, np.cos(a)]) * 0.022
+        out, side = np.array([np.cos(a), 0, np.sin(a)]), np.array([-np.sin(a), 0, np.cos(a)]) * 0.012
         middle = foot + out * lean * 0.35 + np.array([0, tall * 0.65, 0])
         tip = foot + out * lean + np.array([0, tall * 0.92, 0])
         p.tri("grass", [foot - side, foot + side, middle + side * 0.8])

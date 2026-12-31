@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="line_1"]
 script = ExtResource("2")
 speaker = ""
-text = "A pink flip phone, one bar of battery, buzzing itself across the desk."
+text = "A black flip phone, one bar of battery, buzzing itself across the desk."
 
 [sub_resource type="Resource" id="line_2"]
 script = ExtResource("2")

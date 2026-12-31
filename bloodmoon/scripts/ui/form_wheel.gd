@@ -9,8 +9,8 @@ const LEAF_ON := Color(0.93, 0.9, 0.83)
 const INK := Color(0.93, 0.9, 0.83)
 const DARK_INK := Color(0.05, 0.05, 0.07)
 const FAINT := Color(0.93, 0.9, 0.83, 0.32)
-const RADIUS := 268.0
-const INNER := 78.0
+const RADIUS := 290.0
+const INNER := 96.0
 ## Where each form sits: left, up, right. The same way as the D-pad.
 const ANGLES: Array[float] = [PI * 0.86, PI * 0.5, PI * 0.14]
 const HALF := PI * 0.17
@@ -112,12 +112,12 @@ func _draw_leaf(centre: Vector2, index: int) -> void:
 	draw_colored_polygon(outer, LEAF_ON if on else LEAF_OFF)
 	var ink := DARK_INK if on else INK if able else FAINT
 	var out := Vector2(cos(ANGLES[index]), -sin(ANGLES[index]))
-	var middle := centre + out * ((INNER + RADIUS) * 0.5 + push)
+	var middle := centre + out * ((INNER + RADIUS) * 0.5 + push) + Vector2(out.x * 8.0, -10.0 - absf(out.x) * 11.0)
 	if form.icon:
 		var box := form.icon.get_size() * (118.0 / form.icon.get_height())
 		draw_texture_rect(form.icon, Rect2(middle - box * 0.5 - Vector2(0, 22), box), false, ink)
 	_draw_centred(title_font, form.display_name.to_upper(), middle + Vector2(0, 68), 34, ink)
-	var note := "You are here" if worn else "Not enough Instinct" if not able else "[%s]" % _labels[index]
+	var note := "You are here" if worn else "Needs Instinct" if not able else "[%s]" % _labels[index]
 	_draw_centred(font, note, middle + Vector2(0, 92), 20, Color(ink, ink.a * 0.8))
 
 
