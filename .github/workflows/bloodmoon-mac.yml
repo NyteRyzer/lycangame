@@ -1,5 +1,6 @@
 # Builds BLOODMOON's Mac app and starts it on a Mac, from the menu into the first map, and
-# reports how long that took, what it looked like and whether it crashed.
+# reports how long that took, what it looked like and whether it crashed. A tour then goes
+# through every map.
 name: BLOODMOON on a Mac
 on:
   workflow_dispatch:
@@ -19,9 +20,10 @@ jobs:
         include:
           - { way: high_graphics, low: "false" }
           - { way: low_graphics, low: "true" }
+          - { way: tour, low: "false" }
     name: ${{ matrix.way }}
     runs-on: macos-15
-    timeout-minutes: 15
+    timeout-minutes: 45
     env:
       GODOT_VERSION: 4.5-stable
       TEMPLATES: 4.5.stable
@@ -43,7 +45,17 @@ jobs:
       - name: Import
         # Godot 4.5 sometimes aborts here on a Mac. Trying again finishes the job.
         run: for i in 1 2 3 4; do "$GODOT" --headless --path . --import > "$RUNNER_TEMP/out/import.log" 2>&1 && break; echo "import stopped, trying again"; done
+      - name: Tour
+        if: matrix.way == 'tour'
+        timeout-minutes: 35
+        env:
+          SOAK_SHOTS: "1"
+        run: |
+          bad=0; "$GODOT" --path . -s res://tests/soak/tour.gd 2>&1 | cut -c1-3100 || bad=$?
+          echo "ENDED WITH $bad"; ls "$HOME/Library/Logs/DiagnosticReports" 2>/dev/null || true
+          exit $bad
       - name: Build
+        if: matrix.way != 'tour'
         run: |
           time "$GODOT" --headless --path . --export-release macOS "$RUNNER_TEMP/out/BLOODMOON-macOS.zip" > "$RUNNER_TEMP/out/export.log" 2>&1
           grep -E "ERROR|WARNING" "$RUNNER_TEMP/out/export.log" | sort | uniq -c | sort -rn | head -12 || true
@@ -51,11 +63,12 @@ jobs:
           cd "$RUNNER_TEMP/out" && unzip -q BLOODMOON-macOS.zip && codesign --verify --deep --strict --verbose=2 BLOODMOON.app
           rm -rf "$HOME/Library/Application Support/Godot/app_userdata"
       - name: Play
+        if: matrix.way != 'tour'
         env:
           LOW_GRAPHICS: ${{ matrix.low }}
         run: bash tests/soak/on_a_mac.sh "$RUNNER_TEMP/out/BLOODMOON.app" "$RUNNER_TEMP/out"
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && matrix.way != 'tour'
         with:
           name: BLOODMOON-macOS-${{ matrix.way }}
           path: ${{ runner.temp }}/out/BLOODMOON-macOS.zip

@@ -13,6 +13,9 @@ config_version=5
 config/name="BLOODMOON"
 config/description="A supernatural action RPG in a backroad American county in 2006."
 config/version="0.7"
+; Screens set the pace. This is for windows that are covered up, which would run as fast as they can,
+; and Godot 4.5 can crash in its sound thread at thousands of frames a second.
+run/max_fps=144
 run/flush_stdout_on_print=true
 run/main_scene="res://scenes/ui/main_menu.tscn"
 config/features=PackedStringArray("4.5", "Forward Plus")

@@ -25,6 +25,7 @@ if until_seen Menu 200; then
   echo "starting at $(now) s"; key 36; sleep 10; picture loading
   if until_seen AshfordBlock 420; then
     sleep 1; picture ashford
+    for i in 1 2 3 4 5 6 7 8 9 10 11 12; do key 14; sleep 0.4; done; sleep 1; picture free
     hold w 2; echo "changing at $(now) s"; key 19; sleep 0.7; picture changing; sleep 3; picture hybrid
     hold w 2; key 20; sleep 4; picture wolf; key 53; sleep 1; picture paused
   fi

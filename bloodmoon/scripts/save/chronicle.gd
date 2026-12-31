@@ -68,6 +68,8 @@ const STAGES: Array[StringName] = [&"", &"open", &"hunt", &"closed"]
 static var car_map := ""
 static var car_position := Vector3.ZERO
 static var car_turned := 0.0
+## At the wheel when the game was saved.
+static var driving := false
 
 
 static func _static_init() -> void:
@@ -170,6 +172,7 @@ static func to_dictionary() -> Dictionary:
 		"minutes": minutes, "map": map, "position": [position.x, position.y, position.z], "turned": turned,
 		"form": form, "instinct": instinct, "health": health, "tool": String(tool),
 		"car_map": car_map, "car_position": [car_position.x, car_position.y, car_position.z], "car_turned": car_turned,
+		"driving": driving,
 	}
 
 
@@ -200,6 +203,7 @@ static func from_dictionary(data: Dictionary) -> void:
 	at = data.get("car_position", [0, 0, 0])
 	car_position = Vector3(at[0], at[1], at[2])
 	car_turned = float(data.get("car_turned", 0.0))
+	driving = bool(data.get("driving", false))
 	news.changed.emit()
 
 

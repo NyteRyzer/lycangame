@@ -104,3 +104,80 @@ func test_the_ending_turns_its_pages_and_goes_to_the_menu() -> void:
 	await _wait_for(MENU)
 	check(get_tree().current_scene.scene_file_path == MENU, "should end at the menu")
 	_leave()
+
+
+## Somebody who hears something important and then quits should not have to hear it again.
+func test_what_somebody_said_is_saved() -> void:
+	Chronicle.reset()
+	get_tree().change_scene_to_file("res://scenes/locations/store.tscn")
+	await _wait_for("res://scenes/locations/store.tscn")
+	await seconds(1.0)
+	var map := get_tree().current_scene
+	var player := map.get_node("Player") as Player
+	var hud := map.get_node("Hud") as Hud
+	check(not Chronicle.has_flag(&"met_mabel"), "should not have met yet")
+	var talker := map.find_children("*", "Talker", true, false).filter(func(one: Talker) -> bool: return one.talk == "mabel")[0] as Talker
+	talker.start(player)
+	for i in 400:
+		await frames(1)
+		if hud.choices().visible:
+			hud.choices().chosen.emit(hud.choices().words().size() - 1)
+		elif hud.line_text() != "":
+			hud._advance()
+		if player.is_free() and i > 20:
+			break
+	check(Chronicle.has_flag(&"met_mabel"), "should have met")
+	await seconds(0.3)
+	Chronicle.reset()
+	check(SaveFile.read(), "there should be a save")
+	check(Chronicle.has_flag(&"met_mabel"), "should be remembered")
+	_leave()
+
+
+func _leave_for_the_menu_and_carry_on(map: String) -> Player:
+	var hud := get_tree().current_scene.get_node("Hud") as Hud
+	hud.set_paused(true)
+	(hud.get_node("%Menu") as Button).pressed.emit()
+	await _wait_for(MENU)
+	Chronicle.reset()
+	((get_tree().current_scene as MainMenu).get_node("%CarryOn") as Button).pressed.emit()
+	await _wait_for(map)
+	await seconds(0.5)
+	return get_tree().get_first_node_in_group(Player.GROUP) as Player
+
+
+func test_leaving_for_the_menu_saves_what_was_picked_up_and_where() -> void:
+	var store := "res://scenes/locations/store.tscn"
+	get_tree().change_scene_to_file(store)
+	await _wait_for(store)
+	await seconds(1.0)
+	var player := get_tree().current_scene.get_node("Player") as Player
+	player.global_position += Vector3(0.0, 0.0, -0.8)
+	Chronicle.give(&"salt", 3)
+	await seconds(0.3)
+	var spot := player.global_position
+	player = await _leave_for_the_menu_and_carry_on(store)
+	check(Chronicle.count(&"salt") == 3, "should still have the salt")
+	check(player.global_position.distance_to(spot) < 0.3, "should be back at %s, is at %s" % [spot, player.global_position])
+	_leave()
+
+
+func test_leaving_at_the_wheel_comes_back_at_the_wheel() -> void:
+	var county := "res://scenes/locations/county.tscn"
+	get_tree().change_scene_to_file(county)
+	await _wait_for(county)
+	await seconds(1.0)
+	var player := get_tree().current_scene.get_node("Player") as Player
+	Chronicle.give(&"car_keys")
+	Chronicle.car_map = ASHFORD
+	var car := get_tree().get_first_node_in_group(Car.GROUP) as Car
+	car.put_at(player.global_position + Vector3.UP * 0.2, 1.2)
+	player.change_state(&"drive", car)
+	await seconds(0.5)
+	var spot := car.global_position
+	player = await _leave_for_the_menu_and_carry_on(county)
+	check(player.state_name() == &"drive", "should be driving, is in %s" % player.state_name())
+	car = get_tree().get_first_node_in_group(Car.GROUP) as Car
+	check(car.visible and car.global_position.distance_to(spot) < 0.6, "the car should be at %s, is at %s" % [spot, car.global_position])
+	near(angle_difference(car.heading(), 1.2), 0.0, 0.1, "should point the same way")
+	_leave()

@@ -87,7 +87,7 @@ static func of(node: Node) -> Hud:
 
 func _ready() -> void:
 	_resume.pressed.connect(set_paused.bind(false))
-	_quit.pressed.connect(get_tree().quit)
+	_quit.pressed.connect(_leave_the_game)
 	_graphics.pressed.connect(_switch_graphics)
 	_menu.pressed.connect(_leave_for_menu)
 	for bus: StringName in _volumes:
@@ -113,6 +113,8 @@ func _exit_tree() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and is_node_ready() and not is_paused():
 		set_paused(true)
+	elif what == NOTIFICATION_WM_CLOSE_REQUEST:
+		_keep()
 
 
 func _process(delta: float) -> void:
@@ -540,7 +542,20 @@ func is_paused() -> bool:
 	return _pause.visible
 
 
+## Nobody expects to lose anything by stopping. In a fight or in the middle of a talk it is the
+## last save that counts.
+func _keep() -> void:
+	if is_instance_valid(_player) and (_player.is_free() or _player.state_name() == &"drive"):
+		Travel.keep(_player)
+
+
+func _leave_the_game() -> void:
+	_keep()
+	get_tree().quit()
+
+
 func _leave_for_menu() -> void:
+	_keep()
 	set_paused(false)
 	get_tree().change_scene_to_file(MENU)
 

@@ -128,3 +128,7 @@ Python 3 with NumPy and Pillow, and the Quaternius packs unzipped:
 `tests/run_tests.gd` runs every `test_*.gd` and fails a test on any engine or script error as well as on a failed check. `test_ashford_block.gd` plays the real map: it walks the route, climbs to the roof, uses everything, and runs at every edge from 18 starting points in each form. `test_blackwood_yard.gd` does the same and proves which form can get where.
 
 `test_playthrough.gd` plays the story through the real maps and menus. `tests/helpers/bot.gd` walks, talks, fights and drives by pressing the same buttons a person does, and never moves the hunter itself.
+
+Once in several hundred runs a test ends in "signal 11" with no result. That is Godot 4.5's sound thread, which can read a sound's settings after they were thrown away. It needs thousands of frames a second on a crowded machine, happens without any of the game's code, and is why `run/max_fps` is set. Run that test again.
+
+`tests/soak/` is for a machine with a screen: `tour.gd` goes through every map, `random_play.gd` presses everything, `on_a_mac.sh` opens the finished app.

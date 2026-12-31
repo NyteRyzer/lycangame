@@ -61,7 +61,7 @@ static func carry_on(tree: SceneTree) -> bool:
 	if not SaveFile.read() or not ResourceLoader.exists(Chronicle.map):
 		return false
 	_arrive_at = REMEMBERED
-	_driving = false
+	_driving = Chronicle.driving
 	_form = 0
 	_instinct = Chronicle.instinct
 	_health = maxf(Chronicle.health, Health.FULL * 0.3)
@@ -78,6 +78,9 @@ static func keep(player: Player) -> bool:
 	Chronicle.map = map.scene_file_path
 	Chronicle.position = player.global_position
 	Chronicle.turned = player.view_yaw
+	Chronicle.driving = player.state_name() == &"drive"
+	if Chronicle.driving:
+		Chronicle.turned = player.facing + PI  # which way the car points
 	Chronicle.instinct = player.instinct.amount
 	Chronicle.health = player.health.amount
 	return SaveFile.write()
