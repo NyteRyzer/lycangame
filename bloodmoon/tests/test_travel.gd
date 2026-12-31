@@ -63,3 +63,18 @@ func test_a_new_game_starts_fresh() -> void:
 	check(_player().is_human(), "should be human")
 	near(_player().global_position.x, -21.0, 0.2, "should be at the usual start")
 	await _finish()
+
+
+func test_pausing_on_the_way_out_does_not_freeze_the_next_map() -> void:
+	await _start(ASHFORD)
+	var map := get_tree().current_scene
+	var way_out := map.find_child("WayOut*", true, false) as MapExit
+	way_out.get_node("Interactable").interact(_player())
+	await frames(5)
+	(map.get_node("Hud") as Hud).set_paused(true)
+	await get_tree().create_timer(2.0, true).timeout
+	check(get_tree().paused == (get_tree().current_scene.get_node("Hud") as Hud).is_paused(), "the game is paused with no pause menu showing")
+	(get_tree().current_scene.get_node("Hud") as Hud).set_paused(false)
+	await seconds(1.0)
+	check(get_tree().current_scene.name == "BlackwoodYard", "should still arrive")
+	await _finish()

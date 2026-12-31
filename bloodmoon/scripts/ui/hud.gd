@@ -97,6 +97,7 @@ func fade_in() -> void:
 func _fade_to(dark: float) -> void:
 	_fade.visible = true
 	var tween := create_tween()
+	tween.set_pause_mode(Tween.TWEEN_PAUSE_STOP)  # or a paused game would change maps
 	tween.tween_property(_fade, "color:a", dark, FADE_TIME)
 	await tween.finished
 	_fade.visible = dark > 0.0

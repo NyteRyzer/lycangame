@@ -41,7 +41,7 @@ func update(delta: float) -> void:
 
 func _swap() -> void:
 	# Something may have moved in since this was asked for.
-	var fit := player.find_fit(_next)
+	var fit := FormFit.find(player, _next)
 	if fit == null:
 		player.refuse(&"cramped")
 		player.change_state(&"ground")

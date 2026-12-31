@@ -965,7 +965,7 @@ def flip_phone():
     """Open, lying on its back. The hinge is along X."""
     p = Prop()
     p.box("black", (0, 0.008, 0.045), (0.048, 0.016, 0.088), 0.005)
-    lid = rot("x", -68)
+    lid = rot("x", 68)
     p.box("black", np.array([0, 0.014, 0]) + lid @ np.array([0, 0.005, -0.045]), (0.048, 0.011, 0.088), 0.004, lid)
     p.page("phone_glow", np.array([0, 0.014, 0]) + lid @ np.array([0, 0.0112, -0.048]), 0.036, 0.045, lid @ rot("x", -90))
     for row in range(4):

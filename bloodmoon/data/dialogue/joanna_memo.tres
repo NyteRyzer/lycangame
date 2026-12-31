@@ -36,7 +36,7 @@ text = "If somebody finds this, don't look for what did it. Look for me. I'm the
 [sub_resource type="Resource" id="line_7"]
 script = ExtResource("2")
 speaker = ""
-text = "The battery dies in your hand."
+text = "The memo ends. The phone has stopped buzzing."
 
 [resource]
 script = ExtResource("1")

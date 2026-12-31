@@ -17,8 +17,6 @@ const FALL_LIMIT := -12.0
 ## must not also open it again.
 const RELEASE_TIME := 0.12
 
-## How far to the side a bigger body may shift to find room for itself.
-const FIT_SHIFTS: Array[float] = [0.0, 0.15, 0.3, 0.45, 0.6]
 ## Asking to change while in the air or in the middle of a blow is remembered this long.
 const CHANGE_GRACE := 0.45
 
@@ -38,11 +36,14 @@ var intent := PlayerIntent.new()
 ## Anything with poll() -> PlayerIntent. Tests swap in their own.
 var input_source: Object
 var slide_ready_in := 0.0
+## True while picking a form: time is slow and other buttons do nothing.
+var choosing := false
 
 var _state: PlayerState
 var _states: Dictionary[StringName, PlayerState] = {}
 var _jump_wanted_for := 0.0
 var _low := false
+## Jump, slide, use and attack are ignored until this runs out.
 var _deaf_for := 0.0
 var _safe_position := Vector3.ZERO
 var _safe_in := 0.0
@@ -54,8 +55,6 @@ var _model_tilt := 0.0
 var _wanted_form: FormConfig
 var _wanted_for := 0.0
 var _sense: Sense
-## True while picking a form: time is slow and other buttons do nothing.
-var choosing := false
 
 @onready var animator: CharacterAnimator = $Animator
 @onready var ledges: LedgeDetector = $LedgeDetector
@@ -103,7 +102,7 @@ func _meet_hud(arrived: bool) -> void:
 
 ## Swaps the body, sizes, animations and sense at once, with no show. request_form is the
 ## way to change during play.
-func apply_form(new_form: FormConfig, fit: Fit = null) -> void:
+func apply_form(new_form: FormConfig, fit: FormFit = null) -> void:
 	form = new_form
 	for child in _model.get_children():
 		_model.remove_child(child)
@@ -135,13 +134,8 @@ func sense() -> Sense:
 
 func _physics_process(delta: float) -> void:
 	intent = input_source.call(&"poll")
-	if _deaf_for > 0.0:
-		_deaf_for -= delta
-		intent.jump = false
-		intent.dodge = false
-		intent.interact = false
-		intent.attack = false
-	if choosing:
+	_deaf_for -= delta
+	if choosing or _deaf_for > 0.0:
 		intent.jump = false
 		intent.dodge = false
 		intent.interact = false
@@ -209,17 +203,6 @@ func take_jump() -> bool:
 
 # ---------------------------------------------------------- changing form
 
-## Room found for a body: where its feet go, and whether it has to stay low.
-class Fit:
-	extends RefCounted
-	var feet: Vector3
-	var low: bool
-
-	func _init(at: Vector3, crouched: bool) -> void:
-		feet = at
-		low = crouched
-
-
 ## Starts turning into another form. Returns nothing if it worked, otherwise why not:
 ## &"same", &"busy", &"tired" or &"cramped".
 func request_form(next: FormConfig) -> StringName:
@@ -229,7 +212,7 @@ func request_form(next: FormConfig) -> StringName:
 		return &"busy"
 	if not instinct.covers(next.instinct_cost):
 		return refuse(&"tired")
-	if find_fit(next) == null:
+	if FormFit.find(self, next) == null:
 		return refuse(&"cramped")
 	change_state(&"change", next)
 	return &""
@@ -272,26 +255,6 @@ func _live_with_form(delta: float) -> void:
 		_wanted_form = null
 	elif _wanted_for <= 0.0 or state_name() == &"busy":
 		_wanted_form = null
-
-
-## Where another form's body could go without leaving the spot, or null. Prefers standing.
-func find_fit(next: FormConfig) -> Fit:
-	for low: bool in [false, true]:
-		for shift in FIT_SHIFTS:
-			for turn in 1 if shift == 0.0 else 8:
-				var aside := Vector3.FORWARD.rotated(Vector3.UP, turn * TAU / 8.0) * shift
-				if shift > 0.0 and (test_move(global_transform, aside) or not _has_floor(global_position + aside)):
-					continue
-				if _fits(next, global_position + aside, low):
-					return Fit.new(global_position + aside, low)
-		if next != forms[0]:
-			break  # only the hunter is small enough to turn up crawling
-	return null
-
-
-func _has_floor(at: Vector3) -> bool:
-	var query := PhysicsRayQueryParameters3D.create(at + Vector3.UP * 0.3, at + Vector3.DOWN * 0.3, collision_mask, [get_rid()])
-	return not get_world_3d().direct_space_state.intersect_ray(query).is_empty()
 
 
 ## Makes the body look larger or smaller than it is, for the strain of changing.
@@ -444,19 +407,7 @@ func try_stand() -> bool:
 
 ## Whether the standing body fits with its feet at this point.
 func has_room_at(feet: Vector3) -> bool:
-	return _fits(form, feet, false)
-
-
-func _fits(who: FormConfig, feet: Vector3, low: bool) -> bool:
-	var body := CylinderShape3D.new()
-	body.radius = who.radius - 0.02
-	body.height = (who.slide_height if low else who.stand_height) - 0.08
-	var query := PhysicsShapeQueryParameters3D.new()
-	query.shape = body
-	query.transform.origin = feet + Vector3.UP * (0.06 + body.height * 0.5)
-	query.collision_mask = collision_mask
-	query.exclude = [get_rid()]
-	return get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty()
+	return FormFit.fits(self, form, feet, false)
 
 
 func _set_height(height: float) -> void:
