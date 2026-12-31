@@ -5,7 +5,7 @@ name: BLOODMOON on a Mac
 on:
   workflow_dispatch:
   push:
-    branches: ["claude/peaceful-meitner-xkfx1g"]
+    branches: ["bloodmoon"]
     paths: [".github/workflows/bloodmoon-mac.yml", "bloodmoon/export_presets.cfg", "bloodmoon/project.godot", "bloodmoon/tests/soak/**"]
 permissions:
   contents: read
