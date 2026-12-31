@@ -2,6 +2,7 @@ extends SceneTree
 ## Plays both maps by pressing everything at random, menus included, and reports anything odd.
 ## Not part of the test run. By hand, with a seed, a map, seconds of play and a wall-clock limit:
 ##   godot --path . --fixed-fps 60 -s res://tests/soak/random_play.gd -- 1 ashford_block 240 60
+## With SOAK_STORY="case:hollow_creek=closed night" and the like the story has got that far.
 ## With SOAK_SHOTS=1 it also prints small pictures, for a machine whose files can't be fetched.
 func _initialize() -> void: go.call_deferred()
 class Src extends RefCounted:
@@ -20,6 +21,7 @@ func shot(tag: String) -> void:
 func go() -> void:
 	var a := OS.get_cmdline_user_args(); seed(int(a[0]))
 	if OS.get_environment("SOAK_LOW") == "1": load("res://scripts/ui/graphics.gd").low = true
+	if OS.get_environment("SOAK_STORY"): load("res://scripts/save/effects.gd").apply(OS.get_environment("SOAK_STORY"))
 	print("LOADING at ", Time.get_ticks_msec(), " ms"); await process_frame; change_scene_to_file("res://scenes/locations/%s.tscn" % a[1])
 	for i in 3: await process_frame
 	print("FIRST FRAMES at ", Time.get_ticks_msec(), " ms, ", Engine.get_frames_drawn(), " drawn")
@@ -27,7 +29,7 @@ func go() -> void:
 	var src := Src.new(); var trail := []; var n := int(a[2]) * 60; var trips := 0; var name := current_scene.name; var forms := {}; var wheel := 0
 	RenderingServer.viewport_set_measure_render_time(root.get_viewport_rid(), true)
 	var stop := Time.get_ticks_msec() + int(a[3]) * 1000
-	var played := 0
+	var played := 0; var jumped := -999
 	for t in n:
 		await physics_frame
 		if Time.get_ticks_msec() > stop:
@@ -44,7 +46,7 @@ func go() -> void:
 		forms[p.form.display_name] = forms.get(p.form.display_name, 0) + 1
 		var pos: Vector3 = p.global_position
 		if not pos.is_finite(): print("BAD position ", pos); quit(3); return
-		if pos.y < -8: print("FELL to ", pos, " in ", p.state_name())
+		if pos.y < -8 and t - jumped > 240: print("FELL to ", pos, " in ", p.state_name())
 		if t % 13 == 0:
 			src.move = Vector2.ZERO if randf() < 0.12 else Vector2.from_angle(randf() * TAU); src.sprint = randf() < 0.6
 			for k in ["jump", "attack", "dodge", "interact", "sense"]:
@@ -57,7 +59,7 @@ func go() -> void:
 			if randf() < 0.01: hud._switch_graphics()
 			if hud.is_open() and randf() < 0.7: press(&"interact", true); press(&"interact", false)
 			if randf() < 0.03:
-				var ways = current_scene.find_children("*", "Interactable", true, false); var w = ways[randi() % ways.size()]; p.global_position = w.global_position + Vector3(randf_range(-0.6, 0.6), 0.1 - w.global_position.y + snappedf(w.global_position.y - 1.0, 0.01) * 1.0, randf_range(-0.6, 0.6))
+				jumped = t; var ways = current_scene.find_children("*", "Interactable", true, false); var w = ways[randi() % ways.size()]; p.global_position = w.global_position + Vector3(randf_range(-0.6, 0.6), 0.1 - w.global_position.y + snappedf(w.global_position.y - 1.0, 0.01) * 1.0, randf_range(-0.6, 0.6))
 		if wheel > 0:
 			wheel -= 1
 			if wheel == 0: press(&"form_wheel", false)

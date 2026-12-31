@@ -4,7 +4,8 @@ extends PlayerState
 
 
 func enter(clip_role: Variant) -> void:
-	player.animator.play(clip_role, 0.3)
+	# Beasts have nothing to hold a page with. They stand still and look.
+	player.animator.play(clip_role if player.animator.has_role(clip_role) else &"idle", 0.3)
 
 
 func update(delta: float) -> void:

@@ -22,6 +22,8 @@ signal picture_taken(subject: Photograph)
 
 ## Below this height the hunter has left the map.
 const FALL_LIMIT := -12.0
+## Falls this close together count as one, in seconds.
+const TWO_FALLS := 4.0
 const GROUP := &"hunter"
 ## Physics layer of the ground, walls and furniture.
 const WORLD := 1
@@ -65,6 +67,9 @@ var _low := false
 ## Jump, slide, use and attack are ignored until this runs out.
 var _deaf_for := 0.0
 var _safe_position := Vector3.ZERO
+## Where they came into the map.
+var _came_in_at := Vector3.ZERO
+var _fell_at := -INF
 var _safe_in := 0.0
 ## Hides sudden height changes from curbs: the body snaps, the model eases after it.
 var _model_drop := 0.0
@@ -117,6 +122,7 @@ func _ready() -> void:
 	if not arrived:
 		apply_form(forms[0])
 	_safe_position = global_position
+	_came_in_at = global_position
 	# Turning the node in a scene sets which way the hunter starts out facing and looking.
 	view_yaw = rotation.y
 	camera.yaw = view_yaw
@@ -365,7 +371,8 @@ func _live_with_form(delta: float) -> void:
 		_sense.set_active(not _sense.active)
 	if instinct.is_empty() and not is_human() and not affliction.is_lost:
 		want_form(forms[0])  # and keeps wanting it until there is a chance
-	_wanted_for -= delta
+	if state_name() != &"attack":  # asked for in the middle of a blow, it happens after
+		_wanted_for -= delta
 	if _wanted_form and _can_change_now():
 		request_form(_wanted_form)
 		_wanted_form = null
@@ -622,8 +629,13 @@ func _remember_safe_ground(delta: float) -> void:
 		_safe_position = global_position
 
 
-## Puts the hunter back on the last ground they stood on.
+## Puts the hunter back on the last ground they stood on. If they fall from there as well it
+## was no good, and they go back to where they came in.
 func respawn() -> void:
+	var now := Engine.get_physics_frames() / float(Engine.physics_ticks_per_second)
+	if now - _fell_at < TWO_FALLS:
+		_safe_position = _came_in_at
+	_fell_at = now
 	velocity = Vector3.ZERO
 	global_position = _safe_position + Vector3.UP * 0.05
 	reset_physics_interpolation()

@@ -98,6 +98,23 @@ func test_running_out_in_the_air_waits_for_the_ground() -> void:
 	check(_is(player, HUMAN), "should turn back after landing")
 
 
+func test_asked_for_in_the_middle_of_a_blow_it_happens_after() -> void:
+	add_floor()
+	var player := await add_player()
+	await _change(player, WOLF)
+	player.input_source.attack = true
+	await seconds(0.1)
+	check(player.state_name() == &"attack", "should be in the middle of a blow, is in %s" % player.state_name())
+	player.input_source.form = HUMAN
+	for i in 180:
+		if player.state_name() == &"change":
+			break
+		await frames(1)
+	check(player.state_name() == &"change", "should turn human once the blow is over")
+	await seconds(CHANGE_TIME)
+	check(_is(player, HUMAN), "should be human")
+
+
 func test_too_tired_to_change() -> void:
 	add_floor()
 	var hud := add_hud()

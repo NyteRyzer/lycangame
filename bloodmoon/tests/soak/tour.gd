@@ -44,11 +44,16 @@ func _look_round(map: String) -> void:
 	var from := Time.get_ticks_msec()
 	await _picture(map)
 	for form in [1, 2, 0]:
+		Chronicle.control = 100.0
+		_player().instinct.amount = Instinct.FULL
+		_player().health.amount = Health.FULL
 		_press(StringName("form_%s" % ["human", "hybrid", "wolf"][form]))
 		await _wait(0.8)
 		if map == "county":
 			await _picture("changing_%d" % form)
 		await _wait(2.4)
+		if _player().forms.find(_player().form) != form:
+			print("DID NOT CHANGE: form %d in %s, %s, control %d, beast loose %s" % [form, map, _player().state_name(), Chronicle.control, _player().affliction.is_lost])
 		Input.action_press(&"move_forward")
 		Input.action_press(&"sprint")
 		_press(&"sense")

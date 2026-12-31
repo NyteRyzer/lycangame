@@ -228,3 +228,19 @@ func test_dodging_as_soon_as_the_feet_are_found_again() -> void:
 	player.input_source.dodge = true
 	await seconds(0.3)
 	check(player.state_name() == &"slide", "the dodge was lost, now %s" % player.state_name())
+
+
+## Clues can be looked at in any form, but only people have hands to hold a page with.
+func test_every_form_can_look_closely() -> void:
+	add_floor()
+	var player := await add_player()
+	for form in player.forms:
+		player.apply_form(form)
+		player.input_source.move = Vector2(0, 1)
+		await seconds(0.5)
+		player.input_source.move = Vector2.ZERO
+		player.begin_busy(&"read", player.global_position + Vector3(0, 0, 2))
+		await seconds(0.5)
+		check(player.animator.current_role() == (&"read" if form == player.forms[0] else &"idle"), "%s should stand still to look, is in %s" % [form.display_name, player.animator.current_role()])
+		player.end_busy()
+		await seconds(0.3)

@@ -213,6 +213,21 @@ func test_slide_under_something_low() -> void:
 	check(not player.is_low() and player.state_name() == &"ground", "should stand up once clear")
 
 
+func test_does_not_fall_for_ever() -> void:
+	add_box(Vector3(4, 1, 4), Vector3(0, -1, 0))
+	var player := await add_player()
+	await seconds(0.7)
+	# Ground that turned out not to be safe at all.
+	player._safe_position = Vector3(30, 0, 0)
+	player.global_position = Vector3(30, -11, 0)
+	for i in 600:
+		await frames(1)
+		if player.is_on_floor():
+			break
+	near(player.global_position.x, 0.0, 0.1, "should be back where they came in")
+	near(player.global_position.y, 0.0, 0.05, "should be on the platform")
+
+
 func test_returns_after_falling_out_of_the_world() -> void:
 	add_box(Vector3(4, 1, 4), Vector3(0, -1, 0))
 	var player := await add_player()
