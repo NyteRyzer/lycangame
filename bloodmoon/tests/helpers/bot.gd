@@ -495,7 +495,15 @@ func fight(limit := 180.0, done := Callable()) -> bool:
 		if not p.is_free():
 			Input.action_release(&"move_forward")
 			continue
-		if (p.is_human() or gap > 3.0) and p.form != p.forms[1] and p.instinct.amount > 45.0 and not p.affliction.is_suppressed():
+		if foe.creature.fades and Chronicle.count(&"salt") > 0:  # fists go straight through her
+			if not p.is_human():
+				await press(&"form_human")
+				continue
+			if gap < 2.5 and await hold(&"salt"):
+				await press(&"use_tool")
+				await wait(0.8)
+				continue
+		elif (p.is_human() or gap > 3.0) and p.form != p.forms[1] and p.instinct.amount > 45.0 and not p.affliction.is_suppressed():
 			await press(&"form_hybrid")
 			continue
 		if p.is_human() and p.health.share() < 0.5 and Chronicle.count(&"bandage") > 0:
@@ -554,6 +562,11 @@ func drive(places: Array[Vector2], to_map := "") -> void:
 	var here := map()
 	var slow := 0.0
 	var next := 0
+	var turning := 0.0
+	var phase := 0.0
+	var stood := 0.0
+	var backing := false
+	var spent_turning := 0.0
 	for i in 60 * 120:
 		await tree().physics_frame
 		if map() != here:
@@ -568,6 +581,23 @@ func drive(places: Array[Vector2], to_map := "") -> void:
 			break
 		var to := places[mini(next, places.size() - 1)] - at
 		var turn := angle_difference(car.heading(), atan2(to.x, to.y))
+		if absf(turn) > 1.3 or turning > 0.0:  # facing the wrong way: forward and back until it isn't
+			turning = maxf(turning - 1.0 / 60.0, 0.0)
+			phase += 1.0 / 60.0
+			stood = stood + 1.0 / 60.0 if absf(car.speed) < 0.5 else 0.0
+			if phase > 2.6 or stood > 0.7:
+				backing = not backing
+				phase = 0.0
+				stood = 0.0
+			if absf(turn) > 1.3:
+				turning = 0.4
+			spent_turning += 1.0 / 60.0
+			if spent_turning > 45.0:
+				fail("could not turn the car round at %s" % at)
+				return
+			_steer(signf(-turn) * (-1.0 if backing else 1.0), (-1.0 if car.speed > -3.0 else 0.0) if backing else (1.0 if car.speed < 3.5 else 0.0))
+			slow = 0.0
+			continue
 		var cautious := 6.0 if absf(turn) > 0.35 else 14.0
 		_steer(-turn * 2.5, 1.0 if car.speed < cautious else (-0.6 if car.speed > cautious + 3.0 else 0.0))
 		slow = slow + 1.0 / 60.0 if car.speed < 0.6 else 0.0
@@ -684,3 +714,75 @@ func run_at(to: Vector3, press_at := INF, action := &"jump", sprinting := true, 
 		await tree().physics_frame
 	let_go()
 	return false
+
+
+# ------------------------------------------------------------ further helpers
+
+## Carries on from a save made up of these Effects, as if the story so far had been played.
+func carry_on_with(effects: String, map_path: String, at: Vector3, turned := 0.0, minutes := 20.5 * 60.0) -> void:
+	Chronicle.reset()
+	Chronicle.minutes = minutes
+	Effects.apply(effects)
+	Chronicle.map = map_path
+	Chronicle.position = at
+	Chronicle.turned = deg_to_rad(turned)
+	SaveFile.write()
+	Chronicle.reset()
+	await open_menu()
+	await choose_in_menu("CarryOn")
+
+
+## Gets behind the wheel.
+func get_in(path: String) -> void:
+	await use(path)
+	await wait(1.2)
+	if not lost and player().state_name() != &"drive":
+		fail("could not get into the car: '%s'" % hud().note_text())
+
+
+## Picks something from what is carried, by pressing the same button until it comes up.
+func hold(tool: StringName) -> bool:
+	for i in 12:
+		if player().toolbelt.current() == tool:
+			return true
+		await press(&"next_tool")
+	return fail("has no %s to hold" % tool)
+
+
+## Walks up to somebody and takes a picture of their face.
+func photograph(path: String) -> void:
+	if lost or not await be(0) or not await hold(&"camera"):
+		return
+	var subject := thing(path + "/Portrait") as Photograph
+	if lost:
+		return
+	note("takes a picture of " + path)
+	var caught: Array[Photograph] = []
+	var on_taken := func(what: Photograph) -> void: caught.append(what)
+	player().picture_taken.connect(on_taken)
+	for tries in 4:
+		var around := Vector3(3.4, 0, 0).rotated(Vector3.UP, atan2(player().global_position.x - subject.global_position.x, player().global_position.z - subject.global_position.z) - PI / 2.0 + tries * 0.8)
+		var spot := NavigationServer3D.map_get_closest_point(_ways, subject.global_position + around + Vector3.DOWN * 1.5)
+		if not await go_to(spot, 0.5):
+			return
+		Input.action_press(&"aim")
+		for i in 50:
+			var to := subject.global_position - player().camera.camera.global_position
+			look_along(to * Vector3(1, 0, 1), 1.0 / 60.0)
+			player().camera.pitch = lerpf(player().camera.pitch, atan2(to.y, Vector2(to.x, to.z).length()), 0.2)
+			await tree().physics_frame
+		await press(&"attack")
+		await wait(0.4)
+		Input.action_release(&"aim")
+		await wait(0.4)
+		if subject in caught:
+			player().picture_taken.disconnect(on_taken)
+			return
+	fail("could not get a picture of " + path)
+
+
+func done() -> void:
+	if _ways.is_valid():
+		NavigationServer3D.free_rid(_region)
+		NavigationServer3D.free_rid(_ways)
+	_ways = RID()

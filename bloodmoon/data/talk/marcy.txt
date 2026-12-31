@@ -63,7 +63,7 @@ do marcy_salt item:salt+3
 
 [after]
 if marcy_code -> bye
-MARCY: Nine fourteen last night, and nothing. Just me. I cried on the air. We got calls.
+MARCY: She's gone. You can hear it. The quiet's a different quiet. I cried on the air, and we got calls.
 MARCY: And with her gone I can hear what was under her. It's men, reading numbers. They change the guard on the ridge at ten, two and six, and for half an hour there's nobody at the door.
 do marcy_code knows_patrol item:station_key
 MARCY: One of them left this in my lot in the summer. It opens something. Not my door, I tried.

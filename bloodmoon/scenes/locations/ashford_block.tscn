@@ -2105,11 +2105,19 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 22, 
 [node name="BarricadeSign" parent="Street" instance=ExtResource("62_2cu7c")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 27, -0.15, -1.5)
 
+[node name="OnlyWhen" type="Node" parent="Street/BarricadeSign"]
+script = ExtResource("88_hgw8t")
+condition = "!bridge_open"
+
 [node name="Barricade" parent="Street" instance=ExtResource("63_t6c0q")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -27, -0.15, -1.5)
 
 [node name="Barricade2" parent="Street" instance=ExtResource("63_t6c0q")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 27, -0.15, 1.5)
+
+[node name="OnlyWhen" type="Node" parent="Street/Barricade2"]
+script = ExtResource("88_hgw8t")
+condition = "!bridge_open"
 
 [node name="Barricade3" parent="Street" instance=ExtResource("63_t6c0q")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -27, -0.15, 1.5)
@@ -2795,7 +2803,7 @@ timetable = "8 Hotel Arms_Folded
 16 away"
 
 [node name="SheriffCar" type="StaticBody3D" parent="Story" instance=ExtResource("87_b8ogl")]
-transform = Transform3D(0.9781476, 0, 0.2079117, 0, 1, 0, -0.2079117, 0, 0.9781476, 31.5, -0.15, -1.6)
+transform = Transform3D(0.06975651, 0, 0.9975641, 0, 1, 0, -0.9975641, 0, 0.06975651, 32, -0.15, -3.2)
 collision_mask = 0
 
 [node name="RoadEndEast" type="StaticBody3D" parent="Story"]
