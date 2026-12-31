@@ -3,6 +3,9 @@
 # prints how long everything took, pictures of the screen, and whether it closed by itself.
 param([string]$App, [string]$Out)
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+Add-Type -Namespace Win -Name Keys -MemberDefinition '[DllImport("user32.dll")] public static extern void keybd_event(byte vk, byte scan, uint flags, System.IntPtr extra);'
+# The key itself and its place on the keyboard. The game goes by the place, as a real keyboard gives it.
+$places = @{ enter = @(0x0D, 0x1C); e = @(0x45, 0x12); w = @(0x57, 0x11); two = @(0x32, 0x03); three = @(0x33, 0x04) }
 $log = "$Out/app.log"
 $script:n = 0
 
@@ -30,8 +33,11 @@ function Wait-For([string]$what, [int]$until) {
 	Write-Output ("NOT SEEN: {0} by {1:n0} s" -f $what, $clock.Elapsed.TotalSeconds)
 }
 
-function Push-Key([string]$key) {
-	try { [System.Windows.Forms.SendKeys]::SendWait($key) } catch { Write-Output "key press refused: $_" }
+function Push-Key([string]$key, [int]$milliseconds = 400) {
+	$vk, $scan = $places[$key]
+	[Win.Keys]::keybd_event($vk, $scan, 0, [IntPtr]::Zero)
+	Start-Sleep -Milliseconds $milliseconds
+	[Win.Keys]::keybd_event($vk, $scan, 2, [IntPtr]::Zero)
 }
 
 $clock = [System.Diagnostics.Stopwatch]::StartNew()
@@ -40,13 +46,13 @@ $null = $game.Handle  # or its exit code is lost
 Wait-For "Menu" 240
 Start-Sleep 3; Send-Picture "menu"
 (New-Object -ComObject WScript.Shell).AppActivate($game.Id) | Out-Null
-Start-Sleep 1; Push-Key "{ENTER}"; Start-Sleep 15; Send-Picture "loading"
+Start-Sleep 1; Push-Key "enter"; Start-Sleep 15; Send-Picture "loading"
 Wait-For "AshfordBlock" 1000
 Start-Sleep 5; Send-Picture "ashford"
 if (-not $game.HasExited) {
 	1..14 | ForEach-Object { Push-Key "e"; Start-Sleep 1 }
-	Send-Picture "free"; Push-Key "2"; Start-Sleep 20; Send-Picture "hybrid"
-	Push-Key "3"; Start-Sleep 20; Send-Picture "wolf"
+	Send-Picture "free"; Push-Key "w" 4000; Push-Key "two"; Start-Sleep 20; Send-Picture "hybrid"
+	Push-Key "three"; Start-Sleep 20; Send-Picture "wolf"
 }
 if ($game.HasExited) { Write-Output "IT CLOSED BY ITSELF, exit $($game.ExitCode)" }
 else { Write-Output ("STILL OPEN after {0:n0} s" -f $clock.Elapsed.TotalSeconds); $game.Kill(); $game.WaitForExit() }

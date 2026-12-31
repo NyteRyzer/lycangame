@@ -32,7 +32,7 @@ The roadmap is in the [game bible](GAME_BIBLE.md), section 12.
 ### Known gaps
 
 - **The werewolves are stand-ins** made by a script. The real ones replace the `model` in `hybrid.tres` and `wolf.tres`.
-- **The Mac app has only been run on GitHub's virtual Macs**, from the menu into the first street. See `.github/workflows/bloodmoon-mac.yml`.
+- **The Mac and Windows versions have only been run on GitHub's machines**, from the menu into the first street. See `.github/workflows/bloodmoon-mac.yml` and `bloodmoon-windows.yml`.
 - Instinct's numbers are a first guess.
 
 ## Milestone 3: Combat prototype (done)

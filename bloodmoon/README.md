@@ -104,9 +104,15 @@ Godot_v4.5-stable_win64_console.exe --headless --path . --fixed-fps 60 -s res://
 
 Add `-- test_movement.gd` at the end to run one file.
 
-## Make a Mac app
+## Make the downloads
 
-In Godot: **Editor > Manage Export Templates > Download**, then **Project > Export > macOS > Export Project**. The settings are already in `export_presets.cfg`. The app is not signed with an Apple developer account, so the first time someone opens it macOS refuses. They then go to **System Settings > Privacy & Security** and choose **Open Anyway**.
+In Godot: **Editor > Manage Export Templates > Download**, then **Project > Export**, pick Windows, Linux or macOS, and **Export Project**. The settings are already in `export_presets.cfg`. Every copy that is passed on needs the licences with it:
+
+```bash
+godot --headless --path . -s res://tools/write_licences.gd -- /somewhere/Licences.txt
+```
+
+None of them is signed with a developer account, so Windows and macOS warn whoever opens one. The [front page](../README.md#download) says what to do then. The notes for each version are in `docs/releases/`.
 
 ## More
 

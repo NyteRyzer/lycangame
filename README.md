@@ -1,60 +1,85 @@
-# Sunnyvale Showdown
+# BLOODMOON
 
-An unofficial Trailer Park Boys fan parody fighting game drawn in a 2D comic-book sprite style. It has no build step and no dependencies.
+**You were trained to kill monsters. Now you are becoming one.**
 
-**To play:** open `index.html` in a browser. You can also serve the folder with something like `npx serve .`.
+![The BLOODMOON main menu: a wolf crossing a hill in front of a full moon](bloodmoon/docs/images/menu.jpg)
 
-## Art
+November 2006. Three people have gone missing from Ashford County since August, each at a full moon. You hunt things like that for a living, and the last one scratched you.
 
-Ricky, Julian and Bubbles use hand-drawn sprites cut from `art/reference-sheet.jpg` (idle, attack and run poses for each). To re-cut the sprites after changing the sheet, run `python3 tools/cut_sprites.py`. It needs Pillow, NumPy and SciPy. The crop boxes at the top of the script say where each pose sits on the sheet.
+BLOODMOON is a third-person supernatural action RPG for Windows, macOS and Linux. Drive the back roads, work cases, find out what your old employers have been keeping quiet, and decide what to be when the moon comes up.
 
-Mr. Lahey, Randy, J-Roc and the cameo NPCs (Cory & Trevor and the Green Bastard) are 2D cartoon sprites drawn as vector art in `tools/npc/npc_art.js`. To change a pose or outfit, edit that file and run `node tools/npc/render_npcs.js`, which writes the images into `sprites/`. If these characters get a proper sprite sheet later, cut it with `tools/cut_sprites.py` instead.
+## Download
 
-Sounds and the stages are generated in code.
+**[Get the latest version from the Releases page](https://github.com/NyteRyzer/lycangame/releases)**. It is free, and there is nothing to install.
 
-### Asset packs
+| Your computer | File to download | To start it |
+| --- | --- | --- |
+| **Windows** 10 or 11, 64-bit | `BLOODMOON-0.7-Windows.zip` | Unzip it and open `BLOODMOON.exe`. If Windows says it protected your PC, choose **More info**, then **Run anyway** |
+| **macOS**, Apple silicon or Intel | `BLOODMOON-0.7-macOS.zip` | Unzip it and open `BLOODMOON`. macOS will refuse the first time. Go to **System Settings > Privacy & Security** and choose **Open Anyway** |
+| **Linux**, 64-bit Intel or AMD | `BLOODMOON-0.7-Linux.tar.gz` | Unpack it and run `BLOODMOON.x86_64` |
 
-The hit sparks, slashes, dash streaks, fireballs and Survival goons come from free asset packs the project owner supplied:
+Windows and macOS warn you because the game is not signed with a paid developer account.
 
-- **Effects** and **Thrust** sprite sheets: hit, block, slash and dash effects (`sprites/fx/hit.png`, `block.png`, `slash.png`, `pop.png`, `thrust.png`)
-- **Fireballs by Weentermakesgames** (pixel-art set): J-Roc's Mic Check, plus the flaming trails on Lahey's bottle and Ricky's hash brick (`sprites/fx/fireball_*.png`)
-- **NES and SMS BRAWLER Character "Renegade"**: the two kinds of Survival goon (`sprites/goons/`)
-- **Char_3**: the Hotshot, a fast Survival enemy with punch chains and a lunging kick (`sprites/npc/hotshot.png`)
-- **Split animations** (Pixel Moon Studio's parkour template): the Bouncer, recoloured from the template's placeholder colours, with a four-hit combo and a knockdown kick (`sprites/npc/bouncer.png`)
-- **Free Fantasy Enemy Pack 1**: the Storm Cloud, which zaps and rains on you from above, and the Swamp Spirit boss that shows up every fifth wave (`sprites/npc/cloud.png`, `spirit.png`)
+You need a graphics card that supports Vulkan, Direct3D 12 or Metal. That covers most gaming PCs of the last eight years or so and any Mac with Apple silicon. The first time you start a new game, a loading bar can take a minute or two while your graphics card gets ready. If the game runs slowly, switch **Graphics** to low in the menu.
 
-To rebuild those strips from the original downloads, extract the packs into one folder and run `python3 tools/build_assets.py <folder>`.
+## The change
 
-## The Boys
+![The hunter doubles over in the street, his clothes tear, fur comes through, and the hybrid rears up in his place](bloodmoon/docs/images/change.gif)
 
-| Fighter | Special (R / I) | Super (T / O) | Meter |
-|---|---|---|---|
-| Ricky | Hash Brick: a lobbed brick that leaves a dizzying smoke cloud | The Shitmobile: the car drives across the whole screen. Jump it! | Smokes |
-| Julian | Clothesline: a dashing arm, drink still in the other hand | Julian's Gym: a dash that turns into an 8-hit beatdown | Rum & Coke |
-| Bubbles | Kitty Launcher | Shopping Cart Blitz: rides a cart through the opponent while cats rain down | Kitties |
-| Mr. Lahey | Liquor Bottle: a lob that shatters on hit | The Shit Hawks: five hawks dive-bomb the opponent | Liquor |
-| Randy | Belly Bump | Cheeseburger Binge: heals and rains burgers | Cheeseburgers |
-| J-Roc | Mic Check: a sound-wave projectile | Mixtape Drop: a boombox fires ground shockwaves. Jump them! | Rhymes |
+You have three bodies, and each one plays differently.
+
+| Human | Hybrid | Full wolf |
+| --- | --- | --- |
+| ![The hunter on a wet street in Ashford at night](bloodmoon/docs/images/ashford.jpg) | ![The hybrid standing in the road by the barricades](bloodmoon/docs/images/hybrid.jpg) | ![The full wolf running past the hardware store](bloodmoon/docs/images/wolf.jpg) |
+| Talks, reads, drives, picks up a phone. Carries a flashlight, a camera and a revolver | Climbs what nothing else can, tears through boards, hears through walls | Outruns everything, clears wide gaps, and sees scent trails |
+
+Changing costs you. Being hurt, or being seen as a beast, wears down your control. When it is gone, the beast takes over for a while.
+
+## The cases
+
+- **The Hollow Creek Murders.** Joanna Price left work on a Friday and was last seen on Hollow Creek Road. The sheriff thinks it is a man.
+- **Dead Air.** Every night at 9:14 the local radio station loses its signal, and a young woman reads the weather for October 18, 1957.
+- **The Lodger.** Nell Pruitt has three men in her house, and she thinks one of them isn't.
+
+Look around, talk to people, photograph what you find, and name what you are hunting. You are allowed to be wrong. The main story runs through all of it, to one of three endings.
+
+| | |
+| --- | --- |
+| ![The hybrid facing a watchman with an axe at the logging yard](bloodmoon/docs/images/fight.jpg) | ![Driving a forest road in the hunter's car](bloodmoon/docs/images/road.jpg) |
+| ![The Pruitts in the farmhouse kitchen](bloodmoon/docs/images/farmhouse.jpg) | ![The full wolf following a red scent trail toward the mill](bloodmoon/docs/images/scent.jpg) |
+
+## What is in it
+
+- A short, complete game: about an hour and a half by our estimate, with three cases, a main story and three endings
+- Two towns, a farm, a forest, a logging yard, a cave, and a weather station that has no weather
+- A car with a radio, day and night, weather, and people who keep their own hours, run from beasts and tell others
+- Twelve skills in three branches, and silver, salt, iron and wolfsbane to prepare with
+- Keyboard and mouse or a controller, and saving that looks after itself
 
 ## Controls
 
-| | Player 1 | Player 2 |
-|---|---|---|
-| Move / block (hold away) | `A` `D` | `←` `→` |
-| Jump | `W` | `↑` |
-| Punch / Kick | `F` / `G` | `K` / `L` |
-| Special | `R` | `I` |
-| Super (full meter) | `T` | `O` |
-| Taunt (fills meter, leaves you open) | `S` | `↓` |
+| | Keyboard and mouse | Controller |
+| --- | --- | --- |
+| Move, look | W A S D, mouse | Left stick, right stick |
+| Sprint, jump or climb, slide | Shift, Space, Ctrl or C (C on a Mac) | LB, A, B |
+| Use, attack, sense | E, left mouse button, F | X, RT, Y |
+| Human, hybrid, full wolf | 1, 2, 3 | D-pad left, up, right |
+| Journal, pause | J, Esc | Back, Start |
 
-In single player, P1 can also use the P2 keys. `P` pauses, `Esc` backs out, `M` mutes. On a phone, on-screen buttons appear for player 1 and menus respond to taps.
+If you are lost, press **J**. The first page says what to do next. The full list is in the [game's own README](bloodmoon/README.md#controls).
 
-## Features
+## Good to know
 
-- 1P vs CPU with three difficulty levels: Stoned, Half-Cut and Sober Lahey. There is also 2P on the same keyboard.
-- Best-of-3 rounds with a 99-second timer, combos, knockdowns, chip damage, projectile clashes and hit-stop.
-- Super cut-ins, speech bubbles full of catchphrases, and character-specific win and lose lines.
-- Mirror matches give player 2 an alternate outfit.
-- **Survival mode**: pick a fighter and take on endless waves of park troublemakers: street goons, fast Hotshots, armoured Bouncers that shrug off light hits, Storm Clouds you have to jump at, and a Swamp Spirit boss every fifth wave. Each cleared wave restores some health and meter, and your best score is saved in the browser.
-- Three stages: Sunnyvale Trailer Park (with Cory & Trevor and Steve French cameos), the Community Day wrestling ring from "The Green Bastard", and the C Block jail yard.
-- Lines, taunts and gags come from research on the show and movies. See `docs/research.md` for what was used and the sources.
+This is version 0.7, a playtest.
+
+- People and beasts are stand-in models, and nobody speaks out loud. Scripts made all the sound and music.
+- A rare fault in the game engine's sound can close the game. It saves by itself as you go, so **Continue** should bring you back close to where you were.
+- It has been started on Windows, macOS and Linux test machines, but it has not been tried on many real ones. Controllers have not been tried by hand.
+
+Found a problem? [Open an issue](https://github.com/NyteRyzer/lycangame/issues) and say what you were doing and which computer you have.
+
+## For developers
+
+The project is in [`bloodmoon/`](bloodmoon/), made with [Godot 4.5](https://godotengine.org). Its [README](bloodmoon/README.md) says how to open, test and build it. The models are by [Quaternius](https://quaternius.com) (CC0) or made for the game. See [credits and licences](bloodmoon/CREDITS.md).
+
+This repository also holds **Sunnyvale Showdown**, a 2D browser fighting game. See [its page](SUNNYVALE_SHOWDOWN.md).

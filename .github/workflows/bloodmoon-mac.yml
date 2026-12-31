@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: ["bloodmoon"]
-    paths: [".github/workflows/bloodmoon-mac.yml", "bloodmoon/export_presets.cfg", "bloodmoon/project.godot", "bloodmoon/tests/soak/**"]
+    paths: [".github/workflows/bloodmoon-mac.yml", "bloodmoon/export_presets.cfg", "bloodmoon/project.godot", "bloodmoon/tests/soak/**", "!bloodmoon/tests/soak/*.ps1"]
 permissions:
   contents: read
 concurrency:
