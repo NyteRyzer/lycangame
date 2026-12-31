@@ -15,9 +15,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15, macos-15-intel]
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+        # Each way of playing gets a Mac of its own, so none is helped by another's shaders.
+        way: [app, usual, plain_atomics, low, low_plain_atomics]
+    name: ${{ matrix.way }}
+    runs-on: macos-15
+    timeout-minutes: 12
     env:
       GODOT_VERSION: 4.5-stable
       TEMPLATES: 4.5.stable
@@ -31,23 +33,20 @@ jobs:
         run: |
           base=https://github.com/godotengine/godot/releases/download/$GODOT_VERSION/Godot_v$GODOT_VERSION
           mkdir -p "$RUNNER_TEMP/g" "$RUNNER_TEMP/out" && cd "$RUNNER_TEMP/g"
-          curl -fsSL -o e.zip "${base}_macos.universal.zip" & curl -fsSL -o t.zip "${base}_export_templates.tpz" & wait
-          unzip -q e.zip && unzip -q t.zip templates/macos.zip templates/version.txt
-          to="$HOME/Library/Application Support/Godot/export_templates/$TEMPLATES"; mkdir -p "$to" && mv templates/* "$to/"
-          sw_vers; sysctl -n machdep.cpu.brand_string; system_profiler SPDisplaysDataType | head -30
-      - name: Import and export
+          curl -fsSL -o e.zip "${base}_macos.universal.zip" && unzip -q e.zip
+          sw_vers; sysctl -n machdep.cpu.brand_string
+      - name: Import
         run: |
-          G="$RUNNER_TEMP/g/Godot.app/Contents/MacOS/Godot"
-          "$G" --headless --path . --import > "$RUNNER_TEMP/out/import.log" 2>&1 || true
-          "$G" --headless --path . --export-release macOS "$RUNNER_TEMP/out/app.zip" > "$RUNNER_TEMP/out/export.log" 2>&1
+          "$RUNNER_TEMP/g/Godot.app/Contents/MacOS/Godot" --headless --path . --import > "$RUNNER_TEMP/out/import.log" 2>&1 || true
+      - name: Export the app
+        if: matrix.way == 'app'
+        run: |
+          cd "$RUNNER_TEMP/g"
+          curl -fsSL -o t.zip https://github.com/godotengine/godot/releases/download/$GODOT_VERSION/Godot_v${GODOT_VERSION}_export_templates.tpz
+          unzip -q t.zip templates/macos.zip templates/version.txt
+          to="$HOME/Library/Application Support/Godot/export_templates/$TEMPLATES"; mkdir -p "$to" && mv templates/* "$to/"
+          cd "$GITHUB_WORKSPACE/bloodmoon"
+          "$RUNNER_TEMP/g/Godot.app/Contents/MacOS/Godot" --headless --path . --export-release macOS "$RUNNER_TEMP/out/app.zip" > "$RUNNER_TEMP/out/export.log" 2>&1
           cd "$RUNNER_TEMP/out" && unzip -q app.zip && codesign --verify --deep --strict --verbose=2 BLOODMOON.app
       - name: Play
-        run: bash tests/soak/on_a_mac.sh "$RUNNER_TEMP/g/Godot.app/Contents/MacOS/Godot" "$RUNNER_TEMP/out"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: result-${{ matrix.os }}
-          path: |
-            ${{ runner.temp }}/out/*.log
-            ${{ runner.temp }}/out/*.png
-            ${{ runner.temp }}/out/*.ips
+        run: bash tests/soak/on_a_mac.sh ${{ matrix.way }} "$RUNNER_TEMP/g/Godot.app/Contents/MacOS/Godot" "$RUNNER_TEMP/out"
