@@ -9,8 +9,19 @@ const LINES_LOW := 720.0
 const DEAR: Array[StringName] = [&"volumetric_fog_enabled", &"ssao_enabled"]
 
 static var low := false
+## Whether this computer can draw volumetric fog at all.
+static var thick_fog := can_draw_thick_fog(RenderingServer.get_current_rendering_driver_name(), RenderingServer.get_video_adapter_name())
 ## Where the choice is kept between games.
 static var file := "user://settings.cfg"
+
+
+## On a Mac with macOS 14 or later Godot 4.5 expects every chip to do what only those from
+## Apple's sixth generation can, and crashes on the first frame of fog on the others. The
+## generation is in the name: "Apple M1 (Apple7)".
+static func can_draw_thick_fog(driver: String, chip: String) -> bool:
+	if driver != "metal" or not "(Apple" in chip:
+		return true
+	return chip.get_slice("(Apple", chip.get_slice_count("(Apple") - 1).to_int() >= 6
 
 
 static func scale_for(screen_lines: float) -> float:
@@ -51,4 +62,4 @@ static func apply_to(air: Environment) -> void:
 	for effect in DEAR:
 		if not air.has_meta(effect):  # what this map asks for
 			air.set_meta(effect, air.get(effect))
-		air.set(effect, air.get_meta(effect) and not low)
+		air.set(effect, air.get_meta(effect) and not low and (thick_fog or effect != &"volumetric_fog_enabled"))

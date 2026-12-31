@@ -1,0 +1,99 @@
+# What the hunter can carry. tool: yes means the use button works on it.
+
+[item camera]
+title: Camera
+tool: yes
+A pocket digital camera, 4 megapixels, no maker's name. Flash always on. It has shown the hunter things their eyes swore weren't there.
+
+[item revolver]
+title: Revolver
+tool: yes
+.357, six shots. The Order issues automatics. The hunter never handed this one in.
+
+[item bandage]
+title: First aid
+tool: yes
+Gauze, tape and something that stings.
+
+[item suppressant]
+title: Suppressant
+tool: yes
+A small steel syringe. It holds the beast down for a minute and a half, and the hunter with it.
+
+[item wolfsbane]
+title: Wolfsbane smoke
+tool: yes
+Dried flowers and lamp oil in a jar with a wick. A wolf that breathes enough of it forgets how to be one.
+
+[item salt]
+title: Salt
+tool: yes
+Rock salt by the handful. The dead can't cross it.
+
+[item trap]
+title: Jaw trap
+tool: yes
+An old forestry trap with new springs.
+
+[item rounds]
+title: Rounds
+Lead, .357.
+
+[item silver_rounds]
+title: Silver rounds
+Cast in the back of a car. Loaded first when there are any.
+
+[item silver]
+title: Scrap silver
+Bent spoons, a broken chain, half a christening cup.
+
+[item wolfsbane_flower]
+title: Wolfsbane
+Purple hoods on a tall stem. Not to be handled with a cut on the hand.
+
+[item cloth]
+title: Clean cloth
+Hotel towels, mostly.
+
+[item springs]
+title: Springs and steel
+Good enough to hold something heavy.
+
+[item vial]
+title: Glass vial
+With a rubber stopper.
+
+[item letters]
+title: Thirty-one letters
+In a rusted tin, tied with a ribbon that was blue. They belong to a Leonard.
+
+[item ashes]
+title: Burnt letters
+What is left of thirty-one letters.
+
+[item car_keys]
+title: Car keys
+On a ring from a motel that has closed.
+
+[item station_key]
+title: Station key card
+The Order's. No name on it, which says enough.
+
+[recipe silver_rounds]
+from: rounds+3 silver
+count: 3
+when: lore:silver
+
+[recipe wolfsbane]
+from: wolfsbane_flower+2 cloth
+when: lore:wolfsbane
+
+[recipe suppressant]
+from: wolfsbane_flower vial
+when: lore:suppressant
+
+[recipe bandage]
+from: cloth+2
+
+[recipe trap]
+from: springs+2

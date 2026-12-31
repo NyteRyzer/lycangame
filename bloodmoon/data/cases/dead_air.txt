@@ -1,0 +1,75 @@
+[case dead_air]
+order: 3
+title: Dead Air
+creature: ghost
+needs: 3
+Every night at 9:14 the signal drops at WHCR 88.7 in Hollow Creek, and a young woman reads the weather for October 18, 1957.
+
+[clue tape]
+title: The tape
+points: ghost demon
+After the weather she stops reading. "Lenny? Are you on the line? I left the light on."
+
+[clue stopped_clock]
+title: Stopped clocks
+points: ghost
+Three clocks in the booth, all bought this year, all stopped at 9:14.
+
+[clue frost]
+title: Frost on the inside
+points: ghost
+The booth's back window is frosted over from the inside. Somebody has written the wind direction in it with a fingertip.
+
+[clue ledger_1957]
+title: The Ledger, 1957
+points: ghost witch
+Ada Marsh, 19, read the weather at the old mast house and died when it burned, on Friday, October 18, 1957. She had stayed late to wait for a caller. Her remains were never found. Her stone in the churchyard has nothing under it.
+
+[goal]
+when: case:dead_air=open
+done: clue:tape
+map: radio_booth
+Listen to what Marcy has recorded at WHCR.
+
+[goal]
+when: case:dead_air=open
+done: clue:frost
+map: radio_booth
+Look around the booth.
+
+[goal]
+when: case:dead_air=open
+done: clue:ledger_1957
+map: church
+Find out who worked at the station in 1957. St. Brendan's has the old papers.
+
+[goal]
+when: case:dead_air=open
+done: named_dead_air
+Open the journal and decide what this is.
+
+[goal]
+when: case:dead_air=hunt
+done: found_letters
+map: county
+Look for what she stays for, at the foot of the mast.
+
+[goal]
+when: case:dead_air=hunt found_letters
+done: len_ready
+map: church
+Take the letters to Leonard Voss at St. Brendan's. Or burn them, where she is.
+
+[goal]
+when: case:dead_air=hunt len_ready
+done: ada_rest_len
+map: county
+Meet Ada at the foot of the mast, after dark.
+
+[answer ghost]
+do: named_dead_air
+A ghost, and a patient one. She isn't haunting the station. She's waiting at it. Salt and iron will break her up for a while, but she'll be back at 9:14 until somebody settles it. Look for what she left.
+
+[answer other]
+do: named_dead_air
+It might be. But nothing you'd bring for that is going to be much use against a voice. Whatever it is, it started at the foot of the mast.

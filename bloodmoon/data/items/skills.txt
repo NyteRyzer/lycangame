@@ -1,0 +1,61 @@
+# Four for each branch. The ids are used in code.
+
+[skill steady_hand]
+branch: hunter
+title: Steady hand
+Aimed shots hit a third harder.
+
+[skill field_medic]
+branch: hunter
+title: Field medic
+First aid heals twice as much.
+
+[skill trapper]
+branch: hunter
+title: Trapper
+Traps hold half as long again, and can be picked up afterwards.
+
+[skill light_step]
+branch: hunter
+title: Light step
+As a human, heard from half as far.
+
+[skill sharp_claws]
+branch: hybrid
+title: Sharp claws
+The hybrid's blows hit a quarter harder.
+
+[skill quick_change]
+branch: hybrid
+title: Quick change
+Changing costs a third less Instinct.
+
+[skill thick_hide]
+branch: hybrid
+title: Thick hide
+As a beast, a fifth less gets through.
+
+[skill blood_up]
+branch: hybrid
+title: Blood up
+Every blow that lands brings back twice the Instinct.
+
+[skill deep_nose]
+branch: beast
+title: Deep nose
+Rain no longer hides a trail.
+
+[skill long_run]
+branch: beast
+title: Long run
+The wolf's Instinct lasts half as long again.
+
+[skill firm_hold]
+branch: beast
+title: Firm hold
+Control wears away nearly half as fast.
+
+[skill still_me]
+branch: beast
+title: Still me
+When control runs out, the beast still doesn't choose. You do.

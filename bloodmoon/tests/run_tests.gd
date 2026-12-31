@@ -19,6 +19,7 @@ var _errors := ErrorCounter.new()
 func _initialize() -> void:
 	# Tests must not change the settings of whoever runs them.
 	Graphics.file = "user://test_settings_%d.cfg" % OS.get_process_id()
+	SaveFile.path = "user://test_save_%d.json" % OS.get_process_id()
 	OS.add_logger(_errors)
 	_run.call_deferred()
 
@@ -41,6 +42,8 @@ func _run() -> void:
 				continue
 			_errors.errors.clear()
 			DirAccess.remove_absolute(Graphics.file)
+			SaveFile.remove()
+			Chronicle.reset()
 			var test: TestCase = script.new()
 			root.add_child(test)
 			await physics_frame

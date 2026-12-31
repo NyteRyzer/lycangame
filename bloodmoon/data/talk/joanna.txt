@@ -1,0 +1,51 @@
+# Joanna Price, after the fight at the mill.
+[start]
+if joanna_dead -> dead
+JOANNA: Don't. Please. I'm back, I'm me, I'm Joanna, I work at the bank.
+> She is trying to hold what's left of a coat closed. Her hands are still too long, and getting shorter.
+JOANNA: Mr. Dorsey and Mr. Oakes weren't me. The other one did that. The big one, in the tunnels. It scratched me in September and let me go. Like it was saving me for something.
+JOANNA: I come out here so it's only trees. I don't always make it to the trees.
+do lore:other_wolf
+-> choose
+
+[choose]
+? What other one? -> other {!asked_other}
+? Who can you stay with? -> stay {!asked_stay}
+? I'm letting you go -> spare
+? There's a number for people like you -> order
+? I'm sorry -> kill
+
+[other]
+JOANNA: It talks. After. It stands there in the dark like a man and says it isn't done with somebody. It said they'd come. It said, my old partner always comes.
+do asked_other
+-> choose
+
+[stay]
+JOANNA: My aunt has a place with a root cellar. It has a bar on the outside. I measured it.
+do asked_stay
+-> choose
+
+[spare]
+> You give her your coat. It's no good to you, it's got three holes in the shoulder.
+JOANNA: You've got it too. I can smell it on you. How are you doing that? How are you just standing there?
+> You don't know yet. You tell her about the cellar, and the calendar, and to go before it's light.
+do joanna_spared joanna_down humanity+8 standing.pack+10
+-> end
+
+[order]
+> You make the call from her phone. It has one bar. They answer before it rings.
+> They're there in eleven minutes, which means they were already close. They call her "it" twice while they put her in the truck.
+do joanna_order joanna_down standing.order+10 humanity-6 standing.pack-10
+-> end
+
+[kill]
+> She sees it before you've decided, and she nods, which is the worst part.
+> It's quick. You make sure of that.
+do joanna_killed joanna_down humanity-4 standing.order+4 standing.pack-8
+-> end
+
+[dead]
+> The silver has done what silver does. The fur goes first, like frost off a window. She's twenty-nine. She has a savings bank name tag in her pocket.
+> There's a note folded behind it. If I'm like this, it was quick, so thank you. The one that made me is under the mill.
+do joanna_killed joanna_down humanity-2 lore:other_wolf standing.order+4 standing.pack-8
+-> end

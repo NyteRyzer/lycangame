@@ -1,0 +1,13 @@
+# The real Carl Pruitt, in the cave.
+[start]
+if carl_home -> end
+CARL: Are you real? The last three weren't.
+> He's been fed. That's the terrible part. Someone has been very careful with him.
+CARL: It comes and looks at me. It practices. It does my laugh.
+? It's dead. Let's go home -> home
+
+[home]
+> You cut the rope. There's another man further in, in a grey suit, who hasn't been alive since September. He has a key card on his belt.
+do carl_home item:station_key case:lodger=closed point point humanity+6 standing.hollow_creek+10
+CARL: Is Nell all right? Did she know? Don't tell me if she didn't.
+-> end

@@ -7,6 +7,8 @@ extends CharacterBody3D
 
 signal mood_changed(mood: StringName)
 signal fell
+## Up again after being beaten.
+signal rose
 
 const GROUP := &"enemies"
 const SIDE := &"foe"
@@ -20,6 +22,8 @@ const SEARCHING := &"searching"
 const FLEEING := &"fleeing"
 
 const HURT_TIME := 0.6
+## Smoke and salt do nothing except to creatures that say so.
+const ONLY_FOR_SOME: Array[StringName] = [&"wolfsbane", &"salt"]
 const PATH_EVERY := 0.35
 const ARRIVED := 0.45
 
@@ -44,9 +48,12 @@ var home := Vector3.ZERO
 var home_facing := 0.0
 ## Seconds since it was last struck.
 var struck_ago := INF
+## Once true it stays down when it goes down.
+var ended := false
 
 var _act := Act.MOVE
 var _time := 0.0
+var _hurt_time := HURT_TIME
 var _attack: AttackConfig
 var _direction := Vector3.BACK
 var _leapt := false
@@ -113,10 +120,12 @@ func _physics_process(delta: float) -> void:
 			_swing(delta)
 		Act.HURT:
 			_slow(form.deceleration * 0.5, delta)
-			if _time >= HURT_TIME and is_on_floor():
+			if _time >= _hurt_time and is_on_floor():
 				_act = Act.MOVE
 		Act.DOWN:
 			_slow(5.0, delta)
+			if creature.rises_after > 0.0 and not ended and _time > creature.rises_after:
+				_rise()
 	if not is_on_floor():
 		velocity.y = maxf(velocity.y - form.gravity * delta, -form.max_fall_speed)
 	elif _act != Act.STRIKE:
@@ -326,12 +335,16 @@ func _end_strike() -> void:
 # ----------------------------------------------------------------- being struck
 
 func _on_struck(blow: Blow) -> void:
-	if is_down():
+	var share: float = creature.takes.get(blow.kind, 0.0 if blow.kind in ONLY_FOR_SOME else 1.0)
+	if is_down() or share <= 0.0:
 		return
 	struck_ago = 0.0
 	if blow.from:
 		awareness.alert(blow.from.global_position)
-	health.take(blow)
+	if blow.kind in creature.ended_by:
+		ended = true
+		health.healing = 0.0
+	health.take(blow, share)
 
 
 func _on_hurt(blow: Blow, staggered: bool) -> void:
@@ -339,6 +352,7 @@ func _on_hurt(blow: Blow, staggered: bool) -> void:
 	if staggered:
 		_act = Act.HURT
 		_time = 0.0
+		_hurt_time = HURT_TIME
 		velocity = blow.direction * blow.push() + Vector3.UP * velocity.y
 		animator.play(&"hurt", 0.05, animator.clip_length(&"hurt") / HURT_TIME)
 	elif _act != Act.STRIKE:
@@ -358,6 +372,37 @@ func _on_spent(blow: Blow) -> void:
 	if _closer_look:
 		_closer_look.enabled = true
 	fell.emit()
+
+
+## Smoke or salt in the air around it.
+func breathe(kind: StringName, who: Node3D) -> void:
+	var away := _flat(global_position - who.global_position)
+	_on_struck(Blow.new(4.0, away.normalized() if away.length() > 0.05 else Vector3.BACK, who, 3.0, kind))
+
+
+## Caught in something. It can be hurt but can't move or strike.
+func hold_fast(seconds: float) -> void:
+	if is_down():
+		return
+	_show_hit()
+	_act = Act.HURT
+	_time = 0.0
+	_hurt_time = seconds
+	velocity = Vector3.ZERO
+	animator.play(&"hurt", 0.05, 0.6)
+
+
+func _rise() -> void:
+	health.amount = health.full * 0.5
+	_act = Act.HURT
+	_time = 0.0
+	_hurt_time = 1.4
+	animator.play_back(&"fall", 1.4)
+	collision_layer = CREATURES
+	($Hittable/Shape as CollisionShape3D).set_deferred(&"disabled", false)
+	if _closer_look:
+		_closer_look.enabled = false
+	rose.emit()
 
 
 func _show_hit() -> void:

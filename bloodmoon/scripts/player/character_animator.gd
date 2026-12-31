@@ -67,6 +67,15 @@ func play(role: StringName, blend: float = 0.2, rate: float = 1.0) -> void:
 	_start(role, blend, rate)
 
 
+## Runs a clip from its end to its start, to take this long.
+func play_back(role: StringName, time: float) -> void:
+	_hold_for = 0.0
+	_role = role
+	_player.clear_queue()
+	_player.speed_scale = clip_length(role) / time
+	_player.play_backwards(_form.clips[role], 0.1)
+
+
 ## Plays once the current clip ends.
 func queue(role: StringName) -> void:
 	_player.queue(_form.clips[role])

@@ -1,0 +1,129 @@
+# Sheriff Dale Haskins, at the barricades.
+[start]
+if case:north_ridge=closed -> after
+if case:hollow_creek=closed -> closed
+if joanna_down -> report
+if met_dale -> again
+DALE: Road's closed. Bridge is out at Hollow Creek, crew says two days, so tell your story walking.
+DALE: Wait. I know you. That's your car we pulled off Hollow Creek Road. Door open, blood on the seat.
+> He looks at your shoulder, then at your face, and decides not to ask yet.
+DALE: Dale Haskins, county sheriff. I've got three missing and one deputy. You're some kind of hunter?
+do met_dale standing.ashford+2
+? Some kind, yes -> kind
+? I'm looking for Joanna Price -> joanna
+? I want my car -> car
+
+[kind]
+DALE: Then you know a bear when you see one. It wasn't a bear.
+-> ask
+
+[again]
+if case:hollow_creek=hunt -> hunting
+DALE: You still here? Good. Nobody else is.
+-> ask
+
+[ask]
+? Tell me about the missing -> missing
+? What do you think did it? -> view {!clue:sheriffs_view}
+? What about Joanna Price? -> joanna
+? I want my car -> car
+? I'll look around -> bye
+
+[missing]
+DALE: Hal Dorsey, August 9. Bill Oakes, September 7. Joanna Price, October 6. Two men who worked the woods and a girl who worked the counter at the savings bank.
+DALE: I put the dates on a calendar. My wife looked at it and said, Dale, those are full moons. I told her to go to bed.
+-> ask
+
+[view]
+DALE: I say it's a man. You put that on a form and nobody laughs.
+DALE: What I've got is two sets of boots going in and one set of something else coming out. I stopped measuring at eleven inches.
+do clue:sheriffs_view
+-> ask
+
+[joanna]
+DALE: Twenty-nine. Quiet. Locked up at five on a Friday and walked out along the logging trail, of all places. That's past the end of this street, the other way.
+DALE: Funny thing. Hers is the only one with no blood. We found scratches behind the diner that same week, too, up higher than I can reach.
+-> ask
+
+[car]
+DALE: It's evidence. Get me something I can close a file with and it stops being evidence.
+DALE: I had your bag brought to the hotel. Room 6, it's open. There's a revolver in there I didn't write down.
+do hotel_open
+-> ask
+
+[hunting]
+DALE: You've got the look. You know what it is.
+? It's Joanna Price -> its_her
+? I will by morning -> bye
+
+[its_her]
+DALE: No. No, she's a victim.
+> He says it again, more quietly, and it isn't an argument any more.
+DALE: If you're right, I don't want to know how it ends. I just need it to.
+-> end
+
+[bye]
+DALE: Stay out of the trees after dark. I say that to everyone. You're the first I've meant it kindly to.
+-> end
+
+[report]
+if joanna_killed -> killed
+if joanna_order -> took
+DALE: Well?
+? She's gone. She won't be back -> gone
+? She's alive. She's one of them -> truth
+
+[gone]
+DALE: Gone how?
+> You let him fill in the rest.
+do lied_to_dale
+-> close
+
+[truth]
+> It takes him a while.
+DALE: And you let her walk.
+? She remembers everyone. She'll be careful -> walk
+? I couldn't do it -> walk
+
+[walk]
+DALE: I went to school with her father. God help me, I'm glad.
+do humanity+4 standing.ashford+4 told_dale
+-> close
+
+[killed]
+DALE: I heard it from here. It's over?
+? It's over. It was Joanna -> was_her
+? It's over -> close
+
+[was_her]
+DALE: I'll tell her mother it was a bear. I'll tell her it was quick. Was it quick?
+> You say it was.
+do humanity+2
+-> close
+
+[took]
+DALE: Two men in a black truck drove past me with their lights off. They had a county pass I never signed.
+DALE: Friends of yours?
+? Not friends -> close
+? I called them -> called
+
+[called]
+DALE: Then I hope you know what you gave them.
+do humanity-3 standing.ashford-6
+-> close
+
+[close]
+DALE: I'm writing animal attack. Here. Your keys, and what was in the trunk. I never saw what was in the trunk.
+do item:car_keys item:silver+3 item:rounds+12 item:wolfsbane item:springs+2
+DALE: Crew finished the bridge an hour ago. Hollow Creek's all yours. That's where all three of them were last seen.
+do case:hollow_creek=closed bridge_open infection=2 point point standing.ashford+6
+> The payphone across the street starts to ring.
+-> end
+
+[closed]
+DALE: Your car's by the bridge road. Payphone's been ringing off the hook, too. It isn't for me.
+-> end
+
+[after]
+DALE: Quiet night. I'd forgotten what those were like.
+-> end

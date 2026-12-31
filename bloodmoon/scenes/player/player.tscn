@@ -20,6 +20,12 @@
 
 [ext_resource type="PackedScene" path="res://scenes/effects/ground_burst.tscn" id="16"]
 
+[ext_resource type="Script" path="res://scripts/forms/affliction.gd" id="17"]
+[ext_resource type="Script" path="res://scripts/inventory/toolbelt.gd" id="18"]
+[ext_resource type="PackedScene" path="res://scenes/effects/wolfsbane_smoke.tscn" id="19"]
+[ext_resource type="PackedScene" path="res://scenes/effects/salt_burst.tscn" id="20"]
+[ext_resource type="PackedScene" path="res://scenes/world/jaw_trap.tscn" id="21"]
+
 [sub_resource type="CylinderShape3D" id="target"]
 resource_local_to_scene = true
 height = 1.8
@@ -62,6 +68,15 @@ script = ExtResource("7")
 
 [node name="Instinct" type="Node" parent="."]
 script = ExtResource("11")
+
+[node name="Affliction" type="Node" parent="."]
+script = ExtResource("17")
+
+[node name="Toolbelt" type="Node" parent="."]
+script = ExtResource("18")
+smoke_effect = ExtResource("19")
+salt_effect = ExtResource("20")
+trap = ExtResource("21")
 
 [node name="Health" type="Node" parent="."]
 script = ExtResource("13")

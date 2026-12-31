@@ -80,6 +80,14 @@ script = ExtResource("1")
 display_name = "Werewolf"
 body = SubResource("body")
 health = 16.0
+takes = Dictionary[StringName, float]({
+&"iron": 1.0,
+&"lead": 0.8,
+&"silver": 1.7,
+&"wolfsbane": 1.4
+})
+ended_by = Array[StringName]([&"silver"])
+rises_after = 16.0
 sight = 20.0
 sight_angle = 75.0
 notice_time = 0.9

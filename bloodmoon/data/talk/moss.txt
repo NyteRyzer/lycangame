@@ -1,0 +1,43 @@
+# Father Moss at St. Brendan's.
+[start]
+if met_moss -> again
+MOSS: Supper's in the hall if you're hungry. We say come before dark, and people do, these days. They used to straggle.
+do met_moss
+-> ask
+
+[again]
+MOSS: The door's never locked. I've thought about it lately, but it isn't.
+-> ask
+
+[ask]
+? Do you have the old newspapers? -> papers {heard_ledger|case:dead_air=open !clue:ledger_1957}
+? Who's in the churchyard? -> yard
+? Do you believe in it? -> believe
+? Could I have some candles, or silver? -> silver {!moss_gift}
+? Good night, Father -> end
+
+[papers]
+MOSS: The Ledger, 1931 to 1960. Every flood takes a decade. Which year?
+> You find it in the second volume. October 19, 1957.
+do clue:ledger_1957 tell:show_ledger
+-> ask
+
+[yard]
+MOSS: Two hundred stones and one hundred and ninety-nine people.
+MOSS: Ada Marsh's family put a stone up in '57. There was nothing to put under it. The ground's been open to her ever since, so to speak.
+do heard_grave
+-> ask
+
+[believe]
+if clue:tape -> believe_more
+MOSS: In what comes to supper, yes. In what stands at the tree line and doesn't, I've started to.
+-> ask
+
+[believe_more]
+MOSS: I listen to the station too. I don't say so from the pulpit. I think she wants what everybody wants, somebody to turn up.
+-> ask
+
+[silver]
+MOSS: There's half a christening cup. The other half went to the last fellow who came through asking like that. Tully, I think. He put a good roof on.
+do moss_gift item:silver+2 item:cloth+2
+-> ask

@@ -1,0 +1,93 @@
+[case hollow_creek]
+order: 1
+title: The Hollow Creek Murders
+creature: werewolf
+needs: 4
+Three people gone from the county since August, each at a full moon. Sheriff Haskins thinks it is a man. The last was Joanna Price, 29, who left work on Friday, October 6, and was last seen on Hollow Creek Road.
+
+[clue missing_poster]
+title: The notice
+points: werewolf vampire shapeshifter
+Joanna Price, last seen October 6. Somebody has written the dates of the other two underneath in pencil: August 9, September 7. All three are full moons.
+
+[clue claw_marks]
+title: Marks in fours
+points: werewolf demon
+Four grooves side by side through the paint and into the steel, starting higher than a tall man can reach. Whatever did it leaned on the wall with the other hand.
+
+[clue torn_jacket]
+title: Her red jacket
+points: werewolf shapeshifter
+Torn open from the inside. The seams went first, across the shoulders and down both arms. There is hardly any blood, and what there is has a day's head start on the tear.
+
+[clue memo]
+title: The memo
+points: werewolf
+Joanna's phone, October 6, 11:52 p.m. "Don't look for what did it. Look for me. I'm the one you should be careful of."
+
+[clue trampled_flowers]
+title: Trampled flowers
+points: werewolf witch
+A patch of wolfsbane by the yard fence, stamped flat and then dug up, roots and all. Something heavy did that on purpose, and it burned its hands doing it: there is hair stuck to the stems.
+
+[clue sheriffs_view]
+title: What the sheriff has
+points: werewolf vampire
+Haskins has two sets of bootprints going in and one set of something else coming out. He stopped measuring the second set at eleven inches across.
+
+[goal]
+when: case:hollow_creek=open
+done: met_dale
+map: ashford_block
+at: Dale
+Talk to the sheriff at the barricades.
+
+[goal]
+when: case:hollow_creek=open
+done: clue:claw_marks
+map: ashford_block
+Look around the alley behind the diner.
+
+[goal]
+when: case:hollow_creek=open met_dale
+done: clue:torn_jacket
+map: blackwood_yard
+Follow the trail out to the Blackwood yard.
+
+[goal]
+when: case:hollow_creek=open clue:torn_jacket
+done: clue:memo
+map: blackwood_yard
+Find out where Joanna went that night.
+
+[goal]
+when: case:hollow_creek=open clue:memo
+done: named_hollow_creek
+Open the journal and decide what this is.
+
+[goal]
+when: case:hollow_creek=hunt
+done: ready_for_joanna
+map: ashford_block
+Get ready. The hotel has a computer, and Kessler's sells more than hammers.
+
+[goal]
+when: case:hollow_creek=hunt
+done: joanna_down
+map: blackwood_yard
+at: Joanna
+Go back to the mill after dark and end it, one way or another.
+
+[goal]
+when: joanna_down !case:hollow_creek=closed
+map: ashford_block
+at: Dale
+Tell the sheriff something.
+
+[answer werewolf]
+do: named_hollow_creek lore:silver
+A werewolf, and a new one. Joanna Price didn't meet the thing at the mill. She went there to be it, somewhere nobody would get hurt. Silver will kill her. Wolfsbane might bring her back for long enough to talk.
+
+[answer other]
+do: named_hollow_creek
+It fits, if the memo is a frightened woman's imagination and the jacket was torn by a fence. It will have to do. Whatever it is, it is still out there.

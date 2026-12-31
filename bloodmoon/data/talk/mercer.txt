@@ -1,0 +1,76 @@
+# Elias Mercer, in the big chamber of the flume tunnels.
+[start]
+if mercer_beaten -> beaten
+MERCER: You took your time. You always did. You used to check the stove twice.
+> He's thinner. He's standing in the only light, so that you'll know him.
+MERCER: They gave you a box, didn't they? What was in it?
+? I never opened it -> box
+? I thought you were dead -> box
+
+[box]
+MERCER: Sand, I expect. I was in the next building. I was on a chain, finding people for them.
+MERCER: I asked to be put right, four times. They told me it couldn't be done, and then I read the same page you did.
+? You killed Dorsey and Oakes -> killed
+? You did this to me -> me
+? What do you want, Elias? -> want
+
+[killed]
+MERCER: They were the ones who drove the truck. I'm not sorry, and I've tried.
+-> want
+
+[me]
+MERCER: I had to be sure you'd come. If I'd written, you'd have brought them. This way you came on your own, and you came angry, and you know. Now you know what they had us doing.
+-> want
+
+[want]
+MERCER: Thirty-one people, put down by people like us, with the cure in a drawer. I'm going to the ridge tonight, and I'm not going to be a man when I get there. Come with me.
+MERCER: Or take what you came for. You need it out of me alive, and I'm not going to hold still.
+? I'm not killing for you -> fight
+? I need that blood, Elias -> fight
+
+[fight]
+> Overhead, through the old sluice, the moon comes clear.
+MERCER: No. I didn't think so. You always did check the stove.
+do tell:mercer_turns
+-> end
+
+[beaten]
+> He's on his knees in the water with your shadow across him, going back to being a man in pieces.
+MERCER: There it is. Vein's right there. Six of six, isn't it?
+> It would take a minute. You'd wake up tomorrow and coffee would only smell like coffee.
+-> choose
+
+[choose]
+? Will it hurt you? -> hurt {!asked_hurt}
+? Take the blood -> cured
+? Leave it. I can carry this -> both {in_control}
+? I can't carry this. Not alone -> cannot {!in_control}
+? Get up, Elias. We'll go together -> pack
+
+[hurt]
+MERCER: Less than the box did.
+do asked_hurt
+-> choose
+
+[cannot]
+> You think about the times you woke up somewhere else. You haven't learned enough of it. Not to do it by yourself.
+-> choose
+
+[cured]
+> He holds his arm out for you, and he holds it steady, the way he used to hold the light.
+MERCER: Somebody ought to go up there with the page, afterward. Read it out loud. Would you do that?
+do cured ending_cured case:north_ridge=closed tell:ending
+-> end
+
+[both]
+> You put the vial back in your pocket and give him your hand instead.
+MERCER: You'd keep it? On purpose?
+> It isn't gone when you look for it. It's lying down. It's listening. So are you.
+do ending_both case:north_ridge=closed humanity+4 tell:ending
+-> end
+
+[pack]
+> He gets up a good deal faster than a beaten man should. He's laughing. It's the same laugh.
+MERCER: Bring the page. I want them to hear it before they hear us.
+do ending_pack case:north_ridge=closed humanity-20 standing.pack+30 tell:ending
+-> end

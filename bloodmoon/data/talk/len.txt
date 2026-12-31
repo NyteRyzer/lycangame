@@ -1,0 +1,56 @@
+# Leonard Voss, in the front pew at St. Brendan's.
+[start]
+if ada_rest_len -> after
+if ada_burned -> burned
+if len_ready -> waiting
+if met_len -> again
+LEN: She's not here, you know. The stone's here. There's nothing under it.
+do met_len
+-> ask
+
+[again]
+LEN: Sit if you like. It's a long pew.
+-> ask
+
+[ask]
+? Who was she? -> who
+? Where were you that Friday? -> friday {clue:ledger_1957}
+? Ada is still waiting -> waiting_for {case:dead_air=hunt}
+? I found these -> letters {item:letters}
+? I'll leave you to it -> end
+
+[who]
+LEN: Ada Marsh. She read the weather. I drove a feed truck, and I used to listen to it parked, so I wouldn't miss any.
+-> ask
+
+[friday]
+LEN: The creek was over the road. I sat on the Ashford side with the engine running and I watched the light at the mast house. And then it got a good deal brighter.
+> He folds his hands the other way.
+LEN: I could have swum it. I've swum it every night since.
+do heard_friday
+-> ask
+
+[waiting_for]
+> You tell him about nine fourteen. He doesn't laugh. He asks you what she says after the weather.
+LEN: She left the light on.
+-> ask
+
+[letters]
+> Thirty-one letters in a rusted tin. He holds them the way you'd hold something asleep.
+LEN: She said they'd be laughed at. I never laughed in my life at anything she wrote.
+LEN: Will you take me up there? No. I'll go up there. It's only a road.
+do item:letters-1 len_ready humanity+4
+-> end
+
+[waiting]
+LEN: I'm getting my good coat. You go on ahead, and keep her there for me.
+-> end
+
+[burned]
+LEN: I woke up last night at a quarter past nine and it was quiet. Was that you?
+> He turns back to the front before you can answer.
+-> end
+
+[after]
+LEN: She said I'd got old. She said it like a joke. First one I've heard in forty-nine years.
+-> end

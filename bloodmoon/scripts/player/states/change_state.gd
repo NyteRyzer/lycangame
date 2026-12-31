@@ -113,7 +113,8 @@ func _swap() -> void:
 		player.change_state(&"ground")
 		return
 	_show(0.0)
-	player.instinct.amount -= _next.instinct_cost
+	if not player.affliction.is_lost:
+		player.instinct.amount -= player.cost_of(_next)
 	player.apply_form(_next, fit)
 	_changed = true
 	_kick = 0.0

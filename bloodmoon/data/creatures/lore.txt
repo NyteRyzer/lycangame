@@ -1,0 +1,60 @@
+# The book of creatures. Every [creature] can be named in a case; a [page] shows once its
+# lore is known.
+
+[creature werewolf]
+title: Werewolf
+signs: Claw marks in fours. Clothes torn from the inside. Attacks at the full moon, though older ones don't need it. Digs up wolfsbane.
+Born to it or scratched into it. The Order teaches that it can't be undone, and has a form to fill in for when it has to be ended.
+
+[page silver]
+title: On silver
+Silver stops the healing. A wolf put down with lead will lie there, and then it won't. A wolf put down with silver stays down.
+
+[page wolfsbane]
+title: On wolfsbane
+Burned in an enclosed space, or right under its nose, wolfsbane brings a wolf back to being a person for some minutes. They remember all of it.
+
+[page suppressant]
+title: On suppressants
+From a stolen Order field manual: tincture of wolfsbane in a sealed vial. Holds the change off for ninety seconds. "Issue to assets only." It doesn't say what an asset is.
+
+[page other_wolf]
+title: The other wolf
+Joanna's word for it was the big one. It lives under the mill. It talks. It scratched her in September and let her go, and it is waiting for its old partner.
+
+[creature ghost]
+title: Ghost
+signs: Cold. Clocks that stopped together. Voices on the radio or the phone. Frost on the inside of a window.
+Somebody who stayed. Usually for a thing, not a place: a ring, letters, their own bones where nobody has looked. Salt and iron break them up for a time. Putting right what they stay for ends it.
+
+[creature shapeshifter]
+title: Shapeshifter
+signs: Someone seen in two places. Shed skin, like wet paper. Eyes that shine in a photograph.
+Wears a person the way a person wears a coat, and gets most of it right. It can't fool a lens. Silver hurts it.
+
+[page lens]
+title: On lenses
+Photograph it. Whatever it does with its face, the eyes come out as two flat coins.
+
+[creature vampire]
+title: Vampire
+signs: Bodies without blood. Never seen by day. Has to be asked in.
+Rare this far north. The nights are long enough but there are too few people to hide among.
+
+[creature witch]
+title: Witch
+signs: Small bones tied with thread. Animals behaving badly. Always something in it for somebody.
+A person with a bargain. Find out who is better off.
+
+[page cure]
+title: Reversal
+From the Order's own files, March 2003. Blood of the originating animal, taken into a fresh wound under a full moon. Six of six. Field staff "will continue to be told" that it can't be done.
+
+[page mercer]
+title: Asset 11
+Elias Mercer, the hunter's partner for five years. Not killed in 2004. Scratched, and put to work on a chain. He asked four times to be cured.
+
+[creature demon]
+title: Demon
+signs: Sulfur. Burned iron. Somebody who isn't themself, and knows things.
+The hunter has met one. Once was enough.

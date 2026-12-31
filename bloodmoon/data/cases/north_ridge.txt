@@ -1,0 +1,34 @@
+[case north_ridge]
+order: 2
+title: The Wolf That Did It
+The Order wants the hunter to come in. Somebody else on the line said to ask them about Elias.
+
+[goal]
+when: case:north_ridge=open
+done: met_wade
+map: county
+Find somebody in the county who knows the Order. Wade Tully hunts alone, in the forest west of Hollow Creek.
+
+[goal]
+when: case:north_ridge=open met_wade !has_files
+done: item:station_key|has_files
+map: county
+Get into North Ridge. A key card would do it: ask at WHCR and at the Pruitt farm. So would claws.
+
+[goal]
+when: case:north_ridge=open met_wade
+done: has_files
+map: county
+Read what the Order keeps in its station on North Ridge.
+
+[goal]
+when: case:north_ridge=open has_files
+done: heard_plan
+map: county
+Take it to Wade.
+
+[goal]
+when: case:north_ridge=open has_files heard_plan
+done: case:north_ridge=closed
+map: flume_tunnels
+Be under the Blackwood mill at the full moon, on the night of November 5. The way in is in the ravine.

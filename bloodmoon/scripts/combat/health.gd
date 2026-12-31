@@ -47,12 +47,13 @@ func share() -> float:
 	return amount / full
 
 
-func take(blow: Blow) -> void:
+## `share` is how much of it gets through to this body, on top of its softness.
+func take(blow: Blow, share_through := 1.0) -> void:
 	if is_spent():
 		return
 	_quiet_for = 0.0
 	_strain += blow.power * blow.weight
-	amount -= blow.power * softness
+	amount -= blow.power * softness * share_through
 	if is_spent():
 		spent.emit(blow)
 		return

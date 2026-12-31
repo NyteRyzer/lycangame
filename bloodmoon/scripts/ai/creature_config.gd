@@ -8,6 +8,12 @@ extends Resource
 @export var body: FormConfig
 @export var health := 10.0
 
+## How much of a blow gets through, by what it is made of. Anything not here is 1.
+@export var takes: Dictionary[StringName, float] = {}
+## Stops healing, and cannot get up again, once hurt by one of these.
+@export var ended_by: Array[StringName] = []
+## Gets up again after lying there this long, unless ended by the right thing. 0 for never.
+@export var rises_after := 0.0
 @export_group("Noticing")
 ## Farthest it can make somebody out, standing, at night.
 @export var sight := 16.0

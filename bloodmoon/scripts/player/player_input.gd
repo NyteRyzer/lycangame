@@ -14,6 +14,9 @@ func poll() -> PlayerIntent:
 	intent.interact = Input.is_action_just_pressed(&"interact")
 	intent.attack = Input.is_action_just_pressed(&"attack")
 	intent.sense = Input.is_action_just_pressed(&"sense")
+	intent.aim = Input.is_action_pressed(&"aim")
+	intent.use_tool = Input.is_action_just_pressed(&"use_tool")
+	intent.next_tool = Input.is_action_just_pressed(&"next_tool")
 	for i in FORM_ACTIONS.size():
 		if Input.is_action_just_pressed(FORM_ACTIONS[i]):
 			intent.form = i

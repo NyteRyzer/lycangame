@@ -11,6 +11,11 @@
 [ext_resource type="Script" path="res://scripts/ui/thin_bar.gd" id="8"]
 [ext_resource type="Shader" path="res://assets/ui/hurt_edge.gdshader" id="9"]
 
+[ext_resource type="Script" path="res://scripts/ui/choice_list.gd" id="u_choice_list"]
+[ext_resource type="Script" path="res://scripts/ui/news_feed.gd" id="u_news_feed"]
+[ext_resource type="Script" path="res://scripts/ui/viewfinder.gd" id="u_viewfinder"]
+[ext_resource type="Script" path="res://scripts/ui/journal.gd" id="u_journal"]
+
 [sub_resource type="ShaderMaterial" id="hurt_edge"]
 shader = ExtResource("9")
 shader_parameter/strength = 0.0
@@ -197,6 +202,71 @@ layout_mode = 2
 text = "Read notice"
 label_settings = SubResource("prompt")
 
+[node name="Sight" type="Control" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("u_viewfinder")
+
+[node name="Goal" type="Label" parent="Root"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+offset_left = 40.0
+offset_top = 34.0
+offset_right = 560.0
+offset_bottom = 120.0
+theme_override_font_sizes/font_size = 24
+autowrap_mode = 3
+
+[node name="News" type="VBoxContainer" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -540.0
+offset_top = 34.0
+offset_right = -40.0
+offset_bottom = 400.0
+theme_override_constants/separation = 12
+mouse_filter = 2
+script = ExtResource("u_news_feed")
+
+[node name="Tool" type="Label" parent="Root"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -440.0
+offset_top = -72.0
+offset_right = -170.0
+offset_bottom = -38.0
+theme_override_font_sizes/font_size = 23
+horizontal_alignment = 2
+
+[node name="Control" type="Control" parent="Root"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_top = -32.0
+offset_right = -40.0
+offset_bottom = -28.0
+mouse_filter = 2
+script = ExtResource("8")
+colour = Color(0.75, 0.16, 0.13, 1)
+
 [node name="Talk" type="PanelContainer" parent="Root"]
 unique_name_in_owner = true
 visible = false
@@ -233,6 +303,13 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 30
 autowrap_mode = 3
+
+[node name="Choices" type="VBoxContainer" parent="Root/Talk/Rows"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+script = ExtResource("u_choice_list")
 
 [node name="More" type="Label" parent="Root/Talk/Rows"]
 unique_name_in_owner = true
@@ -346,6 +423,24 @@ label_settings = SubResource("soft")
 unique_name_in_owner = true
 layout_mode = 2
 label_settings = SubResource("soft")
+
+[node name="Journal" type="Control" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("u_journal")
+
+[node name="Flash" type="ColorRect" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
 
 [node name="Fade" type="ColorRect" parent="Root"]
 unique_name_in_owner = true

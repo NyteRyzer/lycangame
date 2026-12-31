@@ -9,6 +9,9 @@ var interact := false
 var attack := false
 var sense := false
 var form := -1
+var aim := false
+var use_tool := false
+var next_tool := false
 
 
 func poll() -> PlayerIntent:
@@ -21,10 +24,15 @@ func poll() -> PlayerIntent:
 	intent.attack = attack
 	intent.sense = sense
 	intent.form = form
+	intent.aim = aim
+	intent.use_tool = use_tool
+	intent.next_tool = next_tool
 	jump = false
 	dodge = false
 	interact = false
 	attack = false
 	sense = false
 	form = -1
+	use_tool = false
+	next_tool = false
 	return intent

@@ -1,0 +1,39 @@
+# Mabel Kettering at the general store.
+[start]
+if met_mabel -> again
+MABEL: Film, feed, bait. If it's the bridge you're here about, I only sold them the bolts.
+do met_mabel
+-> ask
+
+[again]
+MABEL: Film, feed, bait.
+-> ask
+
+[ask]
+? Heard anything about the Pruitt farm? -> pruitt {!clue:two_places}
+? I need supplies -> supplies {!mabel_supplies}
+? I need more supplies -> trade {mabel_supplies item:silver>2}
+? What do you hear at night? -> night
+? Nothing, thanks -> end
+
+[pruitt]
+MABEL: Carl Pruitt was in here Tuesday, three o'clock, buying rope. I had Nell on the telephone at the time. She says, hold on, Carl's just come in from the yard.
+MABEL: I looked at him. He looked at me. He paid in exact change, and Carl Pruitt has never in his life.
+do clue:two_places case:lodger=open
+-> ask
+
+[supplies]
+MABEL: Rope, lamp oil, bandage. Bear trap, I don't ask. Dale called. He said put it on the county.
+do mabel_supplies item:bandage+2 item:trap item:rounds+12 item:cloth+2 item:vial
+-> ask
+
+[trade]
+MABEL: I'll take silver, if that's a christening spoon and not somebody's teeth.
+do item:silver-1 item:rounds+12 item:bandage
+-> ask
+
+[night]
+MABEL: Dogs, then no dogs. That's the part I don't care for.
+MABEL: Those black trucks go by with the lights off. They bought all my batteries, and they said the ridge was a weather station. I said, what's it like tomorrow, then? They didn't know.
+do heard_north_ridge
+-> ask

@@ -1,0 +1,24 @@
+# A conversation for the tests.
+[start]
+if heard_it -> again
+DALE: First line.
+> A pause.
+do heard_it item:cloth+2
+? Ask about the road -> road
+? Ask about the wolf -> wolf {clue:claw_marks}
+? Leave -> end
+
+[road]
+DALE: It goes to the mill.
+-> asked
+
+[wolf]
+DALE: What wolf?
+-> end
+
+[asked]
+DALE: Anything else?
+? No -> end
+
+[again]
+DALE: You again.

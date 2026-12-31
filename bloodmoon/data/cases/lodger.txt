@@ -1,0 +1,69 @@
+[case lodger]
+order: 4
+title: The Lodger
+creature: shapeshifter
+needs: 3
+Nell Pruitt has three men in her house, and she thinks one of them isn't. One of the Order's people went missing near the farm in September.
+
+[clue two_places]
+title: In two places
+points: shapeshifter ghost
+Carl Pruitt was seen on Tuesday in two places at once, a mile apart in one telling and a barnyard apart in the other.
+
+[clue the_dog]
+title: The dog
+points: shapeshifter werewolf demon
+Fourteen years on Carl's boots, and for a month she won't come out from under the porch while he's in the yard.
+
+[clue shed_skin]
+title: What was in the barn
+points: shapeshifter
+A skin, whole, wet like paper, folded over on itself. It has fingers. It has a wedding ring's dent in one of them.
+
+[clue rope]
+title: New rope
+points: shapeshifter witch
+Forty feet of new rope is gone from the barn, and there are drag marks through the straw, heading for the pasture.
+
+[goal]
+when: case:lodger=open
+done: met_nell
+map: farmhouse
+Talk to Nell Pruitt at the farm.
+
+[goal]
+when: case:lodger=open
+done: clue:shed_skin
+map: county
+Look in the barn, at the loft end.
+
+[goal]
+when: case:lodger=open
+done: named_lodger
+Find out more around the farm and the store, then decide what this is.
+
+[goal]
+when: case:lodger=hunt
+done: lodger_photographed
+map: county
+A lens can't be fooled. Photograph the men at the farm and look at their eyes.
+
+[goal]
+when: case:lodger=hunt lodger_photographed
+done: shifter_dead
+map: county
+Confront the one whose eyes shone.
+
+[goal]
+when: case:lodger=hunt shifter_dead
+done: carl_home
+map: county
+Find the cave north of the pasture.
+
+[answer shapeshifter]
+do: named_lodger lore:lens lore:silver
+A shapeshifter. It has been living here for a month, and doing the dishes. It'll have the real one put away somewhere, because it needs to look at him. A photograph will show which. Silver will finish it.
+
+[answer other]
+do: named_lodger
+Perhaps. It doesn't explain why he got the change exactly right. Whichever of them it is, a photograph would be something to show Nell.

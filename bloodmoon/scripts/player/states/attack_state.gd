@@ -112,8 +112,10 @@ func _strike() -> void:
 		if target in _struck or not player.can_see(target):
 			continue
 		_struck.append(target)
-		target.struck.emit(Blow.new(_attack.power, _direction, player, _attack.weight))
-		player.instinct.amount += player.instinct.per_hit
+		var sharp := 1.25 if player.form == player.forms[1] and Chronicle.knows(&"sharp_claws") else 1.0
+		target.struck.emit(Blow.new(_attack.power * sharp, _direction, player, _attack.weight))
+		player.instinct.amount += player.instinct.per_hit * (2.0 if Chronicle.knows(&"blood_up") else 1.0)
+		player.affliction.has_struck()
 		player.camera.shake(0.05 + 0.03 * _attack.power)
 		if not _attack.leaps():
 			_pause = HIT_PAUSE

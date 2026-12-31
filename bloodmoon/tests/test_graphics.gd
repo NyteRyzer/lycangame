@@ -49,6 +49,25 @@ func test_low_graphics_carries_over_to_the_next_map() -> void:
 	after_each()
 
 
+## Godot 4.5 turns this fog on for every Mac from macOS 14 up, and closes with a segmentation
+## fault where the chip is older than Apple's sixth generation.
+func test_no_thick_fog_where_the_chip_cannot_draw_it() -> void:
+	check(not Graphics.can_draw_thick_fog("metal", "Apple Paravirtual device (Apple5)"), "should leave it off on an old chip")
+	check(not Graphics.can_draw_thick_fog("metal", "Apple A12 (Apple3)"), "and on an older one")
+	check(Graphics.can_draw_thick_fog("metal", "Apple M1 (Apple7)"), "should keep it on an M1")
+	check(Graphics.can_draw_thick_fog("metal", "Apple M4 Max (Apple9)"), "and on an M4")
+	check(Graphics.can_draw_thick_fog("metal", "Apple M7 (Apple11)"), "and on what comes later")
+	check(Graphics.can_draw_thick_fog("vulkan", "Some card (Apple5)"), "only Metal has the fault")
+	var air := Environment.new()
+	air.volumetric_fog_enabled = true
+	air.ssao_enabled = true
+	Graphics.thick_fog = false
+	Graphics.apply_to(air)
+	check(not air.volumetric_fog_enabled, "a map's air should do without it")
+	check(air.ssao_enabled, "and keep the rest")
+	Graphics.thick_fog = true
+
+
 func test_a_mac_is_told_to_slide_with_c() -> void:
 	check(InputPrompt.label_for(&"dodge", false) == "Ctrl", "elsewhere it is Ctrl")
 	InputPrompt.on_mac = true

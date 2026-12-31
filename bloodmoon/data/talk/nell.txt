@@ -1,0 +1,53 @@
+# Nell Pruitt, at the farm.
+[start]
+if case:lodger=closed -> after
+if met_nell -> again
+NELL: We've rooms, but you won't want one. I don't want one, and I live here.
+> She keeps the kitchen table between herself and the stairs.
+NELL: I've three men in this house and one of them isn't. I don't know how to say it better than that.
+do met_nell case:lodger=open
+-> ask
+
+[again]
+NELL: I'm still counting them. I get to three, and it's one too many.
+-> ask
+
+[ask]
+? Which three? -> three
+? What have you noticed? -> noticed {!clue:the_dog}
+? What's in the barn? -> barn {!clue:shed_skin}
+? It's Carl -> carl {lodger_photographed}
+? Stay in the kitchen -> end
+
+[three]
+NELL: Carl, that I married. Mr. Ames upstairs, he's a surveyor, he says. And Tom, who does the animals. All as they always were. I could cry, they're all so exactly as they always were.
+-> ask
+
+[noticed]
+NELL: The dog. Fourteen years old, sleeps on Carl's boots. A month ago she went under the porch, and she won't come out while he's in the yard.
+do clue:the_dog
+-> ask
+
+[barn]
+NELL: Tom won't go in the loft end. He says something's shed its skin in there. He says snake. You go and look at the size of it.
+do heard_barn
+-> ask
+
+[carl]
+> You show her the picture. She looks at it for a long time. In the little screen, her husband's eyes are two flat coins of light.
+NELL: He sings in the bath. He hasn't, since. I thought he was sad.
+NELL: Then where is mine?
+do nell_knows
+-> end
+
+[after]
+if carl_home -> home
+NELL: I keep his boots by the door. The dog's back on them.
+-> end
+
+[home]
+NELL: He's asleep. He's so thin. He sang a bit, when he thought I'd gone down.
+if nell_thanks -> end
+NELL: Here. It was in that cave with him. Mr. Ames knew what it was, and he left the same night.
+do nell_thanks item:station_key item:silver+2
+-> end

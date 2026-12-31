@@ -10,5 +10,9 @@ var dodge := false
 var interact := false
 var attack := false
 var sense := false
+## Held, not pressed.
+var aim := false
+var use_tool := false
+var next_tool := false
 ## Which of Player.forms to change into, or -1.
 var form := -1

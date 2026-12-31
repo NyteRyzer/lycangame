@@ -5,7 +5,8 @@ extends RefCounted
 const PAD_NAMES: Dictionary[JoyButton, String] = {
 	JOY_BUTTON_A: "A", JOY_BUTTON_B: "B", JOY_BUTTON_X: "X", JOY_BUTTON_Y: "Y",
 	JOY_BUTTON_LEFT_SHOULDER: "LB", JOY_BUTTON_RIGHT_SHOULDER: "RB",
-	JOY_BUTTON_DPAD_LEFT: "D-pad left", JOY_BUTTON_DPAD_UP: "D-pad up", JOY_BUTTON_DPAD_RIGHT: "D-pad right",
+	JOY_BUTTON_DPAD_LEFT: "D-pad left", JOY_BUTTON_DPAD_UP: "D-pad up", JOY_BUTTON_DPAD_RIGHT: "D-pad right", JOY_BUTTON_DPAD_DOWN: "D-pad down",
+	JOY_BUTTON_RIGHT_STICK: "Right stick click",
 	JOY_BUTTON_START: "Start", JOY_BUTTON_BACK: "Back",
 }
 
@@ -56,6 +57,7 @@ static func controls(on_pad: bool, sense: String) -> Array[PackedStringArray]:
 	var names: Dictionary[StringName, String] = {
 		&"sprint": "Sprint", &"jump": "Jump or climb", &"dodge": "Slide", &"interact": "Use",
 		&"attack": "Attack", &"sense": sense, &"form_wheel": "Change form",
+		&"use_tool": "Use tool", &"next_tool": "Next tool", &"aim": "Aim", &"journal": "Journal",
 	}
 	for action in names:
 		if names[action] != "":

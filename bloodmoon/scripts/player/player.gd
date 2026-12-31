@@ -14,6 +14,11 @@ signal refused(reason: StringName)
 signal fell
 ## Something in the body gave way while changing, the first to the sixth.
 signal wrenched(which: int)
+## Fired, from here. Anything with ears hears it.
+signal shot(at: Vector3)
+signal clicked_empty
+## What a picture caught, or nothing.
+signal picture_taken(subject: Photograph)
 
 ## Below this height the hunter has left the map.
 const FALL_LIMIT := -12.0
@@ -66,6 +71,8 @@ var _model_tilt := 0.0
 var _wanted_form: FormConfig
 var _wanted_for := 0.0
 var _sense: Sense
+var _in_hand: Node3D
+var _arm: ArmAim
 
 @onready var animator: CharacterAnimator = $Animator
 @onready var ledges: LedgeDetector = $LedgeDetector
@@ -73,6 +80,8 @@ var _sense: Sense
 @onready var interactor: Interactor = $Interactor
 @onready var instinct: Instinct = $Instinct
 @onready var health: Health = $Health
+@onready var affliction: Affliction = $Affliction
+@onready var toolbelt: Toolbelt = $Toolbelt
 @onready var _model: Node3D = $Model
 @onready var _shape: CollisionShape3D = $Shape
 @onready var _cylinder: CylinderShape3D = _shape.shape
@@ -98,6 +107,7 @@ func _ready() -> void:
 		&"attack": AttackState.new(self),
 		&"hurt": HurtState.new(self),
 		&"down": DownState.new(self),
+		&"aim": AimState.new(self),
 	}
 	var arrived := Travel.arrive(self)
 	if not arrived:
@@ -113,6 +123,8 @@ func _ready() -> void:
 	($Hittable as Hittable).struck.connect(_on_struck)
 	health.struck.connect(_on_hurt)
 	health.spent.connect(_on_spent)
+	affliction.lost.connect(_on_control_lost)
+	shot.connect(_be_heard)
 	change_state(&"ground")
 	_meet_hud.call_deferred(arrived)
 
@@ -137,8 +149,10 @@ func apply_form(new_form: FormConfig, fit: FormFit = null) -> void:
 	animator.use_model(fresh, form)
 	if is_human():
 		Tearing.wear(fresh)
+		_arm = ArmAim.new()
+		(fresh.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D).add_child(_arm)
 	_cylinder.radius = form.radius
-	health.softness = form.softness
+	health.softness = form.softness * (0.8 if not is_human() and Chronicle.knows(&"thick_hide") else 1.0)
 	health.footing = form.footing
 	health.healing = form.healing
 	_low = fit != null and fit.low
@@ -170,7 +184,11 @@ func _physics_process(delta: float) -> void:
 		intent.dodge = false
 		intent.interact = false
 		intent.attack = false
+		intent.aim = false
+		intent.use_tool = false
+		intent.next_tool = false
 	_live_with_form(delta)
+	_reach_for_tools()
 	_jump_wanted_for = form.jump_grace if intent.jump else maxf(_jump_wanted_for - delta, 0.0)
 	slide_ready_in = maxf(slide_ready_in - delta, 0.0)
 	var height_before := global_position.y
@@ -178,6 +196,11 @@ func _physics_process(delta: float) -> void:
 	_state.update(delta)
 	_ease_model(height_before, grounded_before, delta)
 	_lay_out_long_body(delta)
+	if is_human() and is_instance_valid(_arm):
+		_arm.amount = move_toward(_arm.amount, 1.0 if state_name() == &"aim" else 0.0, delta * 7.0)
+		_arm.direction = -camera.global_basis.z
+		if is_instance_valid(_in_hand):  # along the view, whatever the wrist is doing
+			_in_hand.global_basis = camera.global_basis.orthonormalized()
 	_remember_safe_ground(delta)
 	if global_position.y < FALL_LIMIT:
 		respawn()
@@ -240,7 +263,13 @@ func request_form(next: FormConfig) -> StringName:
 		return &"same"
 	if not _can_change_now():
 		return &"busy"
-	if not instinct.covers(next.instinct_cost):
+	if next == forms[0] and affliction.is_lost:
+		return refuse(&"lost")
+	if next != forms[0] and affliction.is_cured():
+		return refuse(&"cured")
+	if next != forms[0] and affliction.is_suppressed():
+		return refuse(&"suppressed")
+	if not affliction.is_lost and not instinct.covers(cost_of(next)):
 		return refuse(&"tired")
 	if FormFit.find(self, next) == null:
 		return refuse(&"cramped")
@@ -259,6 +288,27 @@ func refuse(reason: StringName) -> StringName:
 	return reason
 
 
+## What changing into this takes.
+func cost_of(next: FormConfig) -> float:
+	return next.instinct_cost * (0.67 if Chronicle.knows(&"quick_change") else 1.0)
+
+
+func drain() -> float:
+	return form.instinct_drain * (0.67 if form == forms[-1] and Chronicle.knows(&"long_run") else 1.0)
+
+
+## The beast chooses for itself.
+func _on_control_lost() -> void:
+	if state_name() == &"busy" and Hud.of(self):
+		Hud.of(self).interrupt()
+	if is_human():
+		instinct.amount = maxf(instinct.amount, 50.0)
+		want_form(forms[1 if Chronicle.infection < Chronicle.NEARLY_GONE else 2])
+	var hud := Hud.of(self)
+	if hud:
+		hud.say("The beast is loose")
+
+
 func is_human() -> bool:
 	return form == forms[0]
 
@@ -274,12 +324,12 @@ func _live_with_form(delta: float) -> void:
 	if state_name() == &"down":
 		return
 	if state_name() != &"change":
-		instinct.amount -= form.instinct_drain * delta
+		instinct.amount -= drain() * delta
 	if intent.form >= 0 and intent.form < forms.size():
 		want_form(forms[intent.form])
 	if intent.sense and _sense and state_name() in [&"ground", &"air", &"slide", &"climb"]:
 		_sense.set_active(not _sense.active)
-	if instinct.is_empty() and not is_human():
+	if instinct.is_empty() and not is_human() and not affliction.is_lost:
 		want_form(forms[0])  # and keeps wanting it until there is a chance
 	_wanted_for -= delta
 	if _wanted_form and _can_change_now():
@@ -296,6 +346,38 @@ func body() -> Node3D:
 ## Makes the body look larger or smaller than it is, for the strain of changing.
 func set_swell(size: float) -> void:
 	_model.scale = Vector3.ONE * size
+
+
+# ------------------------------------------------------------------- tools
+
+func _reach_for_tools() -> void:
+	if intent.next_tool:
+		toolbelt.next()
+	if intent.use_tool and is_free():
+		toolbelt.use()
+	if intent.aim and is_free() and AimState.can_start(self):
+		change_state(&"aim")
+
+
+## Puts the tool in the hunter's hand, or takes it away again.
+func show_tool(tool: StringName) -> void:
+	if is_instance_valid(_in_hand):
+		_in_hand.queue_free()
+	_in_hand = null
+	var model := "res://assets/environments/props/%s.glb" % tool
+	if tool != &"" and ResourceLoader.exists(model):
+		_in_hand = (load(model) as PackedScene).instantiate() as Node3D
+		hold(_in_hand, Transform3D.IDENTITY)
+
+
+func hittable() -> Hittable:
+	return $Hittable
+
+
+func _be_heard(at: Vector3) -> void:
+	for enemy: Enemy in get_tree().get_nodes_in_group(Enemy.GROUP):
+		if enemy.global_position.distance_to(at) < 45.0:
+			enemy.awareness.hear(at)
 
 
 # ---------------------------------------------------------------- movement
@@ -414,9 +496,9 @@ func _on_hurt(blow: Blow, staggered: bool) -> void:
 	if state_name() == &"busy":
 		var hud := Hud.of(self)
 		if hud and hud.is_open():
-			hud.close()  # whatever it was can wait
+			hud.interrupt()  # whatever it was can wait
 		staggered = true
-	if staggered and state_name() in [&"ground", &"air", &"attack", &"slide", &"busy"]:
+	if staggered and state_name() in [&"ground", &"air", &"attack", &"slide", &"busy", &"aim"]:
 		change_state(&"hurt", blow)
 	else:
 		velocity += blow.direction * blow.push() * 0.4
@@ -426,7 +508,7 @@ func _on_spent(blow: Blow) -> void:
 	HitFlash.on(_model)
 	camera.shake(0.2)
 	if state_name() == &"busy" and Hud.of(self):
-		Hud.of(self).close()
+		Hud.of(self).interrupt()
 	if _sense:
 		_sense.set_active(false)
 	change_state(&"down", blow)
@@ -446,6 +528,8 @@ func loudness() -> float:
 	var pace := horizontal_speed()
 	if state_name() == &"attack":
 		return 13.0
+	if is_human() and Chronicle.knows(&"light_step"):
+		pace *= 0.5
 	if not is_on_floor() or pace < 0.5:
 		return 0.0
 	return lerpf(3.0, 14.0, clampf(inverse_lerp(form.walk_speed, form.sprint_speed, pace), 0.0, 1.0)) * form.footfall

@@ -1,0 +1,23 @@
+# Any bed.
+[start]
+if hunted_now -> no
+> It has springs in it, and most of them work.
+? Sleep until morning -> morning
+? Sleep until evening -> evening
+? Sleep until the full moon -> moon {has_files !full_moon}
+? Stay up -> end
+
+[morning]
+do sleep:7.5
+-> end
+
+[evening]
+do sleep:20
+-> end
+
+[moon]
+do sleep:full_moon
+-> end
+
+[no]
+> Not with that so close.

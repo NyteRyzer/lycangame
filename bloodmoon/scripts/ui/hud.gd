@@ -12,6 +12,9 @@ signal closed
 
 ## Why a change of form did not happen.
 const REFUSALS: Dictionary[StringName, String] = {
+	&"lost": "The beast won't let go",
+	&"cured": "Nothing answers",
+	&"suppressed": "The suppressant holds it down",
 	&"tired": "Not enough Instinct",
 	&"cramped": "Not enough room to change",
 }
@@ -35,6 +38,7 @@ var _note_left := 0.0
 var _foe: Enemy
 var _hurt := 0.0
 var _health_for := 0.0
+var _interrupted := false
 
 @onready var _prompt: Control = %Prompt
 @onready var _prompt_key: Label = %PromptKey
@@ -65,6 +69,14 @@ var _health_for := 0.0
 @onready var _foe_name: Label = %FoeName
 @onready var _foe_health: ThinBar = %FoeHealth
 @onready var _hurt_edge: ColorRect = %HurtEdge
+@onready var _choices: ChoiceList = %Choices
+@onready var _news: NewsFeed = %News
+@onready var _sight: Viewfinder = %Sight
+@onready var _flash: ColorRect = %Flash
+@onready var _tool: Label = %Tool
+@onready var _goal: Label = %Goal
+@onready var _control: ThinBar = %Control
+@onready var journal: Journal = %Journal
 
 
 static func of(node: Node) -> Hud:
@@ -79,6 +91,8 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_refresh_graphics)
 	_refresh_graphics()
 	_hint_left = hint_time
+	Chronicle.news.changed.connect(_refresh_goal)
+	_refresh_goal()
 	_refresh_labels()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if get_parent() is Node3D:
@@ -140,6 +154,8 @@ func follow(player: Player) -> void:
 	_health.start_at(player.health.share())
 	player.health.struck.connect(func(blow: Blow, _staggered: bool) -> void: _hurt = minf(_hurt + 0.3 + blow.power * 0.1, 1.0))
 	player.fell.connect(_start_again)
+	player.toolbelt.changed.connect(_refresh_tool)
+	_refresh_tool()
 	_refresh_labels()
 
 
@@ -168,7 +184,7 @@ func foe_name() -> String:
 
 ## Nothing over the view.
 func is_clear() -> bool:
-	return not _fade.visible and not is_open() and not is_paused()
+	return not _fade.visible and not is_open() and not is_paused() and not journal.visible
 
 
 func _show_fight(delta: float) -> void:
@@ -225,6 +241,47 @@ func note_text() -> String:
 	return _note.text if _note_left > 0.0 else ""
 
 
+func news() -> NewsFeed:
+	return _news
+
+
+## The camera's flash.
+func flash() -> void:
+	_flash.visible = true
+	_flash.modulate.a = 0.85
+	var tween := create_tween()
+	tween.tween_property(_flash, "modulate:a", 0.0, 0.45)
+	tween.tween_callback(_flash.hide)
+
+
+func show_sight(shown: bool, camera := false, unsteady := 0.0) -> void:
+	_sight.visible = shown
+	_sight.camera = camera
+	_sight.spread = unsteady * 26.0
+
+
+func goal_text() -> String:
+	return _goal.text
+
+
+## The next thing to do in the case being followed.
+func _refresh_goal() -> void:
+	var words := ""
+	for case in CaseFile.all():
+		if case.stage() in [CaseFile.OPEN, CaseFile.HUNT] and case.next_goal():
+			words = case.next_goal().text
+			break
+	_goal.text = words
+
+
+func _refresh_tool() -> void:
+	if not is_instance_valid(_player):
+		return
+	var tool := _player.toolbelt.current()
+	var many := _player.toolbelt.rounds() if tool == &"revolver" else Chronicle.count(tool)
+	_tool.text = "" if tool == &"" else Goods.title(tool) + ("" if tool == &"camera" else "   %d" % many)
+
+
 func wheel() -> FormWheel:
 	return _wheel
 
@@ -233,6 +290,7 @@ func _refresh_status() -> void:
 	_meter.share = _player.instinct.amount / Instinct.FULL
 	_meter.low = _player.instinct.is_low() and not _player.is_human()
 	_form_name.text = _player.form.display_name
+	_refresh_tool()
 
 
 ## The meter shows while it matters: changed, or not yet recovered.
@@ -240,6 +298,16 @@ func _fade_status(delta: float) -> void:
 	var needed := is_instance_valid(_player) and not is_open() and not is_paused() and (
 			not _player.is_human() or _player.instinct.amount < Instinct.FULL or _wheel.is_open())
 	_status.modulate.a = move_toward(_status.modulate.a, 1.0 if needed else 0.0, delta * 3.0)
+	var quiet := is_open() or is_paused()
+	_tool.modulate.a = move_toward(_tool.modulate.a, 0.0 if quiet or not is_instance_valid(_player) or not _player.is_human() else 0.8, delta * 3.0)
+	_goal.modulate.a = move_toward(_goal.modulate.a, 0.0 if quiet else 0.6, delta * 3.0)
+	_news.modulate.a = 0.0 if is_paused() or journal.visible else 1.0
+	if is_instance_valid(_player):
+		_control.share = Chronicle.control / 100.0
+		var worn := Chronicle.control < 99.0 and not quiet
+		_control.modulate.a = move_toward(_control.modulate.a, 1.0 if worn else 0.0, delta * 3.0)
+		if Chronicle.control < Affliction.LOW and not quiet:
+			pulse(0.35 * (1.0 - Chronicle.control / Affliction.LOW) * maxf(sin(Time.get_ticks_msec() * 0.009), 0.0))
 
 
 func _open_wheel() -> void:
@@ -291,13 +359,52 @@ func _refresh_prompt() -> void:
 # ------------------------------------------------------- lines and documents
 
 func is_open() -> bool:
-	return _talk.visible or _document.visible
+	return _talk.visible or _document.visible or journal.visible
+
+
+## Offers things to say and waits for one. -1 if something else got in the way.
+func ask(words: Array[String]) -> int:
+	_talk.visible = true
+	_text.visible = false
+	_speaker.visible = false
+	_more.visible = false
+	_choices.offer(words)
+	_refresh_prompt()
+	var picked: int = await _choices.chosen
+	_choices.clear()
+	_talk.visible = false
+	_refresh_prompt()
+	return picked
+
+
+func choices() -> ChoiceList:
+	return _choices
+
+
+## Shuts whatever is open because something more urgent is happening.
+func interrupt() -> void:
+	_interrupted = true
+	if journal.visible:
+		journal.shut()
+	elif _choices.visible:
+		_choices.chosen.emit(-1)
+	elif _talk.visible or _document.visible:
+		close()
+
+
+## Whether that happened since the last time this was asked.
+func take_interruption() -> bool:
+	var was := _interrupted
+	_interrupted = false
+	return was
 
 
 func show_lines(lines: Array[SpokenLine]) -> void:
 	_lines = lines
 	_line = 0
 	_talk.visible = true
+	_text.visible = true
+	_more.visible = true
 	_show_line()
 	_refresh_prompt()
 
@@ -353,6 +460,15 @@ func _input(event: InputEvent) -> void:
 			_wheel.close()
 		get_viewport().set_input_as_handled()
 		return
+	if journal.visible:
+		if event.is_action_pressed(&"journal") or event.is_action_pressed(&"pause") or event.is_action_pressed(&"ui_cancel"):
+			journal.shut()
+			get_viewport().set_input_as_handled()
+		return
+	if _choices.visible:
+		if _choices.handle(event):
+			get_viewport().set_input_as_handled()
+		return
 	if is_open():
 		if event.is_action_pressed(&"pause") or (_document.visible and event.is_action_pressed(&"dodge")):
 			close()
@@ -364,6 +480,9 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed(&"form_wheel"):
 		_open_wheel()
+	elif event.is_action_pressed(&"journal") and is_instance_valid(_player) and is_clear():
+		journal.open(_player)
+		get_viewport().set_input_as_handled()
 
 
 ## Prompts name the keys of whatever was touched last.

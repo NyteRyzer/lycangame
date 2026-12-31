@@ -1,0 +1,35 @@
+# Tom, who does the animals at the Pruitt farm.
+[start]
+if case:lodger=closed -> after
+if met_tom -> again
+TOM: I only do the animals. I don't go in the house after five, and I don't go in the loft end of the barn at all.
+do met_tom
+-> ask
+
+[again]
+TOM: Cows are off their milk. Cows know.
+-> ask
+
+[ask]
+? What's in the barn? -> barn
+? Seen Carl today? -> carl {!clue:two_places}
+? Could I take your picture? -> picture
+? Good night -> end
+
+[barn]
+TOM: Snake skin. That's what I'm saying it is. With fingers.
+do heard_barn
+-> ask
+
+[carl]
+TOM: Tuesday I waved at him by the silo. I turned around and he was coming out of the house. I waved again. What else would you do?
+do clue:two_places case:lodger=open
+-> ask
+
+[picture]
+TOM: Go on, then. Get my good side. I don't have one.
+-> ask
+
+[after]
+TOM: Cows are giving again. I still won't go in the loft end.
+-> end

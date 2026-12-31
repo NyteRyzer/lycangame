@@ -27,6 +27,13 @@ func alert(at: Vector3) -> void:
 	lost_for = 0.0
 
 
+## A shot, or something else nobody could mistake.
+func hear(at: Vector3) -> void:
+	level = maxf(level, HEARSAY)
+	last_known = at
+	lost_for = 0.0
+
+
 func forget() -> void:
 	level = 0.0
 	seen = false
