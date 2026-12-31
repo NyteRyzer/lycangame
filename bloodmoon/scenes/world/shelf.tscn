@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/environments/props/shelf.glb" id="1_ghxn6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jym2n"]
+size = Vector3(1.26, 2, 0.46)
+
+[node name="Shelf" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("1_ghxn6")]
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_jym2n")

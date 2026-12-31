@@ -23,9 +23,9 @@ void fragment() {
 	float n = texture(puddle_noise, world.xz / puddle_size).r * 0.7
 			+ texture(puddle_noise, world.zx / (puddle_size * 0.31) + 0.37).r * 0.3;
 	float level = 1.0 - water;
-	float puddle = smoothstep(level, level + 0.09, n);
+	float puddle = smoothstep(level, level + 0.13, n);
 	float damp = smoothstep(level - 0.35, level, n);
-	ALBEDO = texture(albedo_map, UV).rgb * tint * mix(1.0, 0.42, max(damp * 0.6, puddle));
+	ALBEDO = texture(albedo_map, UV).rgb * tint * mix(1.0, 0.5, max(damp * 0.6, puddle));
 	ROUGHNESS = mix(mix(orm.g, damp_roughness, 0.45 + 0.55 * damp), 0.03, puddle);
 	SPECULAR = mix(0.5, 0.6, puddle);
 	NORMAL_MAP = texture(normal_map, UV).rgb;

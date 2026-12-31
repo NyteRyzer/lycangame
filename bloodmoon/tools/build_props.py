@@ -48,6 +48,16 @@ MATERIALS = {
     "page_supper": dict(c=(1, 1, 1), r=0.9, tex="../print/church_supper.png"),
     "page_dog": dict(c=(1, 1, 1), r=0.9, tex="../print/lost_dog.png"),
     "page_paper": dict(c=(1, 1, 1), r=0.9, tex="../print/newspaper.png"),
+    "page_closed": dict(c=(1, 1, 1), r=0.8, tex="../print/closing_at_dark.png"),
+    "checker": dict(c=(0.75, 0.72, 0.66), r=0.35, tex="checker.png"),
+    "cream": dict(c=(0.50, 0.42, 0.30), r=0.6),
+    "teal": dict(c=(0.04, 0.17, 0.16), r=0.5),
+    "vinyl": dict(c=(0.38, 0.02, 0.025), r=0.32, two=True),
+    "laminate": dict(c=(0.55, 0.52, 0.47), r=0.25),
+    "pie": dict(c=(0.45, 0.22, 0.07), r=0.8),
+    "menu": dict(c=(1, 1, 1), r=0.5, tex="menu.png", glow=(1, 0.93, 0.8), power=1.1),
+    "warm_glow": dict(c=(1, 0.8, 0.55), r=0.5, glow=(1.0, 0.74, 0.42), power=5),
+    "page_calendar": dict(c=(1, 1, 1), r=0.9, tex="../print/calendar.png"),
     "road_closed": dict(c=(1, 1, 1), r=0.6, tex="road_closed.png"),
     "chain_link": dict(c=(0.55, 0.57, 0.58), r=0.45, m=0.8, tex="chain_link.png", mask=True, two=True),
 }
@@ -235,6 +245,19 @@ def textures():
     save_gray(0.45 + 0.65 * grain, os.path.join(PROPS, "wood.png"))
     blot = 0.5 * tile_noise(n, (6, 6), 4) + 0.3 * tile_noise(n, (18, 18), 5) + 0.2 * tile_noise(n, (80, 80), 6)
     save_gray(0.5 + 0.6 * blot, os.path.join(PROPS, "grime.png"))
+    tiles = Image.new("RGB", (256, 256), (225, 220, 208))
+    d = ImageDraw.Draw(tiles)
+    d.rectangle((0, 0, 127, 127), fill=(24, 22, 24))
+    d.rectangle((128, 128, 255, 255), fill=(24, 22, 24))
+    tiles.save(os.path.join(PROPS, "checker.png"))
+    menu = Image.new("RGB", (1536, 192), (242, 232, 208))
+    text(menu, (190, 96), "Ruby's", "yellowtail", 130, (170, 24, 24))
+    for i, (dish, price) in enumerate((("COFFEE", ".85"), ("PIE", "2.25"), ("MEAT LOAF", "5.95"), ("CHILI", "3.50"),
+                                       ("HOT TURKEY", "6.25"), ("STEAK, RARE", "8.95"))):
+        x, y = 420 + i % 3 * 385, 58 + i // 3 * 78
+        text(menu, (x, y), dish, "bebas_neue", 58, (30, 30, 34), "lm")
+        text(menu, (x + 330, y), price, "bebas_neue", 58, (170, 24, 24), "rm")
+    menu.save(os.path.join(PROPS, "menu.png"))
     # Chain link: a diamond mesh 1/8 m across.
     big = 1024
     y, x = np.mgrid[0:big, 0:big] / big * 8
@@ -339,6 +362,30 @@ def small_pages():
     text(c, (256, 470), "BISCUIT\nblack lab, red collar.\nBroke his chain Oct. 6\nand ran for the road.", "special_elite", 34, ink, spacing=12)
     text(c, (256, 610), "555-0188", "alfa_slab_one", 48, ink)
     c.save(os.path.join(PRINT, "lost_dog.png"))
+    s = paper((660, 420), (0.96, 0.95, 0.92), 81)
+    text(s, (330, 110), "CLOSING AT DARK", "alfa_slab_one", 58, (150, 24, 30))
+    text(s, (330, 215), "until further notice", "covered_by_your_grace", 66, ink)
+    text(s, (330, 325), "Go home, folks.  - Ruby", "covered_by_your_grace", 58, ink)
+    s.save(os.path.join(PRINT, "closing_at_dark.png"))
+    m = paper((512, 660), (0.95, 0.94, 0.90), 71)
+    d = ImageDraw.Draw(m)
+    d.rectangle((0, 0, 512, 210), fill=(38, 56, 48))
+    text(m, (256, 80), "KESSLER HARDWARE", "alfa_slab_one", 40, (225, 218, 196))
+    text(m, (256, 148), "Ashford's own since 1931", "yellowtail", 38, (225, 218, 196))
+    text(m, (256, 250), "NOVEMBER 2006", "bebas_neue", 54, ink)
+    for i, day in enumerate("SMTWTFS"):
+        text(m, (52 + i * 68, 300), day, "bebas_neue", 28, (120, 30, 30))
+    for day in range(1, 31):  # the 1st was a Wednesday; the moon was full on the 5th
+        slot = day + 2
+        x, y = 52 + slot % 7 * 68, 346 + slot // 7 * 62
+        text(m, (x, y), str(day), "bebas_neue", 36, ink)
+        if day < 3:
+            d.line((x - 20, y - 18, x + 20, y + 18), fill=(150, 24, 30), width=5)
+            d.line((x + 20, y - 18, x - 20, y + 18), fill=(150, 24, 30), width=5)
+        if day == 5:
+            for o in range(3):
+                d.ellipse((x - 27 + o, y - 26 - o, x + 27 + 2 * o, y + 26 + o), outline=(150, 24, 30), width=4)
+    m.save(os.path.join(PRINT, "calendar.png"))
     n = paper((768, 512), (0.86, 0.84, 0.78), 61)
     text(n, (384, 52), "The Ashford Ledger", "alfa_slab_one", 56, ink)
     d = ImageDraw.Draw(n)
@@ -553,8 +600,8 @@ def bench():
     return p
 
 
-def barricade():
-    """ROAD CLOSED sign on a striped trestle, facing +Z."""
+def barricade(sign):
+    """A striped trestle facing +Z, with or without the ROAD CLOSED sign."""
     p = Prop()
     for y in (0.5, 0.9):
         n = 8
@@ -563,11 +610,112 @@ def barricade():
     for x in (-1.15, 1.15):
         for s in (-1, 1):
             p.box("wood", (x, 0.55, s * 0.17), (0.07, 1.14, 0.045), 0.005, rot("x", -s * 16))
-    p.box("wood", (0, 1.35, -0.02), (1.3, 0.66, 0.02), 0.003)
-    p.page("road_closed", (0, 1.35, -0.009), 1.28, 0.64)
-    for x in (-0.55, 0.55):
-        p.box("wood", (x, 0.95, -0.045), (0.06, 1.0, 0.03), 0.004)
+    if sign:
+        p.box("wood", (0, 1.35, -0.02), (1.3, 0.66, 0.02), 0.003)
+        p.page("road_closed", (0, 1.35, -0.009), 1.28, 0.64)
+        for x in (-0.55, 0.55):
+            p.box("wood", (x, 0.95, -0.045), (0.06, 1.0, 0.03), 0.004)
     p.tube("lamp_glow", [(1.2, 1.12, 0), (1.2, 1.16, 0), (1.2, 1.22, 0), (1.2, 1.25, 0)], [0.05, 0.07, 0.07, 0.03], 12)
+    return p
+
+
+def scaffold():
+    """A low painter's platform. Too low to walk under, high enough to slide under."""
+    p = Prop()
+    for x in (-1.25, 1.25):
+        for z in (-0.62, 0.62):
+            p.tube("steel_worn", [(x, 0, z), (x, 1.62 if x > 0 else 1.12, z)], 0.024, 10)
+        for y in (0.98, 0.55 if x > 0 else 0.98):
+            p.tube("steel_worn", [(x, y, -0.62), (x, y, 0.62)], 0.018, 8)
+    for z in (-0.62, 0.62):
+        p.tube("steel_worn", [(-1.25, 1.0, z), (1.25, 1.0, z)], 0.022, 8)
+    for i in range(5):
+        p.box("wood", (0.04 * (-1) ** i, 1.06, -0.52 + i * 0.26), (2.7, 0.04, 0.24), 0.004)
+    p.tube("white_paint", [(0.7, 1.08, 0.2), (0.7, 1.27, 0.2)], 0.09, 16)
+    p.tube("rust", [(0.95, 1.08, -0.1), (0.95, 1.22, -0.1)], 0.07, 14)
+    return p
+
+
+def shelf():
+    p = Prop()
+    for x in (-0.6, 0.6):
+        for z in (-0.2, 0.2):
+            p.box("green_paint", (x, 1.0, z), (0.04, 2.0, 0.04), 0.003)
+    for y in (0.12, 0.72, 1.32, 1.94):
+        p.box("steel_worn", (0, y, 0), (1.26, 0.03, 0.46), 0.004)
+    return p
+
+
+def diner_interior():
+    """The room behind Ruby's windows. Front edge at Z = 0, 11.5 m wide, door at X = -1."""
+    p, w, d = Prop(), 11.5, 7.4
+    tile = 0.8  # a pair of checks
+    x0, x1 = -w / 2, w / 2
+    p.quad("checker", (x0, 0.01, 0), (x1, 0.01, 0), (x1, 0.01, -d), (x0, 0.01, -d),
+           uvs=[(0, 0), (w / tile, 0), (w / tile, d / tile), (0, d / tile)])
+    p.quad("cream", (x0, 2.95, -d), (x1, 2.95, -d), (x1, 2.95, 0), (x0, 2.95, 0))
+    for low, high, paint in ((0, 1.0, "teal"), (1.0, 2.95, "cream")):
+        p.quad(paint, (x0, low, -d), (x1, low, -d), (x1, high, -d), (x0, high, -d))
+        p.quad(paint, (x0, low, 0), (x0, low, -d), (x0, high, -d), (x0, high, 0))
+        p.quad(paint, (x1, low, -d), (x1, low, 0), (x1, high, 0), (x1, high, -d))
+    # Counter, stools, and the back shelf with its coffee machines.
+    p.box("teal", (0.3, 0.5, -4.9), (9.6, 1.0, 0.55), 0.01)
+    p.box("chrome", (0.3, 0.98, -4.6), (9.7, 0.05, 0.03), 0.005)
+    p.box("laminate", (0.3, 1.04, -4.85), (9.8, 0.05, 0.8), 0.012)
+    for i in range(8):
+        x = -4.1 + i * 1.22
+        p.tube("chrome", [(x, 0, -4.05), (x, 0.03, -4.05), (x, 0.06, -4.05), (x, 0.68, -4.05)], [0.2, 0.19, 0.035, 0.035], 14)
+        p.tube("chrome", [(x, 0.68, -4.05), (x, 0.72, -4.05)], 0.19, 18)
+        p.tube("vinyl", [(x, 0.72, -4.05), (x, 0.78, -4.05), (x, 0.80, -4.05)], [0.185, 0.18, 0.14], 18)
+    p.box("cream", (0.3, 0.45, -7.1), (9.6, 0.9, 0.55), 0.01)
+    p.box("steel", (0.3, 0.92, -7.1), (9.7, 0.04, 0.6), 0.006)
+    for x in (-3.4, -2.8):
+        p.box("steel", (x, 1.18, -7.1), (0.42, 0.5, 0.4), 0.02)
+        p.tube("black", [(x, 0.95, -6.85), (x, 1.05, -6.85), (x, 1.1, -6.85)], [0.075, 0.08, 0.05], 12)
+    p.box("black", (1.4, 1.62, -7.38), (2.6, 0.72, 0.04), 0.004)  # hatch to the kitchen
+    p.box("steel", (1.4, 1.24, -7.25), (2.7, 0.04, 0.3), 0.004)
+    p.page("menu", (0.3, 2.45, -7.36), 7.2, 0.9)
+    for x in (2.6, 3.0, 3.4):  # pies on the counter
+        p.tube("chrome", [(x, 1.065, -4.85), (x, 1.16, -4.85), (x, 1.17, -4.85)], [0.07, 0.02, 0.17], 14)
+        p.tube("pie", [(x, 1.17, -4.85), (x, 1.21, -4.85), (x, 1.23, -4.85)], [0.13, 0.15, 0.10], 16)
+    for x in (-3.2, -0.6, 1.9, 4.2):
+        p.box("chrome", (x, 1.13, -4.75), (0.12, 0.12, 0.09), 0.01)
+        p.box("white_paint", (x + 0.45, 1.115, -4.8), (0.08, 0.1, 0.08), 0.012)
+    # Booths under the windows.
+    for x in (-3.9, 1.75, 4.15):
+        for s in (-1, 1):
+            p.box("vinyl", (x + s * 0.78, 0.36, -0.95), (0.52, 0.18, 1.25), 0.04)
+            p.box("teal", (x + s * 0.78, 0.14, -0.95), (0.5, 0.27, 1.22), 0.01)
+            p.box("vinyl", (x + s * 1.02, 0.78, -0.95), (0.13, 0.72, 1.25), 0.04)
+        p.box("laminate", (x, 0.75, -0.9), (0.72, 0.04, 1.2), 0.012)
+        p.box("chrome", (x, 0.75, -0.9), (0.735, 0.028, 1.215), 0.004)
+        p.tube("chrome", [(x, 0, -0.95), (x, 0.03, -0.95), (x, 0.05, -0.95), (x, 0.73, -0.95)], [0.22, 0.2, 0.035, 0.035], 14)
+        p.box("chrome", (x, 0.85, -0.45), (0.11, 0.15, 0.08), 0.01)
+        p.tube("vinyl", [(x + 0.12, 0.77, -0.45), (x + 0.12, 0.89, -0.45), (x + 0.12, 0.95, -0.45)], [0.03, 0.03, 0.01], 10)
+    p.box("white_paint", (4.0, 0.80, -1.1), (0.09, 0.09, 0.09), 0.02)  # one cup nobody cleared
+    for x in (-3.9, 1.75, 4.15):
+        pendant(p, x, 2.0, -0.95)
+    for x in (-3.0, -0.8, 1.4, 3.6):
+        pendant(p, x, 2.15, -4.7)
+    return p
+
+
+def pendant(p, x, y, z):
+    p.tube("black", [(x, y + 0.1, z), (x, 2.95, z)], 0.008, 6)
+    p.tube("vinyl", [(x, y + 0.14, z), (x, y + 0.10, z), (x, y, z)], [0.04, 0.07, 0.2], 18, caps=False)
+    p.tube("warm_glow", [(x, y + 0.09, z), (x, y + 0.04, z), (x, y - 0.01, z)], [0.03, 0.055, 0.03], 12)
+
+
+def door_notice():
+    p = Prop()
+    p.page("page_closed", (0, 0, 0.002), 0.44, 0.28)
+    return p
+
+
+def calendar():
+    p = Prop()
+    p.page("page_calendar", (0, 0, 0.006), 0.4, 0.515)
+    p.box("white_paint", (0, 0, 0.002), (0.4, 0.515, 0.004), 0.001)
     return p
 
 
@@ -660,9 +808,9 @@ def main():
         "pallet": pallet(), "barrel": barrel(), "dumpster": dumpster(), "trash_bag_a": trash_bag(1), "trash_bag_b": trash_bag(5),
         "cardboard_a": cardboard(0.55, 0.4, 0.45), "cardboard_b": cardboard(0.4, 0.28, 0.32),
         "streetlight": streetlight(), "payphone": payphone(), "handset": handset(), "notice_board": notice_board(),
-        "newspaper_box": newspaper_box(), "hydrant": hydrant(), "bench": bench(), "barricade": barricade(),
+        "newspaper_box": newspaper_box(), "hydrant": hydrant(), "bench": bench(), "barricade": barricade(False), "barricade_sign": barricade(True), "scaffold": scaffold(), "shelf": shelf(),
         "pine_a": pine(1, 13), "pine_b": pine(2, 17), "pine_c": pine(3, 9), "fence": fence(),
-        "utility_pole": utility_pole(), "wire": wire(24, 0.7), "tube_light": tube_light(), "wall_lamp": wall_lamp(),
+        "utility_pole": utility_pole(), "wire": wire(24, 0.7), "calendar": calendar(), "diner_interior": diner_interior(), "door_notice": door_notice(), "tube_light": tube_light(), "wall_lamp": wall_lamp(),
     }
     for name, prop in props.items():
         print(f"{name:15} {prop.save(name)} triangles")

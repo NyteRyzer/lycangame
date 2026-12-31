@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/environments/props/hydrant.glb" id="1_6g22m"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_876qi"]
+height = 0.75
+radius = 0.18
+
+[node name="Hydrant" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("1_6g22m")]
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.375, 0)
+shape = SubResource("CylinderShape3D_876qi")

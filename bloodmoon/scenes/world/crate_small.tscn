@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/environments/props/crate_small.glb" id="1_lno3m"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_orsg3"]
+size = Vector3(0.7, 0.6, 0.7)
+
+[node name="CrateSmall" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("1_lno3m")]
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+shape = SubResource("BoxShape3D_orsg3")

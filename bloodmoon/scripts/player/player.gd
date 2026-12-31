@@ -55,6 +55,11 @@ func _ready() -> void:
 	}
 	apply_form(form)
 	_safe_position = global_position
+	# Turning the node in a scene sets which way the hunter starts out facing and looking.
+	view_yaw = rotation.y
+	camera.yaw = view_yaw
+	facing = wrapf(PI + view_yaw, -PI, PI)
+	rotation = Vector3.ZERO
 	_model.rotation.y = facing
 	interactor.current_changed.connect(_on_target_changed)
 	change_state(&"ground")

@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/environments/props/bench.glb" id="1_lyla7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kohbx"]
+size = Vector3(1.7, 0.46, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_loiks"]
+size = Vector3(1.7, 0.5, 0.12)
+
+[node name="Bench" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("1_lyla7")]
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 0)
+shape = SubResource("BoxShape3D_kohbx")
+
+[node name="Shape2" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, -0.3)
+shape = SubResource("BoxShape3D_loiks")

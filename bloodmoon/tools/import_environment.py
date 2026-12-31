@@ -42,6 +42,13 @@ MATERIALS = {
     "MI_FakeInterior_3": "window_dark", "MI_FakeInterior_4": "window_dark",
 }
 
+# Extra copies of a piece with one material swapped, or left out: new name -> (piece, from, to).
+VARIANTS = {
+    "metal_fullwindow_open": ("Metal_FullWindow", "window_dark", None),
+    "brick_window_curveddouble_lit": ("Brick_Window_CurvedDouble", "window_dark", "window_lit"),
+    "brick_window_trim_lit": ("Brick_Window_Trim", "window_dark", "window_lit"),
+}
+
 # file: (pixels, saved as)
 IMAGES = {
     "T_Concrete_Asphalt_BaseColor": (2048, "jpg"), "T_Concrete_BaseColor": (1024, "jpg"), "T_Concrete_Normal": (1024, "png"),
@@ -50,7 +57,7 @@ IMAGES = {
     "T_MetalConcrete_BaseColor": (2048, "jpg"), "T_MetalConcrete_Normal": (1024, "png"), "T_MetalConcrete_ORM": (1024, "jpg"),
     "T_Ornaments_BaseColor": (1024, "jpg"), "T_Ornaments_Normal": (1024, "png"), "T_Ornaments_ORM": (1024, "jpg"),
     "T_MarbleFloor_BaseColor": (1024, "jpg"), "T_MarbleFloor_Normal": (1024, "png"), "T_MarbleFloor_ORM": (1024, "jpg"),
-    "T_Street_Decals": (2048, "png"), "T_lit_interior_1": (512, "jpg"), "T_lit_interior_2": (512, "jpg"),
+    "T_Street_Decals": (2048, "png"), "T_lit_interior_2": (512, "jpg"),
 }
 
 IMPORT = """[remap]
@@ -67,7 +74,7 @@ _subresources={{
 """
 
 
-def convert(folder, piece):
+def convert(folder, piece, save_as=None, swap=None):
     source, glb = Gltf(os.path.join(folder, piece + ".gltf")), GlbWriter()
     glb.json["asset"]["generator"] = "bloodmoon import_environment.py"
     index = {}
@@ -78,11 +85,18 @@ def convert(folder, piece):
         prims = []
         for prim in source.json["meshes"][node["mesh"]]["primitives"]:
             name = MATERIALS[source.json["materials"][prim["material"]]["name"]]
+            position = source.accessor(prim["attributes"]["POSITION"]).astype(np.float32)
+            if source.json["materials"][prim["material"]]["name"] == "MI_FakeInterior":
+                position = position - np.float32([0, 0, 0.04])  # some share a plane with the glass and flicker
+            if swap and name == swap[0]:
+                name = swap[1]
+                if name is None:
+                    continue
             if name not in index:
                 index[name] = glb.add("materials", {"name": name, "doubleSided": True})
             a = prim["attributes"]
             prims.append({"attributes": {
-                "POSITION": glb.accessor(source.accessor(a["POSITION"]).astype(np.float32), "VEC3", True, 34962),
+                "POSITION": glb.accessor(position, "VEC3", True, 34962),
                 "NORMAL": glb.accessor(source.accessor(a["NORMAL"]).astype(np.float32), "VEC3", target=34962),
                 "TEXCOORD_0": glb.accessor(source.accessor(a["TEXCOORD_0"]).astype(np.float32), "VEC2", target=34962)},
                 "indices": glb.accessor(source.accessor(prim["indices"]).reshape(-1).astype(np.uint32), "SCALAR", target=34963),
@@ -91,7 +105,7 @@ def convert(folder, piece):
         out["mesh"] = glb.add("meshes", {"name": piece, "primitives": prims})
         nodes.append(glb.add("nodes", out))
     glb.json["scenes"], glb.json["scene"] = [{"nodes": nodes}], 0
-    path = os.path.join(CITY, piece.lower() + ".glb")
+    path = os.path.join(CITY, (save_as or piece.lower()) + ".glb")
     glb.save(path)
     if not os.path.exists(path + ".import"):
         links = ",\n".join('"%s": {\n"use_external/enabled": true,\n"use_external/path": "res://assets/materials/%s.tres"\n}' % (n, n)
@@ -106,8 +120,11 @@ def main():
     os.makedirs(CITY, exist_ok=True)
     os.makedirs(TEXTURES, exist_ok=True)
     total = sum(convert(folder, piece) for piece in PIECES)
-    print(f"{len(PIECES)} pieces, {total // 1024} KB")
+    total += sum(convert(folder, piece, name, swap) for name, (piece, *swap) in VARIANTS.items())
+    print(f"{len(PIECES) + len(VARIANTS)} pieces, {total // 1024} KB")
     for name, (size, kind) in IMAGES.items():
+        if os.path.exists(os.path.join(TEXTURES, name[2:].lower() + "." + kind)):
+            continue  # delete a texture to have it made again
         image = Image.open(os.path.join(folder, name + ".png"))
         image = image.convert("RGBA" if name == "T_Street_Decals" else "RGB")
         if image.width != size:

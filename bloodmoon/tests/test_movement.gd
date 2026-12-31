@@ -249,3 +249,14 @@ func test_every_role_has_a_clip() -> void:
 	var player := await add_player()
 	for role in player.form.clips:
 		check(player.animator.has_role(role), "no clip for role " + role)
+
+
+func test_starts_facing_the_way_the_scene_turns_it() -> void:
+	add_floor()
+	var player: Player = (load("res://scenes/player/player.tscn") as PackedScene).instantiate()
+	player.rotation_degrees.y = -90.0  # forward is now +X
+	add_child(player)
+	await frames(3)
+	near(player.facing_direction().x, 1.0, 0.01, "should face +X")
+	near((-player.camera.global_basis.z).x, 1.0, 0.05, "should look along +X")
+	near(player.rotation.y, 0.0, 0.001, "the body itself stays unturned")

@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cntmqpdxsm0lh"
-path.s3tc="res://.godot/imported/lit_interior_1.jpg-b6224c8ec5da9db41c338fe4b46053be.s3tc.ctex"
+uid="uid://2vpbchdc5nqo"
+path.s3tc="res://.godot/imported/menu.png-05edcdd331497ba4b2251e137ae6d545.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/materials/textures/lit_interior_1.jpg"
-dest_files=["res://.godot/imported/lit_interior_1.jpg-b6224c8ec5da9db41c338fe4b46053be.s3tc.ctex"]
+source_file="res://assets/environments/props/menu.png"
+dest_files=["res://.godot/imported/menu.png-05edcdd331497ba4b2251e137ae6d545.s3tc.ctex"]
 
 [params]
 

@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/environments/props/newspaper_box.glb" id="1_k8uj7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hwhwx"]
+size = Vector3(0.46, 1.13, 0.4)
+
+[node name="NewspaperBox" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("1_k8uj7")]
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.565, 0)
+shape = SubResource("BoxShape3D_hwhwx")
