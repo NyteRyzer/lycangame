@@ -129,6 +129,6 @@ Python 3 with NumPy and Pillow, and the Quaternius packs unzipped:
 
 `test_playthrough.gd` plays the story through the real maps and menus. `tests/helpers/bot.gd` walks, talks, fights and drives by pressing the same buttons a person does, and never moves the hunter itself.
 
-Once in several hundred runs a test ends in "signal 11" with no result. That is Godot 4.5's sound thread, which can read a sound's settings after they were thrown away. It needs thousands of frames a second on a crowded machine, happens without any of the game's code, and is why `run/max_fps` is set. Run that test again.
+Now and then a test ends in "signal 11" with no result. Run it again. That is a fault in Godot's sound thread (4.5 and 4.5.2), not in the game: it can read a sound's settings after they were thrown away. It takes a pause of about 10 milliseconds in that thread at exactly the wrong moment. At test speed on a busy machine that happens about once in a hundred runs. At 60 frames a second, 33 minutes with 36 sounds going at once did not bring it on. `run/max_fps` keeps a covered-up window from running at test speed. Look at this again when moving to a newer Godot.
 
 `tests/soak/` is for a machine with a screen: `tour.gd` goes through every map, `random_play.gd` presses everything, `on_a_mac.sh` opens the finished app.
