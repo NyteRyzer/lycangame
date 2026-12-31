@@ -32,7 +32,7 @@ func update(delta: float) -> void:
 			player.change_state(&"air", true)
 			player.move(delta)
 		return
-	if player.intent.dodge and player.slide_ready_in <= 0.0:
+	if player.take_dodge():
 		player.change_state(&"slide")
 		return
 

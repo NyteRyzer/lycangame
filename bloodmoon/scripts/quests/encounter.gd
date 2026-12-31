@@ -16,6 +16,9 @@ enum Settles {
 @export var enemy: PackedScene
 ## It is about while this holds.
 @export var condition := ""
+## Has to hold already when the hunter comes into this map, so that nobody appears out of
+## thin air a moment after something is decided.
+@export var already := ""
 ## Waits to be told this, from `tell:` in a conversation, before turning up.
 @export var starts_on := &""
 ## Somebody it takes the place of when it starts.
@@ -40,6 +43,8 @@ var _falls := 0
 
 
 func _ready() -> void:
+	if not Conditions.met(already):
+		return
 	Chronicle.news.changed.connect(_look)
 	Chronicle.news.told.connect(_on_told)
 	_look.call_deferred()

@@ -31,6 +31,8 @@ const RELEASE_TIME := 0.12
 
 ## Asking to change while in the air or in the middle of a blow is remembered this long.
 const CHANGE_GRACE := 0.45
+## A press of dodge counts this long, so one made in the middle of a blow is not lost.
+const DODGE_REMEMBERED := 0.3
 
 ## Steam and torn cloth, played at the moment of changing.
 @export var change_effect: PackedScene
@@ -58,6 +60,7 @@ var choosing := false
 var _state: PlayerState
 var _states: Dictionary[StringName, PlayerState] = {}
 var _jump_wanted_for := 0.0
+var _dodge_wanted_for := 0.0
 var _low := false
 ## Jump, slide, use and attack are ignored until this runs out.
 var _deaf_for := 0.0
@@ -211,6 +214,7 @@ func _physics_process(delta: float) -> void:
 	_live_with_form(delta)
 	_reach_for_tools()
 	_jump_wanted_for = form.jump_grace if intent.jump else maxf(_jump_wanted_for - delta, 0.0)
+	_dodge_wanted_for = DODGE_REMEMBERED if intent.dodge else maxf(_dodge_wanted_for - delta, 0.0)
 	slide_ready_in = maxf(slide_ready_in - delta, 0.0)
 	var height_before := global_position.y
 	var grounded_before := is_on_floor()
@@ -252,6 +256,7 @@ func begin_busy(clip_role: StringName, face_toward: Vector3 = Vector3.INF) -> vo
 func end_busy() -> void:
 	if state_name() == &"busy":
 		_jump_wanted_for = 0.0
+		_dodge_wanted_for = 0.0
 		_deaf_for = RELEASE_TIME
 		change_state(&"ground")
 
@@ -268,6 +273,14 @@ func is_free() -> bool:
 
 
 ## True once per press, including a press made slightly early.
+## True once for each press of dodge, as soon as one is possible.
+func take_dodge() -> bool:
+	if _dodge_wanted_for <= 0.0 or slide_ready_in > 0.0:
+		return false
+	_dodge_wanted_for = 0.0
+	return true
+
+
 func take_jump() -> bool:
 	if _jump_wanted_for <= 0.0:
 		return false

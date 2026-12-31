@@ -40,7 +40,7 @@ Look around the booth.
 [goal]
 when: case:dead_air=open
 done: clue:ledger_1957
-map: church
+map: county
 Find out who worked at the station in 1957. St. Brendan's has the old papers.
 
 [goal]
@@ -51,19 +51,19 @@ Open the journal and decide what this is.
 [goal]
 when: case:dead_air=hunt
 done: found_letters
-map: county
+map: radio_booth
 Look for what she stays for, at the foot of the mast.
 
 [goal]
 when: case:dead_air=hunt found_letters
 done: len_ready
-map: church
+map: county
 Take the letters to Leonard Voss at St. Brendan's. Or burn them, where she is.
 
 [goal]
 when: case:dead_air=hunt len_ready
 done: ada_rest_len
-map: county
+map: radio_booth
 Meet Ada at the foot of the mast, after dark.
 
 [answer ghost]

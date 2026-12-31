@@ -15,6 +15,7 @@ func _ready() -> void:
 
 
 func start(player: Player) -> void:
+	Chronicle.set_flag(&"hunted_now", player.is_hunted())  # nobody sleeps through that
 	player.begin_busy(pose, (get_parent() as Node3D).global_position)
 	var heard_out: bool = await Talk.from("res://data/talk/%s.txt" % talk).play(Hud.of(self))
 	player.end_busy()

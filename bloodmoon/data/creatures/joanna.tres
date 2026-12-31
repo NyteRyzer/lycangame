@@ -8,9 +8,9 @@
 [sub_resource type="Resource" id="Resource_5brhi"]
 script = ExtResource("1_0mh56")
 clip = &"Claw_R"
-time = 0.8
-hit_from = 0.36
-hit_until = 0.52
+time = 0.95
+hit_from = 0.5
+hit_until = 0.66
 power = 2.6
 weight = 0.9
 reach = 1.05
@@ -20,9 +20,9 @@ step = 1.3
 [sub_resource type="Resource" id="Resource_28bl2"]
 script = ExtResource("1_0mh56")
 clip = &"Claw_L"
-time = 0.8
-hit_from = 0.34
-hit_until = 0.5
+time = 0.95
+hit_from = 0.48
+hit_until = 0.64
 power = 2.6
 weight = 0.9
 reach = 1.05

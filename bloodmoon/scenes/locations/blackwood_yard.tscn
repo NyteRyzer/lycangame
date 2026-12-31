@@ -2009,7 +2009,8 @@ fears_beasts = false
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -15, 0, -24.5)
 script = ExtResource("53_2i7d3")
 enemy = ExtResource("54_yg704")
-condition = "case:hollow_creek=hunt !joanna_beaten !joanna_down"
+condition = "night case:hollow_creek=hunt !joanna_beaten !joanna_down"
+already = "case:hollow_creek=hunt"
 settles = 2
 then = "joanna_beaten"
 then_ended = "joanna_dead"

@@ -22,11 +22,11 @@ func _bake() -> void:
 	quit()
 
 
-static func ways_through(map: Node) -> NavigationMesh:
+static func ways_through(map: Node, room := 0.5) -> NavigationMesh:
 	var ways := NavigationMesh.new()
 	ways.geometry_parsed_geometry_type = NavigationMesh.PARSED_GEOMETRY_STATIC_COLLIDERS
 	ways.geometry_collision_mask = 1
-	ways.agent_radius = 0.5
+	ways.agent_radius = room
 	ways.agent_height = 2.0
 	ways.agent_max_climb = 0.25
 	ways.agent_max_slope = 42.0

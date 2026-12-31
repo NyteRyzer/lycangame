@@ -1,7 +1,7 @@
 # Wade Tully, who hunts alone, at his cabin in the forest.
 [start]
 if case:north_ridge=closed -> after
-if has_files -> plan
+if has_files met_wade -> plan
 if met_wade -> again
 WADE: That's far enough. I've got two barrels of rock salt and one of silver, and I'll let you guess which one's looking at you.
 ? I'm not with the Order -> not_order
@@ -14,7 +14,7 @@ WADE: I know you're not. They drive better.
 [see]
 WADE: Scratched, not born. A week, maybe two. And you walked up my steps on two feet and knocked. Huh.
 WADE: Wade Tully. I did six years for them before I read something I shouldn't have. Come in out of the light.
-do met_wade
+do met_wade case:north_ridge=open
 -> ask
 
 [again]
@@ -24,7 +24,8 @@ WADE: Still on two feet. Good.
 [ask]
 ? What did you read? -> read
 ? Who's Elias? -> elias {order_called}
-? How do I get into North Ridge? -> way
+? How do I get into North Ridge? -> way {!has_files}
+? I've been inside North Ridge -> plan {has_files}
 ? Got anything to trade? -> trade {!wade_gift}
 ? Later -> end
 

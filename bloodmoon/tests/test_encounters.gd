@@ -50,6 +50,22 @@ func test_joanna_waits_for_the_hunt() -> void:
 	check(fight.is_on(), "should be there once it is on")
 
 
+func test_nobody_turns_up_out_of_thin_air() -> void:
+	await _setting(Vector3(0, 0, 30))
+	for already_on: bool in [false, true]:
+		Chronicle.reset()
+		if already_on:
+			Chronicle.set_case(&"hollow_creek", &"hunt")
+		var fight := _encounter("joanna", {"condition": "case:hollow_creek=hunt", "already": "case:hollow_creek=hunt"})
+		await frames(5)
+		Chronicle.set_case(&"hollow_creek", &"hunt")
+		await frames(5)
+		check(fight.is_on() == already_on, "decided %s coming here: she should %sbe about" % ["before" if already_on else "after", "" if already_on else "not "])
+		if fight.is_on():
+			fight.foe.free()
+		fight.free()
+
+
 func test_wolfsbane_brings_joanna_back() -> void:
 	var player := await _setting(Vector3(0, 0, 3))
 	Chronicle.set_case(&"hollow_creek", &"hunt")

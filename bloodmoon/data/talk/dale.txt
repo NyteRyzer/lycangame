@@ -47,6 +47,7 @@ DALE: Funny thing. Hers is the only one with no blood. We found scratches behind
 
 [car]
 DALE: It's evidence. Get me something I can close a file with and it stops being evidence.
+if hotel_open -> ask
 DALE: I had your bag brought to the hotel. Room 6, it's open. There's a revolver in there I didn't write down.
 do hotel_open
 -> ask
@@ -63,6 +64,12 @@ DALE: If you're right, I don't want to know how it ends. I just need it to.
 -> end
 
 [bye]
+if hotel_open -> trees
+DALE: I had your bag brought to the hotel. Room 6, it's open. There's a revolver in there I didn't write down.
+do hotel_open
+-> trees
+
+[trees]
 DALE: Stay out of the trees after dark. I say that to everyone. You're the first I've meant it kindly to.
 -> end
 

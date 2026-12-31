@@ -34,30 +34,31 @@ Talk to Nell Pruitt at the farm.
 [goal]
 when: case:lodger=open
 done: clue:shed_skin
-map: county
+map: farmhouse
 Look in the barn, at the loft end.
 
 [goal]
 when: case:lodger=open
 done: named_lodger
+map: farmhouse
 Find out more around the farm and the store, then decide what this is.
 
 [goal]
 when: case:lodger=hunt
 done: lodger_photographed
-map: county
+map: farmhouse
 A lens can't be fooled. Photograph the men at the farm and look at their eyes.
 
 [goal]
-when: case:lodger=hunt lodger_photographed
+when: lodger_photographed !case:lodger=closed
 done: shifter_dead
-map: county
+map: farmhouse
 Confront the one whose eyes shone.
 
 [goal]
-when: case:lodger=hunt shifter_dead
+when: shifter_dead !case:lodger=closed
 done: carl_home
-map: county
+map: cave
 Find the cave north of the pasture.
 
 [answer shapeshifter]

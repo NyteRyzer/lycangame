@@ -1,6 +1,7 @@
 class_name AttackState
 extends PlayerState
 ## Throws one blow, then the next if attack was pressed again, or leaps and strikes on the way.
+## A dodge calls a blow off, except while it is landing.
 
 ## A blow that lands holds still this long, so it is felt.
 const HIT_PAUSE := 0.06
@@ -71,7 +72,7 @@ func _step(delta: float) -> void:
 	player.move(delta)
 	if _off_floor_for > form.jump_grace:
 		player.change_state(&"air", false)
-	elif _time > _attack.hit_until and player.intent.dodge and player.slide_ready_in <= 0.0:
+	elif (_time < _attack.hit_from or _time > _attack.hit_until) and player.take_dodge():
 		player.change_state(&"slide")
 	elif _again and _time > _attack.hit_until + 0.06:
 		player.change_state(&"attack", _next)

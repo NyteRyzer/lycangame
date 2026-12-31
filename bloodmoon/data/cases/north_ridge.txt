@@ -6,25 +6,25 @@ The Order wants the hunter to come in. Somebody else on the line said to ask the
 [goal]
 when: case:north_ridge=open
 done: met_wade
-map: county
+map: cabin
 Find somebody in the county who knows the Order. Wade Tully hunts alone, in the forest west of Hollow Creek.
 
 [goal]
 when: case:north_ridge=open met_wade !has_files
 done: item:station_key|has_files
-map: county
+map: radio_booth
 Get into North Ridge. A key card would do it: ask at WHCR and at the Pruitt farm. So would claws.
 
 [goal]
 when: case:north_ridge=open met_wade
 done: has_files
-map: county
+map: station
 Read what the Order keeps in its station on North Ridge.
 
 [goal]
 when: case:north_ridge=open has_files
 done: heard_plan
-map: county
+map: cabin
 Take it to Wade.
 
 [goal]

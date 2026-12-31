@@ -194,3 +194,37 @@ func test_boards_need_claws() -> void:
 	player.input_source.move = Vector2(0, 1)
 	await seconds(1.5)
 	check(player.global_position.z < -2.2, "the hybrid should fit through, at %s" % player.global_position)
+
+
+## A press of dodge is never lost: before the blow it calls the swing off, and while the
+## blow lands it waits a moment.
+func test_dodging_out_of_a_swing() -> void:
+	for index: int in [0, HYBRID, WOLF]:
+		for target: bool in [false, true]:
+			for after: float in [0.05, 0.15, 0.2, 0.25, 0.3, 0.38]:
+				var player := await _wearing(index)
+				if target:
+					_add_target(Vector3(0, 0, -1.2))
+				await frames(3)
+				player.input_source.attack = true
+				await seconds(after)
+				if player.state_name() == &"attack":
+					player.input_source.dodge = true
+				else:
+					after = -1.0
+				var slid := false
+				for i in 24:
+					await frames(1)
+					slid = slid or player.state_name() == &"slide"
+				check(slid or after < 0.0, "%s, %.2f s into a swing%s: the dodge was lost" % [player.form.display_name, after, " that landed" if target else ""])
+				for child in get_children():
+					child.free()
+
+
+func test_dodging_as_soon_as_the_feet_are_found_again() -> void:
+	var player := await _wearing(HYBRID)
+	player.change_state(&"hurt", Blow.new(3.0, Vector3.BACK, null))
+	await seconds(0.25)
+	player.input_source.dodge = true
+	await seconds(0.3)
+	check(player.state_name() == &"slide", "the dodge was lost, now %s" % player.state_name())
