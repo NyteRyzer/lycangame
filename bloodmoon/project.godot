@@ -11,8 +11,8 @@ config_version=5
 [application]
 
 config/name="BLOODMOON"
-config/description="An open-world supernatural action RPG. Milestone 2: three forms."
-config/version="0.3"
+config/description="A supernatural action RPG in a backroad American county in 2006."
+config/version="0.7"
 run/flush_stdout_on_print=true
 run/main_scene="res://scenes/ui/main_menu.tscn"
 config/features=PackedStringArray("4.5", "Forward Plus")

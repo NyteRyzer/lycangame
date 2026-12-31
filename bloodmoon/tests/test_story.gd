@@ -108,3 +108,41 @@ func test_goals_point_at_places_on_the_map() -> void:
 	for case in CaseFile.all():
 		for goal in case.goals:
 			check(goal.map == "" or goal.map in known, "%s: '%s' is in %s, which the map does not show" % [case.id, goal.text.left(40), goal.map])
+
+
+func test_the_infection_goes_through_all_its_stages() -> void:
+	var stages := {}
+	for file in DirAccess.get_files_at("res://data/talk"):
+		for section: Array in Talk.from("res://data/talk/" + file).sections.values():
+			for step: Talk.Step in section:
+				for word in step.text.split(" ", false) if step.kind == Talk.Step.Kind.EFFECT else PackedStringArray():
+					if word.begins_with("infection="):
+						stages[word.get_slice("=", 1).to_int()] = file
+	check(stages.has(2) and stages.has(Chronicle.NEARLY_GONE), "only gets to %s" % stages)
+
+
+func test_each_stage_has_its_dream_once() -> void:
+	Chronicle.reset()
+	add_floor()
+	var hud := add_hud()
+	await add_player()
+	var heard: Array[String] = []
+	for stage in [1, 1, 2, 3, 3]:
+		Chronicle.infection = stage
+		var talk := Talk.from("res://data/talk/bed.txt")
+		talk.play(hud)
+		var last := ""
+		for i in 240:
+			await frames(1)
+			if hud.choices().visible:
+				hud.choices().chosen.emit(0)
+			elif hud.line_text() != "" and hud.line_text() != last:
+				last = hud.line_text()
+				if "springs" not in last:
+					heard.append(last)
+				hud._advance()
+	check(heard.size() >= 3, "dreams: %s" % [heard])
+	for one in heard:
+		check(heard.count(one) == 1, "dreamt twice: %s" % one)
+	for stage in [1, 2, 3]:
+		check(Chronicle.has_flag(StringName("dreamt_%d" % stage)), "no dream at stage %d" % stage)

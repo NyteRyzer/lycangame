@@ -61,7 +61,9 @@ WADE: Six years. I put down eleven people. I told every one of them it couldn't 
 WADE: Blood of the one that scratched you. Alive, and under a full moon. That's Mercer, and that's Sunday.
 WADE: The flume tunnels come out under the Blackwood mill. The bars on the ravine side are rusted through.
 WADE: You're going to have to beat him without killing him. Then you're going to have to decide.
-do heard_plan item:wolfsbane item:trap item:silver+2 item:bandage
+> He's looking at your hands. So you look. The nails haven't gone back since the ridge, and you hadn't noticed.
+WADE: How long have they been doing that? No. Don't tell me. Just be there on Sunday.
+do heard_plan infection=3 item:wolfsbane item:trap item:silver+2 item:bandage
 -> ready
 
 [ready]

@@ -1,6 +1,8 @@
 # BLOODMOON
 
-An open-world supernatural action RPG set in a backroad American county in 2006. This is **Milestone 2: the three-form prototype**. You play as a human, a hybrid and a full wolf, in one block of Ashford and a logging yard at the edge of Blackwood. The werewolf models are stand-ins.
+An open-world supernatural action RPG set in a backroad American county in 2006. You are a monster hunter, and something has scratched you. You play as a human, a hybrid and a full wolf: solve cases, find out what the Order you worked for has been keeping quiet, and decide what to be.
+
+It is a complete short game: three cases, a main story and three endings, about an hour and a half. The people and the beasts are stand-in models, and all the sound and music is made by a script.
 
 ![The start of the game: a wet street in Ashford at night, with the moon over the far end](docs/images/ashford.jpg)
 
@@ -28,7 +30,13 @@ It needs a graphics card that supports Vulkan, Direct3D 12 or Metal, which cover
 | Sense: flashlight, listen or smell | F | Y |
 | Choose a form | Hold Tab, point, let go | Hold RB, right stick, let go |
 | Human, hybrid, full wolf | 1, 2, 3 | D-pad left, up, right |
-| Pause | Esc | Start |
+| Aim the revolver or the camera | Hold the right mouse button | Hold LT |
+| Use the tool at the lower right | Q | D-pad down |
+| Next tool | R | Right stick click |
+| Journal: cases, map, creatures, bag, skills | J | Back |
+| Pause, sound, music, graphics | Esc | Start |
+
+At the wheel: the movement keys drive, Ctrl or C (B) is the handbrake, F (Y) switches the radio, E (X) gets out.
 
 To change them: **Project > Project Settings > Input Map**. On-screen prompts follow whatever you set.
 
@@ -42,6 +50,17 @@ To change them: **Project > Project Settings > Input Map**. On-screen prompts fo
 | Attack | Punches | Claws, slam | Bite, swipe, pounce |
 
 Changing costs **Instinct**, the three claw marks at the lower right. Staying changed uses it slowly, being human brings it back, and so does landing a blow. When it runs out you turn human again.
+
+**Control** is separate. Being hurt, fighting as a beast and being seen as one wear it down. When it is gone the beast takes over for a while. Rest, staying human and suppressants bring it back.
+
+## How to play it through
+
+- **If you are lost, press J.** The first page says what to do next, and the map page shows where.
+- A case needs evidence. Look, talk, and photograph things. With enough of it the journal lets you decide what you are hunting. You are allowed to be wrong.
+- Then prepare. Silver for werewolves and shapeshifters, salt and iron for ghosts, wolfsbane if you would rather not kill. The bag page is where things are made, and Self is where skills are learned.
+- Some things happen only at night. Beds let time pass. The full moon is on Sunday, November 5, and comes round again.
+- The game saves when you arrive somewhere, sleep, or get out of the car. **Continue** in the main menu goes back there.
+- People run from beasts, and tell others. Turn human before you knock.
 
 ## Try this in Blackwood
 
@@ -77,7 +96,7 @@ From the start, go to the barricades behind you and take the trail beside the si
 
 ## Automatic tests
 
-They play the game without a window and take about a minute. On Windows, run this in the `bloodmoon` folder with your own path to Godot:
+They play the game without a window and take about ten minutes, because one file plays the whole story from the menu to each ending. On Windows, run this in the `bloodmoon` folder with your own path to Godot:
 
 ```bash
 Godot_v4.5-stable_win64_console.exe --headless --path . --fixed-fps 60 -s res://tests/run_tests.gd

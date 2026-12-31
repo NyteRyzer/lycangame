@@ -18,8 +18,6 @@ The roadmap is in the [game bible](GAME_BIBLE.md), section 12.
 - **A real controller has not been tried.** The buttons are bound and tested in code only.
 - **Idle, walk and sprint are stand-ins** made by a script. Replace them with [Universal Animation Library 1](https://quaternius.com/packs/universalanimationlibrary.html) (free).
 - **The clothes are stand-ins** grown from the body mesh.
-- **There is no sound.** The bible's audio list (section 11) has not been started.
-- Only the storeroom can be entered.
 
 ## Milestone 2: Three-form prototype (done, waiting for the owner to play it)
 
@@ -35,17 +33,41 @@ The roadmap is in the [game bible](GAME_BIBLE.md), section 12.
 
 - **The werewolves are stand-ins** made by a script. The real ones replace the `model` in `hybrid.tres` and `wolf.tres`.
 - **The Mac app has never been run on a Mac.** Its contents were played on Linux.
-- **The change is quick and simple:** double over, steam and torn cloth, get up as something else. The bible's full transformation needs real models.
-- Nothing fights back, and the hunter can't be hurt.
 - Instinct's numbers are a first guess.
 
-## Milestone 3 (next)
+## Milestone 3: Combat prototype (done)
 
-See the bible, section 12. Needed from the owner first:
+- [x] Health, hit reactions, being beaten and getting up again
+- [x] A human hostile (the watchman) and an enemy werewolf, who notice, search, circle, strike and give up
+- [x] A longer transformation: the body wrenches out of shape a part at a time, clothes tear, fur comes through
 
-- [ ] A yes, no or change on Instinct and on the story proposals in `DECISIONS.md`
-- [ ] Werewolf models, or a yes to going on with stand-ins
+## Milestone 4: Investigation case (done)
 
-## Later
+- [x] The Hollow Creek Murders, with evidence, photographs, a journal, research, a verdict and a last encounter that can end three ways
 
-Milestones 3 to 7 are in the bible. Nothing in them has been started.
+## Milestone 5: Small open-world slice (done)
+
+- [x] Ashford County, about 640 by 480 m: Hollow Creek, a farm, a radio station, forest, a cave and North Ridge
+- [x] A car, day and night, weather, and residents with timetables who run from beasts and tell others
+
+## Milestone 6: Progression and persistence (done)
+
+- [x] Bag, tools, recipes, and twelve skills in three branches
+- [x] Infection in three stages, control, humanity, and standing with four groups
+- [x] Saving and carrying on, with a spare copy in case a save is damaged
+
+## Milestone 7: Content expansion (done as one compact game)
+
+- [x] Two more cases (Dead Air, The Lodger), the main story and three endings
+- [x] Ghost, shapeshifter and Order patrols
+- [x] Sound, music, and a car radio that keeps up with the story
+- [ ] Owner plays it through
+
+### Known gaps
+
+- **Models of people and beasts are stand-ins**, and so are the idle, walk and sprint.
+- **Nobody has listened to the sound.** It was made and measured by scripts: levels, tuning and loops. How it feels is for ears to say.
+- **Nobody speaks.** Every line is written out; the radio murmurs under its text.
+- **Frame rate on a real Mac is unmeasured.** Low graphics is there if it is needed.
+- **From the bible, not in the game:** vampires, witches and demons; the car as a store for supplies; improving a safe house; grabbing in a fight.
+- The county is one compact map, not the seamless county of the bible's long-term plan.

@@ -10,6 +10,10 @@ All by [Quaternius](https://quaternius.com), released under [CC0](https://creati
 
 The hunter's clothes, the idle, walk and sprint, the hybrid and wolf models, the wolf's animation, and everything in `assets/environments/props/` and `assets/environments/print/` were made for this project by the scripts in `tools/`.
 
+## Sound and music
+
+Every sound and every piece of music was made for this project by `tools/build_sounds.py` and `tools/score.py`. Nothing is recorded or sampled, so there is nobody to credit or ask.
+
 ## Fonts
 
 Each licence is next to its font in `assets/fonts/`.
