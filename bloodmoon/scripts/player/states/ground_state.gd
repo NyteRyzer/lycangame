@@ -16,6 +16,8 @@ func update(delta: float) -> void:
 	var form := player.form
 	var wish := player.wish()
 
+	if player.intent.interact and player.interactor.use_current():
+		return
 	if player.take_jump():
 		var toward := wish.normalized() if wish.length() > 0.2 else player.facing_direction()
 		var ledge := player.ledges.find(toward, CLIMB_REACH)

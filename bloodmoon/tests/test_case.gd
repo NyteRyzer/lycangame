@@ -53,3 +53,27 @@ func add_player(at: Vector3 = Vector3.ZERO) -> Player:
 	player.input_source = ScriptedInput.new()
 	await frames(5)
 	return player
+
+
+## Presses and releases an action the way a real key does, so the HUD and the hunter both see it.
+func press(action: StringName) -> void:
+	for down: bool in [true, false]:
+		var event := InputEventAction.new()
+		event.action = action
+		event.pressed = down
+		Input.parse_input_event(event)
+		await frames(2)
+
+
+func add_hud() -> Hud:
+	var hud: Hud = (load("res://scenes/ui/hud.tscn") as PackedScene).instantiate()
+	add_child(hud)
+	return hud
+
+
+func add_scene(path: String, at: Vector3, turn_degrees: float = 0.0) -> Node3D:
+	var node: Node3D = (load(path) as PackedScene).instantiate()
+	node.position = at
+	node.rotation_degrees.y = turn_degrees
+	add_child(node)
+	return node

@@ -44,6 +44,7 @@ extends Resource
 @export var radius: float = 0.3
 @export var stand_height: float = 1.8
 @export var slide_height: float = 0.85
+@export var hand_bone: StringName = &"hand_r"
 
 @export_group("Animation")
 ## Which clip in the model plays for each role the code asks for.

@@ -1,0 +1,34 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/interaction/notice.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="2"]
+[ext_resource type="PackedScene" path="res://assets/environments/props/notice_board.glb" id="3"]
+[ext_resource type="Texture2D" path="res://assets/environments/print/missing_person.png" id="4"]
+
+[sub_resource type="BoxShape3D" id="board"]
+size = Vector3(1.65, 2.1, 0.12)
+
+[sub_resource type="BoxShape3D" id="reach"]
+size = Vector3(1.2, 0.9, 0.2)
+
+[node name="NoticeBoard" type="Node3D"]
+script = ExtResource("1")
+page = ExtResource("4")
+
+[node name="Model" parent="." instance=ExtResource("3")]
+
+[node name="Body" type="StaticBody3D" parent="."]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+shape = SubResource("board")
+
+[node name="Interactable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0.1)
+script = ExtResource("2")
+prompt = "Read notice"
+reach = 1.5
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable"]
+shape = SubResource("reach")

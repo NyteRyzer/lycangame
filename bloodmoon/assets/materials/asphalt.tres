@@ -1,0 +1,28 @@
+[gd_resource type="ShaderMaterial" load_steps=7 format=3]
+
+[ext_resource type="Shader" path="res://assets/materials/wet_ground.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/materials/textures/concrete_asphalt_basecolor.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/materials/textures/concrete_normal.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/materials/textures/concrete_orm.jpg" id="4"]
+
+[sub_resource type="FastNoiseLite" id="noise"]
+frequency = 0.012
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="puddles"]
+width = 512
+height = 512
+seamless = true
+noise = SubResource("noise")
+
+[resource]
+resource_name = "asphalt"
+shader = ExtResource("1")
+shader_parameter/albedo_map = ExtResource("2")
+shader_parameter/normal_map = ExtResource("3")
+shader_parameter/orm_map = ExtResource("4")
+shader_parameter/puddle_noise = SubResource("puddles")
+shader_parameter/tint = Color(0.5, 0.5, 0.52, 1)
+shader_parameter/water = 0.45
+shader_parameter/puddle_size = 11.0
+shader_parameter/damp_roughness = 0.42

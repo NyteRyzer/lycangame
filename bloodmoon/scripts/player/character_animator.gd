@@ -8,6 +8,7 @@ const LOCOMOTION: Array[StringName] = [&"idle", &"walk", &"sprint"]
 var _form: FormConfig
 var _player: AnimationPlayer
 var _role: StringName = &""
+var _hand: BoneAttachment3D
 ## While above zero, a landing or slide recovery keeps playing over the top of idle.
 var _hold_for := 0.0
 
@@ -17,6 +18,17 @@ func use_model(model: Node, form: FormConfig) -> void:
 	_player = model.find_child("AnimationPlayer") as AnimationPlayer
 	_role = &""
 	_hold_for = 0.0
+	_hand = null
+
+
+## A point that moves with the palm of the right hand.
+func hand() -> Node3D:
+	if _hand == null:
+		var skeleton: Skeleton3D = _player.get_parent().find_children("*", "Skeleton3D", true, false)[0]
+		_hand = BoneAttachment3D.new()
+		_hand.bone_name = _form.hand_bone
+		skeleton.add_child(_hand)
+	return _hand
 
 
 func has_role(role: StringName) -> bool:

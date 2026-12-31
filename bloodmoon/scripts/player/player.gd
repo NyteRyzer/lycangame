@@ -10,6 +10,9 @@ signal state_changed(state: StringName)
 
 ## Below this height the hunter has left the map.
 const FALL_LIMIT := -12.0
+## After an activity ends, presses are ignored this long. The press that closed a notice
+## must not also open it again.
+const RELEASE_TIME := 0.12
 
 @export var form: FormConfig
 
@@ -26,6 +29,7 @@ var _state: PlayerState
 var _states: Dictionary[StringName, PlayerState] = {}
 var _jump_wanted_for := 0.0
 var _low := false
+var _deaf_for := 0.0
 var _safe_position := Vector3.ZERO
 var _safe_in := 0.0
 ## Hides sudden height changes from curbs: the body snaps, the model eases after it.
@@ -34,6 +38,7 @@ var _model_drop := 0.0
 @onready var animator: CharacterAnimator = $Animator
 @onready var ledges: LedgeDetector = $LedgeDetector
 @onready var camera: ThirdPersonCamera = $CameraRig
+@onready var interactor: Interactor = $Interactor
 @onready var _model: Node3D = $Model
 @onready var _shape: CollisionShape3D = $Shape
 @onready var _cylinder: CylinderShape3D = _shape.shape
@@ -51,6 +56,7 @@ func _ready() -> void:
 	apply_form(form)
 	_safe_position = global_position
 	_model.rotation.y = facing
+	interactor.current_changed.connect(_on_target_changed)
 	change_state(&"ground")
 
 
@@ -69,6 +75,11 @@ func apply_form(new_form: FormConfig) -> void:
 
 func _physics_process(delta: float) -> void:
 	intent = input_source.call(&"poll")
+	if _deaf_for > 0.0:
+		_deaf_for -= delta
+		intent.jump = false
+		intent.dodge = false
+		intent.interact = false
 	_jump_wanted_for = form.jump_grace if intent.jump else maxf(_jump_wanted_for - delta, 0.0)
 	slide_ready_in = maxf(slide_ready_in - delta, 0.0)
 	var height_before := global_position.y
@@ -105,7 +116,15 @@ func begin_busy(clip_role: StringName, face_toward: Vector3 = Vector3.INF) -> vo
 func end_busy() -> void:
 	if state_name() == &"busy":
 		_jump_wanted_for = 0.0
+		_deaf_for = RELEASE_TIME
 		change_state(&"ground")
+
+
+## Puts an object in the hunter's right hand. `grip` places it in the palm. Whoever adds
+## the object frees it.
+func hold(item: Node3D, grip: Transform3D) -> void:
+	animator.hand().add_child(item)
+	item.transform = grip
 
 
 func is_free() -> bool:
@@ -251,3 +270,9 @@ func respawn() -> void:
 	global_position = _safe_position + Vector3.UP * 0.05
 	reset_physics_interpolation()
 	change_state(&"ground")
+
+
+func _on_target_changed(target: Interactable) -> void:
+	var hud := Hud.of(self)
+	if hud:
+		hud.watch(target)

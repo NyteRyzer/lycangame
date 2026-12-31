@@ -1,0 +1,100 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://bjjrdpwj8n4mb"
+path="res://.godot/imported/building_small_1.glb-ee48c7c1ed9eee3e6b88e3b621e0cff3.scn"
+
+[deps]
+
+source_file="res://assets/environments/city/building_small_1.glb"
+dest_files=["res://.godot/imported/building_small_1.glb-ee48c7c1ed9eee3e6b88e3b621e0cff3.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"asphalt": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/asphalt.tres",
+"use_external/path": "res://assets/materials/asphalt.tres"
+},
+"brick_inside": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/brick_inside.tres",
+"use_external/path": "res://assets/materials/brick_inside.tres"
+},
+"brick_pale": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/brick_pale.tres",
+"use_external/path": "res://assets/materials/brick_pale.tres"
+},
+"concrete": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/concrete.tres",
+"use_external/path": "res://assets/materials/concrete.tres"
+},
+"floor_tile": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/floor_tile.tres",
+"use_external/path": "res://assets/materials/floor_tile.tres"
+},
+"glass": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/glass.tres",
+"use_external/path": "res://assets/materials/glass.tres"
+},
+"metal_concrete": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/metal_concrete.tres",
+"use_external/path": "res://assets/materials/metal_concrete.tres"
+},
+"metal_trim_dark": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/metal_trim_dark.tres",
+"use_external/path": "res://assets/materials/metal_trim_dark.tres"
+},
+"stone_trim": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/stone_trim.tres",
+"use_external/path": "res://assets/materials/stone_trim.tres"
+},
+"window_dark": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/window_dark.tres",
+"use_external/path": "res://assets/materials/window_dark.tres"
+},
+"window_lit": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/materials/window_lit.tres",
+"use_external/path": "res://assets/materials/window_lit.tres"
+}
+}
+}
+gltf/naming_version=0
+gltf/embedded_image_handling=1
