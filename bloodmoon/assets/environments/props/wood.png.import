@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dwdrr71glhu43"
 path.s3tc="res://.godot/imported/wood.png-06e4acf2fae56ae7e21dd574ca2d8939.s3tc.ctex"
+path.etc2="res://.godot/imported/wood.png-06e4acf2fae56ae7e21dd574ca2d8939.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/environments/props/wood.png"
-dest_files=["res://.godot/imported/wood.png-06e4acf2fae56ae7e21dd574ca2d8939.s3tc.ctex"]
+dest_files=["res://.godot/imported/wood.png-06e4acf2fae56ae7e21dd574ca2d8939.s3tc.ctex", "res://.godot/imported/wood.png-06e4acf2fae56ae7e21dd574ca2d8939.etc2.ctex"]
 
 [params]
 

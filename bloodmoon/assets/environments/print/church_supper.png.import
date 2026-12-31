@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://r1884let0kjm"
 path.s3tc="res://.godot/imported/church_supper.png-56bf55a9e6533c754b9307a954b110d4.s3tc.ctex"
+path.etc2="res://.godot/imported/church_supper.png-56bf55a9e6533c754b9307a954b110d4.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/environments/print/church_supper.png"
-dest_files=["res://.godot/imported/church_supper.png-56bf55a9e6533c754b9307a954b110d4.s3tc.ctex"]
+dest_files=["res://.godot/imported/church_supper.png-56bf55a9e6533c754b9307a954b110d4.s3tc.ctex", "res://.godot/imported/church_supper.png-56bf55a9e6533c754b9307a954b110d4.etc2.ctex"]
 
 [params]
 

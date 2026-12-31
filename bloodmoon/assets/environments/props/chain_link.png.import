@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cph6tsmatwjj"
 path.s3tc="res://.godot/imported/chain_link.png-1eebb869e8ac30754d8e261f6c19989c.s3tc.ctex"
+path.etc2="res://.godot/imported/chain_link.png-1eebb869e8ac30754d8e261f6c19989c.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/environments/props/chain_link.png"
-dest_files=["res://.godot/imported/chain_link.png-1eebb869e8ac30754d8e261f6c19989c.s3tc.ctex"]
+dest_files=["res://.godot/imported/chain_link.png-1eebb869e8ac30754d8e261f6c19989c.s3tc.ctex", "res://.godot/imported/chain_link.png-1eebb869e8ac30754d8e261f6c19989c.etc2.ctex"]
 
 [params]
 

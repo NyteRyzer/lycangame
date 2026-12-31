@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bpjq0a550s60r"
 path.s3tc="res://.godot/imported/phone_sign.png-d4ae03367956cb56e9a37d4dd2dfda22.s3tc.ctex"
+path.etc2="res://.godot/imported/phone_sign.png-d4ae03367956cb56e9a37d4dd2dfda22.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/environments/props/phone_sign.png"
-dest_files=["res://.godot/imported/phone_sign.png-d4ae03367956cb56e9a37d4dd2dfda22.s3tc.ctex"]
+dest_files=["res://.godot/imported/phone_sign.png-d4ae03367956cb56e9a37d4dd2dfda22.s3tc.ctex", "res://.godot/imported/phone_sign.png-d4ae03367956cb56e9a37d4dd2dfda22.etc2.ctex"]
 
 [params]
 

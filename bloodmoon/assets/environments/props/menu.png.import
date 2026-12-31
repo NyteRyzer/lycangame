@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://2vpbchdc5nqo"
 path.s3tc="res://.godot/imported/menu.png-05edcdd331497ba4b2251e137ae6d545.s3tc.ctex"
+path.etc2="res://.godot/imported/menu.png-05edcdd331497ba4b2251e137ae6d545.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/environments/props/menu.png"
-dest_files=["res://.godot/imported/menu.png-05edcdd331497ba4b2251e137ae6d545.s3tc.ctex"]
+dest_files=["res://.godot/imported/menu.png-05edcdd331497ba4b2251e137ae6d545.s3tc.ctex", "res://.godot/imported/menu.png-05edcdd331497ba4b2251e137ae6d545.etc2.ctex"]
 
 [params]
 

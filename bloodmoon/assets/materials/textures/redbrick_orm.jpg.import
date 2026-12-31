@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bd00i1l5g2678"
 path.s3tc="res://.godot/imported/redbrick_orm.jpg-d97450fb2885fc590c17f0149082caf6.s3tc.ctex"
+path.etc2="res://.godot/imported/redbrick_orm.jpg-d97450fb2885fc590c17f0149082caf6.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/materials/textures/redbrick_orm.jpg"
-dest_files=["res://.godot/imported/redbrick_orm.jpg-d97450fb2885fc590c17f0149082caf6.s3tc.ctex"]
+dest_files=["res://.godot/imported/redbrick_orm.jpg-d97450fb2885fc590c17f0149082caf6.s3tc.ctex", "res://.godot/imported/redbrick_orm.jpg-d97450fb2885fc590c17f0149082caf6.etc2.ctex"]
 
 [params]
 

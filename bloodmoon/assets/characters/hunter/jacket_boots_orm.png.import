@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dx604gmq7f1qg"
 path.s3tc="res://.godot/imported/jacket_boots_orm.png-2dbf9fb445032d960cd93d7ce8357fbf.s3tc.ctex"
+path.etc2="res://.godot/imported/jacket_boots_orm.png-2dbf9fb445032d960cd93d7ce8357fbf.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/characters/hunter/jacket_boots_orm.png"
-dest_files=["res://.godot/imported/jacket_boots_orm.png-2dbf9fb445032d960cd93d7ce8357fbf.s3tc.ctex"]
+dest_files=["res://.godot/imported/jacket_boots_orm.png-2dbf9fb445032d960cd93d7ce8357fbf.s3tc.ctex", "res://.godot/imported/jacket_boots_orm.png-2dbf9fb445032d960cd93d7ce8357fbf.etc2.ctex"]
 
 [params]
 

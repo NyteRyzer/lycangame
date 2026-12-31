@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b4cqs24jy0o33"
 path.s3tc="res://.godot/imported/marblefloor_basecolor.jpg-0ad5c1c9ec0bea9ddcde95690654d173.s3tc.ctex"
+path.etc2="res://.godot/imported/marblefloor_basecolor.jpg-0ad5c1c9ec0bea9ddcde95690654d173.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/materials/textures/marblefloor_basecolor.jpg"
-dest_files=["res://.godot/imported/marblefloor_basecolor.jpg-0ad5c1c9ec0bea9ddcde95690654d173.s3tc.ctex"]
+dest_files=["res://.godot/imported/marblefloor_basecolor.jpg-0ad5c1c9ec0bea9ddcde95690654d173.s3tc.ctex", "res://.godot/imported/marblefloor_basecolor.jpg-0ad5c1c9ec0bea9ddcde95690654d173.etc2.ctex"]
 
 [params]
 

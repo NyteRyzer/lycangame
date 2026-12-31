@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dkb6qbh4l0irb"
 path.s3tc="res://.godot/imported/lost_dog.png-95acf589b159f834a8809de703a595ad.s3tc.ctex"
+path.etc2="res://.godot/imported/lost_dog.png-95acf589b159f834a8809de703a595ad.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/environments/print/lost_dog.png"
-dest_files=["res://.godot/imported/lost_dog.png-95acf589b159f834a8809de703a595ad.s3tc.ctex"]
+dest_files=["res://.godot/imported/lost_dog.png-95acf589b159f834a8809de703a595ad.s3tc.ctex", "res://.godot/imported/lost_dog.png-95acf589b159f834a8809de703a595ad.etc2.ctex"]
 
 [params]
 

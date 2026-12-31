@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dft8t0amx0k4q"
 path.s3tc="res://.godot/imported/calendar.png-26b67376345255d853cc40cea5985ddf.s3tc.ctex"
+path.etc2="res://.godot/imported/calendar.png-26b67376345255d853cc40cea5985ddf.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/environments/print/calendar.png"
-dest_files=["res://.godot/imported/calendar.png-26b67376345255d853cc40cea5985ddf.s3tc.ctex"]
+dest_files=["res://.godot/imported/calendar.png-26b67376345255d853cc40cea5985ddf.s3tc.ctex", "res://.godot/imported/calendar.png-26b67376345255d853cc40cea5985ddf.etc2.ctex"]
 
 [params]
 

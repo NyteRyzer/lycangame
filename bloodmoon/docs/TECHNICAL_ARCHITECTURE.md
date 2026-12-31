@@ -6,9 +6,10 @@ Godot 4.5, Forward+ renderer, Jolt physics, statically typed GDScript, no plugin
 
 | Folder | What is in it |
 | --- | --- |
-| `scenes/locations/` | Maps. `ashford_block.tscn` is the main scene |
+| `scenes/locations/` | Maps. `ashford_block.tscn` is the main scene; `blackwood_yard.tscn` is reached from it |
 | `scenes/world/` | Props with collision, ready to drag into any map |
-| `scenes/interactables/` | Door, payphone, notice board |
+| `scenes/interactables/` | Door, payphone, flip phone, notice board |
+| `scenes/senses/`, `scenes/effects/` | What each sense adds; the burst of steam and cloth |
 | `scenes/player/`, `scenes/ui/` | The hunter; everything drawn on screen |
 | `scripts/` | Code, in folders that match the bible's plan |
 | `data/forms/`, `data/dialogue/` | Settings and words. No code needed to change them |
@@ -27,21 +28,42 @@ Player (player.gd)          what every state shares: moving, curbs, standing up,
   CameraRig                     follow camera; owns the direction of view
 ```
 
-Each physics step the player asks `Input` for an intent and hands it to the current state. The states are in `scripts/player/states/`: `ground`, `air`, `slide`, `climb` and `busy`. A state never reads the keyboard, so tests can play by supplying their own intents.
+Each physics step the player asks `Input` for an intent and hands it to the current state. The states are in `scripts/player/states/`: `ground`, `air`, `slide`, `climb`, `change`, `attack` and `busy`. A state never reads the keyboard, so tests can play by supplying their own intents.
 
 `busy` is for anything that takes over the hunter. Call `begin_busy(role, face_toward)`, and later `end_busy()`. The press that ends an activity is ignored for a moment so it can't start another.
 
 ### Forms
 
-`FormConfig` (`scripts/forms/form_config.gd`) holds the model, body size, speeds, jump height, climbing range and a table from role to clip name. `data/forms/human.tres` is the only one so far. `Player.apply_form(form)` swaps everything at run time.
+`FormConfig` (`scripts/forms/form_config.gd`) holds the model, body size, speeds, jump height, climbing range and a table from role to clip name. The three are in `data/forms/`, and `player.tscn` lists them: human, hybrid, wolf.
 
-**To add a form:** duplicate `human.tres`, set its model, numbers and clips, and call `apply_form`. A test checks that every role has a clip.
+- `Player.want_form(form)` asks to change, and keeps asking for a moment. This is what the buttons do.
+- `Player.request_form(form)` changes now, or says why not: `busy`, `tired` or `cramped`. `FormFit` looks for room and may shift the body up to 0.6 m.
+- `Player.apply_form(form)` swaps the body at once with no show, for maps and tests.
+
+`Instinct` holds the amount. Costs and drain are in each form's file.
+
+**To add a form:** duplicate `human.tres`, set its model, numbers and clips, and add it to `forms` in `player.tscn`. A test checks that every role has a clip.
 
 **To replace the stand-in walk:** import a model with the new clips and change the names in `human.tres`. Then set `walk_clip_speed` and `sprint_clip_speed` to how fast each clip covers ground, so feet don't slide.
 
+## Attacks and breakable things
+
+Each form lists its blows as `AttackConfig`: clip, timing, reach, power. A blow finds `Hittable` areas in front of the hunter and emits `struck(blow)` on each. `Breakable` answers by rattling, shedding pieces or bursting. Its `toughness` is the power below which a blow does nothing: 2.0 on the boards, which only claws reach.
+
+## Senses
+
+A `Sense` scene is added to the player with each form. Maps supply what it finds:
+
+- `NoiseSource`: a marker that makes a sound. Set how far it carries and how often.
+- `ScentTrail`: draw its curve the way the person walked.
+
+## Going between maps
+
+`MapExit` names the next map and an arrival: a Marker3D in the `arrivals` group there. `Travel` carries the form and Instinct across.
+
 ## Usable things
 
-Put an `Interactable` (an Area3D with a shape) in a scene, set its prompt and reach, and connect `used`. `door.gd` is the shortest example. `Hud.of(node)` finds the screen: `show_lines()` for speech, `show_document()` for a page, then `await hud.closed`.
+Put an `Interactable` (an Area3D with a shape) in a scene, set its prompt, reach and `needs` (anyone, hands or human hands), and connect `used`. `door.gd` is the shortest example. `Hud.of(node)` finds the screen: `show_lines()` for speech, `show_document()` for a page, then `await hud.closed`.
 
 Conversations are `Conversation` resources in `data/dialogue/`.
 
@@ -52,6 +74,7 @@ Conversations are `Conversation` resources in `data/dialogue/`.
 | 1 World | Ground, walls, props. The camera and the hunter are stopped by it |
 | 2 Player | The hunter. Doors look here before they move |
 | 3 Interactable | Usable things |
+| 4 Hittable | What blows can land on |
 
 ## The night
 
@@ -64,9 +87,10 @@ Python 3 with NumPy and Pillow, and the Quaternius packs unzipped:
 | Script | Makes |
 | --- | --- |
 | `build_hunter.py` | The hunter: clothes, retargeted clips, idle, walk and sprint |
+| `build_beasts.py`, `sculpt.py` | The hybrid and the wolf. Also needs scikit-image and fast-simplification |
 | `import_environment.py` | City pieces. Add a name to `PIECES` for another one |
-| `build_props.py` | Street furniture, the diner's interior, printed pages |
+| `build_props.py` | Street furniture, the diner's interior, the logging yard, printed pages |
 
 ## Tests
 
-`tests/run_tests.gd` runs every `test_*.gd` and fails a test on any engine or script error as well as on a failed check. `test_ashford_block.gd` plays the real map: it walks the route, climbs to the roof, uses everything, and runs at every edge from 18 starting points.
+`tests/run_tests.gd` runs every `test_*.gd` and fails a test on any engine or script error as well as on a failed check. `test_ashford_block.gd` plays the real map: it walks the route, climbs to the roof, uses everything, and runs at every edge from 18 starting points in each form. `test_blackwood_yard.gd` does the same and proves which form can get where.

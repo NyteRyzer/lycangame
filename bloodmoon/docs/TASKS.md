@@ -21,20 +21,30 @@ The roadmap is in the [game bible](GAME_BIBLE.md), section 12.
 - **There is no sound.** The bible's audio list (section 11) has not been started.
 - Only the storeroom can be entered.
 
-## Milestone 2: Three-form prototype (next)
+## Milestone 2: Three-form prototype (done, waiting for the owner to play it)
 
-Needed from the owner first:
+- [x] Stand-in hybrid and full wolf, with fur and their own animations
+- [x] Switching with a selector or one button per form, paid for with Instinct
+- [x] Attacks for each form, and crates and boards to break
+- [x] A sense for each form
+- [x] The Blackwood logging yard, and the trail between it and Ashford
+- [x] Low graphics setting and frame rate in the pause menu; settings for exporting a Mac app
+- [ ] Owner plays it and says how each form feels
 
-- [ ] A werewolf model for hybrid and full wolf, or a yes to stand-ins
-- [ ] A decision on what transforming costs (bible, section 5)
+### Known gaps
 
-Then:
+- **The werewolves are stand-ins** made by a script. The real ones replace the `model` in `hybrid.tres` and `wolf.tres`.
+- **The Mac app has never been run on a Mac.** Its contents were played on Linux.
+- **The change is quick and simple:** double over, steam and torn cloth, get up as something else. The bible's full transformation needs real models.
+- Nothing fights back, and the hunter can't be hurt.
+- Instinct's numbers are a first guess.
 
-- [ ] `hybrid.tres` and `wolf.tres` with their own speed, jump, size and clips
-- [ ] Switching forms, with a selector on screen
-- [ ] A placeholder attack for each form
-- [ ] A sense for each form, starting with the wolf's scent trail
-- [ ] A test area built for the wolf's speed: gaps, long runs, high ledges
+## Milestone 3 (next)
+
+See the bible, section 12. Needed from the owner first:
+
+- [ ] A yes, no or change on Instinct and on the story proposals in `DECISIONS.md`
+- [ ] Werewolf models, or a yes to going on with stand-ins
 
 ## Later
 

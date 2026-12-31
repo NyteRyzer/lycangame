@@ -285,6 +285,12 @@ layout_mode = 2
 text = "Resume"
 alignment = 0
 
+[node name="Graphics" type="Button" parent="Root/Pause/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Graphics: high"
+alignment = 0
+
 [node name="Quit" type="Button" parent="Root/Pause/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
@@ -296,6 +302,11 @@ custom_minimum_size = Vector2(0, 14)
 layout_mode = 2
 
 [node name="PauseHints" type="Label" parent="Root/Pause/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+label_settings = SubResource("soft")
+
+[node name="Speed" type="Label" parent="Root/Pause/Rows"]
 unique_name_in_owner = true
 layout_mode = 2
 label_settings = SubResource("soft")

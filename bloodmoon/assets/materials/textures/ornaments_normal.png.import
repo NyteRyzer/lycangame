@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cvbelirx8ftm1"
 path.s3tc="res://.godot/imported/ornaments_normal.png-ee8b0c53d04b977addd442d3c9625a39.s3tc.ctex"
+path.etc2="res://.godot/imported/ornaments_normal.png-ee8b0c53d04b977addd442d3c9625a39.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/materials/textures/ornaments_normal.png"
-dest_files=["res://.godot/imported/ornaments_normal.png-ee8b0c53d04b977addd442d3c9625a39.s3tc.ctex"]
+dest_files=["res://.godot/imported/ornaments_normal.png-ee8b0c53d04b977addd442d3c9625a39.s3tc.ctex", "res://.godot/imported/ornaments_normal.png-ee8b0c53d04b977addd442d3c9625a39.etc2.ctex"]
 
 [params]
 

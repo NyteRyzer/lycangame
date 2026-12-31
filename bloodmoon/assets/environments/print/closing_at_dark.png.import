@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dp5k3v8lte33n"
 path.s3tc="res://.godot/imported/closing_at_dark.png-f9020060e1acbfdbf196cfc781aca530.s3tc.ctex"
+path.etc2="res://.godot/imported/closing_at_dark.png-f9020060e1acbfdbf196cfc781aca530.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/environments/print/closing_at_dark.png"
-dest_files=["res://.godot/imported/closing_at_dark.png-f9020060e1acbfdbf196cfc781aca530.s3tc.ctex"]
+dest_files=["res://.godot/imported/closing_at_dark.png-f9020060e1acbfdbf196cfc781aca530.s3tc.ctex", "res://.godot/imported/closing_at_dark.png-f9020060e1acbfdbf196cfc781aca530.etc2.ctex"]
 
 [params]
 

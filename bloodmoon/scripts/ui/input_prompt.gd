@@ -15,7 +15,12 @@ const MOUSE_NAMES: Dictionary[MouseButton, String] = {
 }
 
 
+## Macs use Ctrl for shortcuts of their own, so another key is named if there is one.
+static var on_mac := OS.has_feature("macos")
+
+
 static func label_for(action: StringName, on_pad: bool) -> String:
+	var only := "?"
 	for event in InputMap.action_get_events(action):
 		if on_pad and event is InputEventJoypadButton:
 			var button := (event as InputEventJoypadButton).button_index
@@ -29,8 +34,13 @@ static func label_for(action: StringName, on_pad: bool) -> String:
 			var code := key.keycode
 			if code == KEY_NONE and DisplayServer.get_name() != "headless":  # tests have no keyboard layout
 				code = DisplayServer.keyboard_get_keycode_from_physical(key.physical_keycode)
-			return OS.get_keycode_string(code if code != KEY_NONE else key.physical_keycode)
+			if code == KEY_NONE:
+				code = key.physical_keycode
+			if on_mac and code == KEY_CTRL:
+				only = OS.get_keycode_string(code)
+				continue
+			return OS.get_keycode_string(code)
 		if not on_pad and event is InputEventMouseButton:
 			var button := (event as InputEventMouseButton).button_index
 			return MOUSE_NAMES.get(button, "Mouse %d" % button)
-	return "?"
+	return only

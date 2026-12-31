@@ -49,6 +49,8 @@ var _note_left := 0.0
 @onready var _pause_hints: Label = %PauseHints
 @onready var _resume: Button = %Resume
 @onready var _quit: Button = %Quit
+@onready var _graphics: Button = %Graphics
+@onready var _speed: Label = %Speed
 
 
 static func of(node: Node) -> Hud:
@@ -58,6 +60,9 @@ static func of(node: Node) -> Hud:
 func _ready() -> void:
 	_resume.pressed.connect(set_paused.bind(false))
 	_quit.pressed.connect(get_tree().quit)
+	_graphics.pressed.connect(_switch_graphics)
+	get_viewport().size_changed.connect(_refresh_graphics)
+	_refresh_graphics()
 	_hint_left = hint_time
 	_refresh_labels()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -73,7 +78,9 @@ func _notification(what: int) -> void:
 
 
 func _process(delta: float) -> void:
-	if not is_paused():
+	if is_paused():
+		_speed.text = "%d frames a second" % Engine.get_frames_per_second()
+	else:
 		_hint_left = maxf(_hint_left - delta, 0.0)
 	_note_left = maxf(_note_left - delta, 0.0)
 	_note.modulate.a = clampf(_note_left * 3.0, 0.0, 1.0)
@@ -305,6 +312,16 @@ func _refresh_labels() -> void:
 
 func is_paused() -> bool:
 	return _pause.visible
+
+
+func _switch_graphics() -> void:
+	Graphics.low = not Graphics.low
+	_refresh_graphics()
+
+
+func _refresh_graphics() -> void:
+	Graphics.apply(get_viewport())
+	_graphics.text = "Graphics: low" if Graphics.low else "Graphics: high"
 
 
 func set_paused(paused: bool) -> void:

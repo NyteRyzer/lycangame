@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dyejew8ilck7p"
 path.s3tc="res://.godot/imported/eye_color.png-d39f1d9836a278ab98593dc2e052a92b.s3tc.ctex"
+path.etc2="res://.godot/imported/eye_color.png-d39f1d9836a278ab98593dc2e052a92b.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/characters/hunter/eye_color.png"
-dest_files=["res://.godot/imported/eye_color.png-d39f1d9836a278ab98593dc2e052a92b.s3tc.ctex"]
+dest_files=["res://.godot/imported/eye_color.png-d39f1d9836a278ab98593dc2e052a92b.s3tc.ctex", "res://.godot/imported/eye_color.png-d39f1d9836a278ab98593dc2e052a92b.etc2.ctex"]
 
 [params]
 

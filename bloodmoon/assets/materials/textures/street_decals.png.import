@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://i41fwhsw08iw"
 path.s3tc="res://.godot/imported/street_decals.png-56a64d84cea31a5813507fe751f6a58c.s3tc.ctex"
+path.etc2="res://.godot/imported/street_decals.png-56a64d84cea31a5813507fe751f6a58c.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/materials/textures/street_decals.png"
-dest_files=["res://.godot/imported/street_decals.png-56a64d84cea31a5813507fe751f6a58c.s3tc.ctex"]
+dest_files=["res://.godot/imported/street_decals.png-56a64d84cea31a5813507fe751f6a58c.s3tc.ctex", "res://.godot/imported/street_decals.png-56a64d84cea31a5813507fe751f6a58c.etc2.ctex"]
 
 [params]
 

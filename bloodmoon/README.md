@@ -1,8 +1,10 @@
 # BLOODMOON
 
-An open-world supernatural action RPG set in a backroad American county in 2006. This is **Milestone 1: the movement prototype**. You walk, sprint, jump, slide and climb around one block of Ashford at night.
+An open-world supernatural action RPG set in a backroad American county in 2006. This is **Milestone 2: the three-form prototype**. You play as a human, a hybrid and a full wolf, in one block of Ashford and a logging yard at the edge of Blackwood. The werewolf models are stand-ins.
 
 ![The start of the game: a wet street in Ashford at night, with the moon over the far end](docs/images/ashford.jpg)
+
+![The full wolf following a scent trail toward the mill](docs/images/scent.jpg)
 
 ## Open it
 
@@ -10,7 +12,7 @@ An open-world supernatural action RPG set in a backroad American county in 2006.
 2. In Godot's project list choose **Import** and pick `bloodmoon/project.godot`.
 3. The first opening takes a minute or so while Godot prepares the models. Then press **F5** to play.
 
-It needs a graphics card that supports Vulkan or Direct3D 12, which covers most gaming PCs of the last eight years or so.
+It needs a graphics card that supports Vulkan, Direct3D 12 or Metal, which covers most gaming PCs of the last eight years or so and any Mac with Apple silicon. If it runs slowly, press Esc and switch **Graphics** to low. The same menu shows the frame rate.
 
 ## Controls
 
@@ -20,13 +22,42 @@ It needs a graphics card that supports Vulkan or Direct3D 12, which covers most 
 | Look | Mouse | Right stick |
 | Sprint | Hold Shift | Hold LB |
 | Jump, or climb what is in front of you | Space | A |
-| Slide | Ctrl or C | B |
+| Slide | Ctrl or C (C on a Mac) | B |
 | Use | E | X |
+| Attack | Left mouse button | RT |
+| Sense: flashlight, listen or smell | F | Y |
+| Choose a form | Hold Tab, point, let go | Hold RB, right stick, let go |
+| Human, hybrid, full wolf | 1, 2, 3 | D-pad left, up, right |
 | Pause | Esc | Start |
 
 To change them: **Project > Project Settings > Input Map**. On-screen prompts follow whatever you set.
 
-## Try this
+## The three forms
+
+| | Human | Hybrid | Full wolf |
+| --- | --- | --- | --- |
+| Good at | Doors, phones, notices, low gaps | Climbing, tearing through boards | Speed, long leaps |
+| Can't | Break boards | Use phones or notices | Use anything that needs hands |
+| Sense | Flashlight | Hears through walls | Sees scent trails |
+| Attack | Punches | Claws, slam | Bite, swipe, pounce |
+
+Changing costs **Instinct**, the three claw marks at the lower right. Staying changed uses it slowly, being human brings it back, and so does landing a blow. When it runs out you turn human again.
+
+## Try this in Blackwood
+
+From the start, go to the barricades behind you and take the trail beside the sign.
+
+| Do this | You should see |
+| --- | --- |
+| Press 3, then F | You drop to all fours, and a red scent trail leads from the torn jacket into the yard |
+| Follow it to the broken bridge. Run at the gap, then jump or click to pounce | You clear it. As a human or a hybrid you fall short, and a ramp to the right brings you back up |
+| At the mill, press 2, then F | Rings mark a sound inside, upstairs, through the wall |
+| Face the open loft and press Space | The hybrid pulls itself up. Nothing else can |
+| Claw the boards across the office door | They splinter and give way. Punches only rattle them |
+| Try the phone on the desk, then press 1 and try again | It needs human hands. As a human you hear what Joanna left |
+| Change under something low, or with no Instinct | A short message says why not |
+
+## Try this in Ashford
 
 | Do this | You should see |
 | --- | --- |
@@ -46,13 +77,17 @@ To change them: **Project > Project Settings > Input Map**. On-screen prompts fo
 
 ## Automatic tests
 
-They play the game without a window and take about 20 seconds. On Windows, run this in the `bloodmoon` folder with your own path to Godot:
+They play the game without a window and take about a minute. On Windows, run this in the `bloodmoon` folder with your own path to Godot:
 
 ```bash
 Godot_v4.5-stable_win64_console.exe --headless --path . --fixed-fps 60 -s res://tests/run_tests.gd
 ```
 
 Add `-- test_movement.gd` at the end to run one file.
+
+## Make a Mac app
+
+In Godot: **Editor > Manage Export Templates > Download**, then **Project > Export > macOS > Export Project**. The settings are already in `export_presets.cfg`. The app is not signed with an Apple developer account, so the first time someone opens it macOS refuses. They then go to **System Settings > Privacy & Security** and choose **Open Anyway**.
 
 ## More
 
