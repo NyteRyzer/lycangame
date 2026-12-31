@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="Conversation" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/interaction/conversation.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/interaction/spoken_line.gd" id="2"]
+
+[sub_resource type="Resource" id="line_1"]
+script = ExtResource("2")
+speaker = ""
+text = "You feed the slot two quarters and dial from memory."
+
+[sub_resource type="Resource" id="line_2"]
+script = ExtResource("2")
+speaker = "RECORDED VOICE"
+text = "We're sorry. The number you have dialed has been disconnected."
+
+[sub_resource type="Resource" id="line_3"]
+script = ExtResource("2")
+speaker = ""
+text = "It worked yesterday. It has worked for eleven years."
+
+[sub_resource type="Resource" id="line_4"]
+script = ExtResource("2")
+speaker = ""
+text = "The recording stops halfway through its second try. Someone is on the line, breathing."
+
+[sub_resource type="Resource" id="line_5"]
+script = ExtResource("2")
+speaker = "VOICE"
+text = "We know what scratched you."
+
+[sub_resource type="Resource" id="line_6"]
+script = ExtResource("2")
+speaker = "VOICE"
+text = "Three nights. Then you won't need anyone to call."
+
+[sub_resource type="Resource" id="line_7"]
+script = ExtResource("2")
+speaker = ""
+text = "The line goes dead. The two quarters drop into the coin return."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("line_1"), SubResource("line_2"), SubResource("line_3"), SubResource("line_4"), SubResource("line_5"), SubResource("line_6"), SubResource("line_7")])

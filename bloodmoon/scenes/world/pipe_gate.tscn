@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/environments/props/pipe_gate.glb" id="1_ebhnt"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_len3b"]
+size = Vector3(5.3, 1.35, 0.2)
+
+[node name="PipeGate" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("1_ebhnt")]
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+shape = SubResource("BoxShape3D_len3b")

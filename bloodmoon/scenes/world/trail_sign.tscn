@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/environments/props/trail_sign.glb" id="1_h0a45"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kh0nm"]
+size = Vector3(0.14, 1.7, 0.14)
+
+[node name="TrailSign" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("1_h0a45")]
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, -0.05)
+shape = SubResource("BoxShape3D_kh0nm")

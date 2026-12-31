@@ -1,0 +1,26 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/senses/scent.gd" id="1_h3feu"]
+[ext_resource type="Shader" path="res://assets/environments/effects/sense_veil.gdshader" id="2_0m2uv"]
+[ext_resource type="Script" path="res://scripts/senses/sense_veil.gd" id="3_5l1ag"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a03f1"]
+render_priority = 60
+shader = ExtResource("2_0m2uv")
+shader_parameter/tint = Color(0.05, 0.055, 0.06, 1)
+shader_parameter/middle = null
+shader_parameter/edge = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_ao1em"]
+material = SubResource("ShaderMaterial_a03f1")
+
+[node name="Scent" type="Node3D"]
+script = ExtResource("1_h3feu")
+label = "Smell"
+
+[node name="Veil" type="MeshInstance3D" parent="."]
+visible = false
+cast_shadow = 0
+extra_cull_margin = 16384.0
+mesh = SubResource("QuadMesh_ao1em")
+script = ExtResource("3_5l1ag")

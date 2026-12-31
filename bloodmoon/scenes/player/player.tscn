@@ -1,0 +1,107 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="1"]
+[ext_resource type="Resource" path="res://data/forms/human.tres" id="2"]
+[ext_resource type="Script" path="res://scripts/player/character_animator.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/player/ledge_detector.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/player/player_input.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/player/third_person_camera.gd" id="6"]
+[ext_resource type="Script" path="res://scripts/interaction/interactor.gd" id="7"]
+
+[ext_resource type="Script" path="res://scripts/forms/form_config.gd" id="8"]
+[ext_resource type="Resource" path="res://data/forms/hybrid.tres" id="9"]
+[ext_resource type="Resource" path="res://data/forms/wolf.tres" id="10"]
+[ext_resource type="Script" path="res://scripts/forms/instinct.gd" id="11"]
+[ext_resource type="PackedScene" path="res://scenes/effects/change_burst.tscn" id="12"]
+
+[ext_resource type="Script" path="res://scripts/combat/health.gd" id="13"]
+[ext_resource type="Script" path="res://scripts/combat/hittable.gd" id="14"]
+[ext_resource type="PackedScene" path="res://scenes/effects/hit_burst.tscn" id="15"]
+
+[ext_resource type="PackedScene" path="res://scenes/effects/ground_burst.tscn" id="16"]
+
+[ext_resource type="Script" path="res://scripts/forms/affliction.gd" id="17"]
+[ext_resource type="Script" path="res://scripts/inventory/toolbelt.gd" id="18"]
+[ext_resource type="PackedScene" path="res://scenes/effects/wolfsbane_smoke.tscn" id="19"]
+[ext_resource type="PackedScene" path="res://scenes/effects/salt_burst.tscn" id="20"]
+[ext_resource type="PackedScene" path="res://scenes/world/jaw_trap.tscn" id="21"]
+[ext_resource type="Script" path="res://scripts/audio/player_sounds.gd" id="snd0"]
+[ext_resource type="Script" path="res://scripts/audio/soundscape.gd" id="snd1"]
+
+[sub_resource type="CylinderShape3D" id="target"]
+resource_local_to_scene = true
+height = 1.8
+radius = 0.3
+
+[sub_resource type="CylinderShape3D" id="shape"]
+resource_local_to_scene = true
+margin = 0.002
+height = 1.8
+radius = 0.3
+
+[node name="Player" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 17
+floor_snap_length = 0.36
+floor_max_angle = 0.8
+script = ExtResource("1")
+change_effect = ExtResource("12")
+burst_effect = ExtResource("16")
+hit_effect = ExtResource("15")
+forms = Array[ExtResource("8")]([ExtResource("2"), ExtResource("9"), ExtResource("10")])
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("shape")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Input" type="Node" parent="."]
+script = ExtResource("5")
+
+[node name="Animator" type="Node" parent="."]
+script = ExtResource("3")
+
+[node name="LedgeDetector" type="Node" parent="."]
+script = ExtResource("4")
+
+[node name="Interactor" type="Node" parent="."]
+script = ExtResource("7")
+
+[node name="Instinct" type="Node" parent="."]
+script = ExtResource("11")
+
+[node name="Affliction" type="Node" parent="."]
+script = ExtResource("17")
+
+[node name="Toolbelt" type="Node" parent="."]
+script = ExtResource("18")
+smoke_effect = ExtResource("19")
+salt_effect = ExtResource("20")
+trap = ExtResource("21")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("13")
+
+[node name="Hittable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+script = ExtResource("14")
+side = &"hunter"
+
+[node name="Shape" type="CollisionShape3D" parent="Hittable"]
+shape = SubResource("target")
+
+[node name="CameraRig" type="Node3D" parent="."]
+script = ExtResource("6")
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig"]
+current = true
+fov = 62.0
+near = 0.08
+far = 260.0
+
+[node name="Sounds" type="Node" parent="."]
+script = ExtResource("snd0")
+
+[node name="Soundscape" type="Node" parent="."]
+script = ExtResource("snd1")

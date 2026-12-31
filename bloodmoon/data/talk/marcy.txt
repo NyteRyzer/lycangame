@@ -1,0 +1,74 @@
+# Marcy Bell, nights on WHCR 88.7.
+[start]
+if case:dead_air=closed -> after
+if met_marcy -> again
+MARCY: If you're here to say you heard her too, take a number. If you're here to say you didn't, get out of my booth.
+? Heard who? -> who
+? Wade Tully sent me -> who
+
+[who]
+MARCY: Nine fourteen, every night. My signal drops, and a girl reads the weather. Perfect diction. High of forty-one, clear, wind from the west.
+MARCY: I looked it up. It was the weather for October 18. 1957.
+do met_marcy case:dead_air=open
+-> ask
+
+[again]
+if case:dead_air=hunt -> hunt
+MARCY: Anything? Please say it's a loose wire.
+-> ask
+
+[ask]
+? Do you have a recording? -> tape {!clue:tape}
+? What's with the clocks? -> clocks {!clue:stopped_clock}
+? Who worked here in 1957? -> then
+? I'll look around -> end
+
+[tape]
+MARCY: Every one of them. Listen to the end.
+> A clear young voice reads the weather. Then, not in the reading voice: Lenny? Are you on the line? I left the light on.
+do clue:tape
+-> ask
+
+[clocks]
+MARCY: I've bought three. They all stop at nine fourteen, and I've stopped buying them.
+do clue:stopped_clock
+-> ask
+
+[then]
+MARCY: This building's from '58. There was a wooden one before, over by the foot of the mast. It burned. They say somebody was in it. The church has the old papers.
+do heard_ledger
+-> ask
+
+[hunt]
+MARCY: So it's a ghost. I have a communications degree.
+? She's waiting for somebody -> somebody
+? What do you want me to do? -> want
+
+[somebody]
+MARCY: Well, there's a Leonard in the front pew at St. Brendan's every day of his life. Leonard Voss. He must be seventy.
+do heard_len
+-> hunt_bye
+
+[want]
+MARCY: I want her to not be cold. Is that an option? Do whatever makes her stop being cold.
+do heard_len
+> She writes a name on a record sleeve. Leonard Voss, St. Brendan's.
+-> hunt_bye
+
+[hunt_bye]
+MARCY: Take the salt off the front step if you need it. My grandmother put it there. I thought it was for ice.
+if marcy_salt -> end
+do marcy_salt item:salt+3
+-> end
+
+[after]
+if marcy_code -> bye
+MARCY: She's gone. You can hear it. The quiet's a different quiet. I cried on the air, and we got calls.
+MARCY: And with her gone I can hear what was under her. It's men, reading numbers. They change the guard on the ridge at ten, two and six, and for half an hour there's nobody at the door.
+do marcy_code knows_patrol item:station_key
+MARCY: One of them left this in my lot in the summer. It opens something. Not my door, I tried.
+-> bye
+
+[bye]
+MARCY: This is WHCR, the voice of the valley. If you're driving tonight, drive toward somebody.
+-> end

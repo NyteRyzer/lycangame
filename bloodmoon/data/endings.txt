@@ -1,0 +1,40 @@
+# What the last screens say. {conditions} in front of a line show it only while they hold.
+
+[page]
+{ending_cured} It took a minute, as he'd said. It hurt you more than it hurt him.
+{ending_cured} You woke on the bank above the mill with the sun on your face. Coffee smelled like coffee. You stood in the road for a while, listening, and heard only what was there.
+{ending_both} You left the needle where it was.
+{ending_both} It's still in you. It is there on the stairs, and in crowds, and every twenty-nine and a half days. You know its name now, which is yours.
+{ending_pack} You put your hand out, and he took it.
+{ending_pack} The lights went out on North Ridge at ten past eleven that night. The fence was open from the inside. Nobody who lived near it slept, and nobody called anyone.
+
+[page]
+{!ending_pack} Elias Mercer went up to North Ridge with a page in his pocket. The county paper printed all of it. The Order has not said that it exists, which is not the same as saying that it doesn't.
+{ending_pack} You run with him now. There are five of you. He still asks if you checked the stove.
+
+[page]
+{joanna_spared ending_cured} Joanna Price moved in with an aunt who has a root cellar. In December a vial came in the mail with no name on it. She went back to the bank in the new year.
+{joanna_spared ending_both} Joanna Price moved in with an aunt who has a root cellar. You go out there every fourth Sunday and sit on the steps, and tell her what's worked.
+{joanna_spared ending_pack} Joanna Price would not come. She closed the cellar door herself, and you heard the bar go down on the inside.
+{joanna_order} Nobody has seen Joanna Price since the night you made the call. There is a file with her name on it. You've looked at the date it ends.
+{joanna_killed} They buried Joanna Price on a Tuesday. Sheriff Haskins paid for the stone, and never told anyone why.
+
+[page]
+{ada_rest_len} WHCR 88.7 hasn't dropped its signal since. Leonard Voss died in his sleep on a Friday in the spring. Marcy read the weather for him herself. High of forty-one. Clear.
+{ada_burned} WHCR 88.7 hasn't dropped its signal since. Marcy says the booth is just a booth now. She keeps the back window open, and couldn't tell you what for.
+{!ada_rest_len !ada_burned} Every night at 9:14 the signal still drops at WHCR 88.7, and a young woman reads the weather for October 18, 1957. The people of Hollow Creek have started to dress for it.
+{carl_home} Carl Pruitt sleeps with the light on. The dog sleeps across the door. Nell has stopped letting rooms.
+{!carl_home shifter_dead} They never found Carl Pruitt. Nell still sets his place, and doesn't look at the pasture.
+{!carl_home !shifter_dead} The Pruitts seem very happy. Everybody says so. He's got the laugh exactly right.
+
+[page]
+{told_dale} Sheriff Haskins took the hunter's name off a list, folded it, and put it in the stove. He drives the creek road himself now, on full moons, slowly.
+{lied_to_dale !told_dale} Sheriff Haskins closed the file on a bear. He measured it again that night, eleven inches across, and wrote down four.
+{humanity>19} In Ashford they say somebody passed through that fall and was kind.
+{humanity<-19} In Ashford they lock their doors at four now, and they don't say why.
+
+[page]
+BLOODMOON
+A stand-in edition. People and beasts are built on Quaternius's free Universal Base Characters and Animation Library, and the town on the Downtown City kit.
+Everything else was made for this game, in Godot.
+Thank you for playing.

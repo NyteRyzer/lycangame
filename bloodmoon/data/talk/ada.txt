@@ -1,0 +1,41 @@
+# Ada Marsh, at the foot of the mast.
+[start]
+if len_ready -> len
+ADA: High of forty-one. Clear. Wind from the west.
+> The grass is white with frost in a circle around her. She looks at where your face is, and a little to the left of it.
+ADA: You aren't Lenny.
+? Lenny couldn't cross. The road was out -> road {heard_friday}
+? I have your letters -> burn {item:letters}
+? It's 2006, Ada -> wrong
+? Back away -> end
+
+[road]
+ADA: He said Friday.
+> For a moment she's nineteen and it's only cold. Then the light behind her goes orange, and she remembers why.
+ADA: Then where is he? Where is he NOW?
+do tell:ada_angry
+-> end
+
+[wrong]
+ADA: No, it's Friday.
+do tell:ada_angry
+-> end
+
+[burn]
+> You could give these to the man they were for. Or you could finish it here.
+? Burn them -> burned
+? Put them away -> end
+
+[burned]
+> They catch all at once, as if they'd been waiting too. She watches them go. She doesn't look angry. She looks like somebody whose ride isn't coming.
+do item:letters-1 item:ashes ada_burned case:dead_air=closed point standing.hollow_creek+4 humanity-2 tell:ada_gone
+-> end
+
+[len]
+> Headlights, going very slowly. He gets out in a coat that was good in 1975, and he leaves the engine running and the lights on.
+LEN: The road was out, Ada. I came as soon as I could.
+ADA: You got old, Lenny.
+LEN: I did. I did, somebody had to.
+> The frost goes out of the grass. When you can see again he is standing by himself, listening, with his head on one side, smiling at something.
+do ada_rest_len case:dead_air=closed point point standing.hollow_creek+10 humanity+8 tell:ada_gone
+-> end

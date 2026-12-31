@@ -1,0 +1,30 @@
+# The payphone in Ashford, once the first case is closed.
+[start]
+if order_called -> dial_tone
+VOICE: Don't hang up. You worked for us for nine years, you can give me a minute.
+VOICE: The Price matter was tidy. The infection isn't. You know the rule, you've read it out to people. It can't be undone.
+? Then what do you want? -> want
+? How do you know about me? -> know
+
+[know]
+VOICE: You were scratched on a road we watch.
+-> want
+
+[want]
+VOICE: Come in to North Ridge. There's a program for people in your position. You'd still be useful.
+? And if I don't? -> refuse
+? Where's North Ridge? -> where
+
+[where]
+VOICE: Across the bridge, up past the radio mast. You'll be met.
+-> refuse
+
+[refuse]
+VOICE: Then our people in the county will treat you as what you are.
+> Under the voice, very faint, somebody else is on the line, breathing. He says: ask them about Elias. Then both of them are gone.
+do order_called case:north_ridge=open heard_north_ridge
+-> end
+
+[dial_tone]
+> A dial tone. Under it, if you hold your breath, nothing.
+-> end

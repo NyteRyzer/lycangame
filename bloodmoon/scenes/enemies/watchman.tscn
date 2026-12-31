@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/enemy.gd" id="1"]
+[ext_resource type="Resource" path="res://data/creatures/watchman.tres" id="2"]
+[ext_resource type="Script" path="res://scripts/combat/health.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/ai/awareness.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/ai/enemy_mind.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/player/character_animator.gd" id="6"]
+[ext_resource type="Script" path="res://scripts/combat/hittable.gd" id="7"]
+[ext_resource type="Script" path="res://scripts/senses/noise_source.gd" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/effects/hit_burst.tscn" id="9"]
+[ext_resource type="Script" path="res://scripts/audio/enemy_sounds.gd" id="snd0"]
+
+[sub_resource type="CylinderShape3D" id="body"]
+resource_local_to_scene = true
+margin = 0.002
+height = 1.8
+radius = 0.3
+
+[node name="Watchman" type="CharacterBody3D"]
+collision_layer = 16
+collision_mask = 19
+floor_snap_length = 0.36
+floor_max_angle = 0.8
+script = ExtResource("1")
+creature = ExtResource("2")
+hit_effect = ExtResource("9")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("body")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Animator" type="Node" parent="."]
+script = ExtResource("6")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("3")
+
+[node name="Awareness" type="Node" parent="."]
+script = ExtResource("4")
+
+[node name="Mind" type="Node" parent="."]
+script = ExtResource("5")
+
+[node name="Hittable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+script = ExtResource("7")
+side = &"foe"
+
+[node name="Shape" type="CollisionShape3D" parent="Hittable"]
+shape = SubResource("body")
+
+[node name="Noise" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("8")
+carries = 24.0
+every = 0.8
+
+[node name="Sounds" type="Node" parent="."]
+script = ExtResource("snd0")

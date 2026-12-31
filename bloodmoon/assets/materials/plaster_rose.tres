@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/materials/textures/concrete_normal.png" id="1_gm1vw"]
+
+[resource]
+resource_name = "plaster_rose"
+albedo_color = Color(0.58, 0.42, 0.4, 1)
+roughness = 0.85
+normal_enabled = true
+normal_scale = 0.35
+normal_texture = ExtResource("1_gm1vw")
+uv1_scale = Vector3(0.4, 0.4, 0.4)
+uv1_triplanar = true

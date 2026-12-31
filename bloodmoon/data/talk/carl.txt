@@ -1,0 +1,48 @@
+# What says it is Carl Pruitt.
+[start]
+if lodger_photographed -> shown
+if met_carl -> again
+CARL: Evening. Carl Pruitt. It's nice to meet a new person.
+> He holds out his hand a moment after he's said it, as if he'd just remembered that part.
+do met_carl
+-> ask
+
+[again]
+CARL: Evening. It's nice to see you again.
+-> ask
+
+[ask]
+? You were at the store on Tuesday -> tuesday {clue:two_places}
+? Your dog's under the porch -> dog
+? You're not Carl Pruitt -> accuse {case:lodger=hunt}
+? Good night -> end
+
+[tuesday]
+CARL: I was here on Tuesday. I was at the store on Tuesday. It's a small town, you can be both.
+-> ask
+
+[dog]
+CARL: She's old. They stop knowing you.
+-> ask
+
+[accuse]
+CARL: That's a strange thing to say to a man in his own yard. You'd want to be sure. You'd want something you could show people.
+> He's right. You need a picture.
+do heard_picture
+-> end
+
+[shown]
+CARL: You took my picture.
+> The voice stays the same all the way through. The face stops bothering to.
+CARL: I was good to her. I was better than he was. I did everything he did.
+? Where is he? -> where
+? You're finished here -> fight
+
+[where]
+CARL: In the hill, where I keep them. I have to look at them now and then, to get it right.
+do heard_cave
+-> fight
+
+[fight]
+do tell:carl_turns
+-> end

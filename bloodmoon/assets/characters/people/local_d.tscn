@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/costume.gd" id="1_ememu"]
+[ext_resource type="PackedScene" path="res://assets/characters/people/woman.glb" id="2_17dfv"]
+
+[node name="LocalD" type="Node3D"]
+script = ExtResource("1_ememu")
+tints = Dictionary[StringName, Color]({
+&"Belt": Color(0.16, 0.11, 0.08, 1),
+&"Boots": Color(0.2, 0.16, 0.14, 1),
+&"Eyebrows": Color(0.7, 0.5, 0.35, 1),
+&"Hem": Color(0.5, 0.2, 0.22, 1),
+&"Jacket": Color(0.5, 0.2, 0.22, 1),
+&"Shirt": Color(1.3, 1.3, 1.25, 1),
+&"Short": Color(0.9, 0.6, 0.36, 1),
+&"Skirt": Color(0.3, 0.3, 0.34, 1)
+})
+wears = Array[StringName]([&"Shirt", &"Jacket", &"Skirt", &"Boots", &"Short", &"Hem", &"Legs"])
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("2_17dfv")]
+transform = Transform3D(0.96, 0, 0, 0, 0.96, 0, 0, 0, 0.96, 0, 0, 0)

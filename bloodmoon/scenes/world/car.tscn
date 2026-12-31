@@ -1,0 +1,98 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/vehicles/car.gd" id="1_r482l"]
+[ext_resource type="PackedScene" path="res://assets/environments/props/car_black.glb" id="2_me5iu"]
+[ext_resource type="PackedScene" path="res://assets/environments/props/wheel.glb" id="3_r2m2p"]
+[ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="4_iaeu1"]
+[ext_resource type="Script" path="res://scripts/audio/car_sounds.gd" id="snd0"]
+[ext_resource type="Script" path="res://scripts/audio/radio.gd" id="snd1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ad3rg"]
+size = Vector3(1.8, 1.05, 4.7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_eiwt3"]
+size = Vector3(1.9, 0.8, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vyoa7"]
+size = Vector3(0.6, 0.6, 0.6)
+
+[node name="Car" type="CharacterBody3D"]
+collision_mask = 17
+wall_min_slide_angle = 0.1
+floor_max_angle = 0.75
+floor_snap_length = 0.5
+script = ExtResource("1_r482l")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Look" type="Node3D" parent="Model" instance=ExtResource("2_me5iu")]
+
+[node name="Wheels" type="Node3D" parent="Model"]
+
+[node name="Wheel" type="Node3D" parent="Model/Wheels" instance=ExtResource("3_r2m2p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.33, -1.42)
+
+[node name="Wheel2" type="Node3D" parent="Model/Wheels" instance=ExtResource("3_r2m2p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.33, 1.42)
+
+[node name="Wheel3" type="Node3D" parent="Model/Wheels" instance=ExtResource("3_r2m2p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.33, -1.42)
+
+[node name="Wheel4" type="Node3D" parent="Model/Wheels" instance=ExtResource("3_r2m2p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.33, 1.42)
+
+[node name="Lights" type="Node3D" parent="Model"]
+
+[node name="Beam" type="SpotLight3D" parent="Model/Lights"]
+transform = Transform3D(-1, 7.619397e-09, -8.709011e-08, 0, 0.9961947, 0.08715574, 8.742278e-08, 0.08715574, -0.9961947, -0.6, 0.68, 2.5)
+light_color = Color(1, 0.92, 0.76, 1)
+light_energy = 9.0
+light_volumetric_fog_energy = 0.7
+spot_range = 46.0
+spot_angle = 30.0
+
+[node name="Beam2" type="SpotLight3D" parent="Model/Lights"]
+transform = Transform3D(-1, 7.619397e-09, -8.709011e-08, 0, 0.9961947, 0.08715574, 8.742278e-08, 0.08715574, -0.9961947, 0.6, 0.68, 2.5)
+light_color = Color(1, 0.92, 0.76, 1)
+light_energy = 9.0
+light_volumetric_fog_energy = 0.7
+shadow_enabled = true
+spot_range = 46.0
+spot_angle = 30.0
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0)
+shape = SubResource("BoxShape3D_ad3rg")
+
+[node name="Interactable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_iaeu1")
+prompt = "Drive"
+reach = 2.9
+needs = 2
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable"]
+shape = SubResource("BoxShape3D_eiwt3")
+
+[node name="WayOut" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_iaeu1")
+prompt = "Get out"
+reach = 3.0
+enabled = false
+needs = 0
+
+[node name="Shape" type="CollisionShape3D" parent="WayOut"]
+shape = SubResource("BoxShape3D_vyoa7")
+
+[node name="Sounds" type="Node" parent="."]
+script = ExtResource("snd0")
+
+[node name="Radio" type="Node" parent="."]
+script = ExtResource("snd1")

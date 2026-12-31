@@ -1,0 +1,79 @@
+[gd_resource type="Resource" script_class="FormConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/forms/form_config.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/characters/hunter/hunter.glb" id="2"]
+[ext_resource type="Script" path="res://scripts/combat/attack_config.gd" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/senses/flashlight.tscn" id="4"]
+[ext_resource type="Texture2D" path="res://assets/ui/form_human.png" id="5"]
+
+[sub_resource type="Resource" id="punch_r"]
+script = ExtResource("3")
+clip = &"Punch_R"
+time = 0.42
+hit_from = 0.17
+hit_until = 0.29
+power = 1.0
+reach = 0.75
+height = 1.25
+width = 0.45
+step = 0.6
+
+[sub_resource type="Resource" id="punch_l"]
+script = ExtResource("3")
+clip = &"Punch_L"
+time = 0.42
+hit_from = 0.17
+hit_until = 0.29
+power = 1.0
+reach = 0.75
+height = 1.25
+width = 0.45
+step = 0.6
+
+[resource]
+script = ExtResource("1")
+display_name = "Human"
+model = ExtResource("2")
+icon = ExtResource("5")
+instinct_drain = -4.0
+clips = Dictionary[StringName, StringName]({
+&"air": &"Jump_Air",
+&"change_in": &"Change_In",
+&"change_out": &"Change_Out",
+&"climb": &"Climb",
+&"fall": &"Fall",
+&"hurt": &"Hurt",
+&"idle": &"Idle",
+&"jump": &"Jump_Start",
+&"land": &"Jump_Land",
+&"phone": &"Phone",
+&"read": &"Read",
+&"slide": &"Slide_Hold",
+&"slide_exit": &"Slide_Exit",
+&"slide_start": &"Slide_Start",
+&"sprint": &"Sprint",
+&"walk": &"Walk"
+})
+attacks = Array[ExtResource("3")]([SubResource("punch_r"), SubResource("punch_l")])
+sense = ExtResource("4")
+strain = Dictionary[StringName, float]({
+&"spine_02": 1.07,
+&"spine_03": 1.13,
+&"neck_01": 1.1,
+&"Head": 0.95,
+&"upperarm_l": 1.1,
+&"upperarm_r": 1.1,
+&"lowerarm_l": 1.1,
+&"lowerarm_r": 1.1,
+&"hand_l": 1.28,
+&"hand_r": 1.28,
+&"foot_l": 1.14,
+&"foot_r": 1.14
+})
+unready = Dictionary[StringName, float]({
+&"hand_l": 1.25,
+&"hand_r": 1.25,
+&"spine_03": 1.08,
+&"foot_l": 1.1,
+&"foot_r": 1.1
+})

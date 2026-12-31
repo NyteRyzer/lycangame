@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/people/resident.gd" id="1_gnl3w"]
+[ext_resource type="PackedScene" path="res://assets/characters/people/local_c.tscn" id="2_o0apy"]
+[ext_resource type="Script" path="res://scripts/ai/costume.gd" id="3_owyjm"]
+[ext_resource type="Texture2D" path="res://assets/characters/people/man_skin_dark.png" id="4_vf4qd"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_b2xpv"]
+height = 1.75
+radius = 0.28
+
+[node name="LocalC" type="CharacterBody3D"]
+collision_layer = 16
+collision_mask = 17
+floor_max_angle = 0.8
+floor_snap_length = 0.36
+script = ExtResource("1_gnl3w")
+town = &"hollow_creek"
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = SubResource("CylinderShape3D_b2xpv")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="LocalC" type="Node3D" parent="Model" instance=ExtResource("2_o0apy")]
+script = ExtResource("3_owyjm")
+tints = Dictionary[StringName, Color]({
+&"Belt": Color(0.16, 0.11, 0.08, 1),
+&"Boots": Color(0.35, 0.3, 0.26, 1),
+&"Buzzed": Color(0.2, 0.17, 0.15, 1),
+&"Eyebrows": Color(0.2, 0.17, 0.15, 1),
+&"Pants": Color(0.42, 0.4, 0.36, 1),
+&"Shirt": Color(0.42, 0.24, 0.2, 1)
+})
+wears = Array[StringName]([&"Shirt", &"Pants", &"Boots", &"Buzzed", &"Belt"])
+skin = ExtResource("4_vf4qd")
+worn = Dictionary[StringName, StringName]({
+&"Cap": &"Head"
+})

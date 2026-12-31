@@ -1,0 +1,114 @@
+[gd_resource type="Resource" script_class="FormConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/forms/form_config.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/characters/wolf/wolf.tscn" id="2"]
+[ext_resource type="Script" path="res://scripts/combat/attack_config.gd" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/senses/scent.tscn" id="4"]
+[ext_resource type="Texture2D" path="res://assets/ui/form_wolf.png" id="5"]
+
+[sub_resource type="Resource" id="bite"]
+script = ExtResource("3")
+clip = &"Bite"
+time = 0.58
+hit_from = 0.22
+hit_until = 0.35
+power = 1.5
+reach = 1.3
+height = 0.95
+width = 0.6
+step = 0.9
+
+[sub_resource type="Resource" id="swipe"]
+script = ExtResource("3")
+clip = &"Swipe"
+time = 0.58
+hit_from = 0.2
+hit_until = 0.33
+power = 1.2
+reach = 1.1
+height = 0.8
+width = 0.8
+step = 0.7
+
+[sub_resource type="Resource" id="pounce"]
+script = ExtResource("3")
+clip = &"Pounce"
+time = 0.7
+hit_from = 0.1
+hit_until = 0.7
+power = 1.8
+reach = 1.1
+height = 0.85
+width = 0.9
+leap = Vector2(16.5, 7.4)
+
+[resource]
+script = ExtResource("1")
+display_name = "Full wolf"
+model = ExtResource("2")
+icon = ExtResource("5")
+hands = 0
+walk_speed = 2.2
+sprint_speed = 11.5
+acceleration = 17.0
+deceleration = 17.0
+turn_speed = 7.0
+step_height = 0.5
+jump_height = 1.7
+air_control = 0.22
+slide_speed = 12.0
+slide_time = 0.4
+slide_cooldown = 0.5
+crawl_speed = 1.7
+climb_max = 1.5
+climb_time = 0.5
+radius = 0.42
+stand_height = 1.45
+slide_height = 0.9
+nose = 1.2
+rump = 0.85
+hand_bone = &"jaw"
+walk_clip_speed = 1.41
+sprint_clip_speed = 9.1
+softness = 0.6
+footing = 4.5
+healing = 0.45
+footfall = 0.7
+instinct_cost = 25.0
+instinct_drain = 1.0
+camera_distance = 4.2
+camera_height = 1.5
+camera_low_height = 0.95
+clips = Dictionary[StringName, StringName]({
+&"air": &"Jump_Air",
+&"change_in": &"Change_In",
+&"change_out": &"Change_Out",
+&"climb": &"Climb",
+&"fall": &"Fall",
+&"hurt": &"Hurt",
+&"idle": &"Idle",
+&"jump": &"Jump_Start",
+&"land": &"Jump_Land",
+&"slide": &"Low",
+&"slide_exit": &"Dart_End",
+&"slide_start": &"Dart_Start",
+&"sprint": &"Sprint",
+&"walk": &"Walk"
+})
+attacks = Array[ExtResource("3")]([SubResource("bite"), SubResource("swipe")])
+running_attack = SubResource("pounce")
+sense = ExtResource("4")
+strain = Dictionary[StringName, float]({
+&"Head": 0.9,
+&"spine_03": 0.92
+})
+unready = Dictionary[StringName, float]({
+&"Head": 0.76,
+&"neck_01": 0.88,
+&"upperarm_l": 0.86,
+&"upperarm_r": 0.86,
+&"hand_l": 0.75,
+&"hand_r": 0.75,
+&"foot_l": 0.8,
+&"foot_r": 0.8
+})

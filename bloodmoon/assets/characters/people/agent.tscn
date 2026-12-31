@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/costume.gd" id="1_ifsr1"]
+[ext_resource type="PackedScene" path="res://assets/characters/people/man.glb" id="2_hfpfg"]
+[ext_resource type="PackedScene" path="res://assets/environments/props/cap.glb" id="3_vksdc"]
+[ext_resource type="PackedScene" path="res://assets/environments/props/shotgun.glb" id="4_pbn4u"]
+
+[node name="Agent" type="Node3D"]
+script = ExtResource("1_ifsr1")
+tints = Dictionary[StringName, Color]({
+&"Belt": Color(0.16, 0.11, 0.08, 1),
+&"Boots": Color(0.12, 0.11, 0.11, 1),
+&"Buzzed": Color(0.5, 0.38, 0.28, 1),
+&"Eyebrows": Color(0.4, 0.3, 0.22, 1),
+&"Hem": Color(0.12, 0.13, 0.15, 1),
+&"Jacket": Color(0.12, 0.13, 0.15, 1),
+&"Pants": Color(0.13, 0.13, 0.15, 1),
+&"Shirt": Color(0.2, 0.2, 0.22, 1)
+})
+wears = Array[StringName]([&"Shirt", &"Jacket", &"Pants", &"Boots", &"Buzzed", &"Hem"])
+worn = Dictionary[StringName, StringName]({
+&"Cap": &"Head",
+&"Shotgun": &"hand_r"
+})
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("2_hfpfg")]
+
+[node name="Cap" type="Node3D" parent="." instance=ExtResource("3_vksdc")]
+transform = Transform3D(1, 0, 0, 0, 0.99680173, 0.07991469, 0, -0.07991469, 0.99680173, 0, 0.112, 0.022)
+
+[node name="Shotgun" type="Node3D" parent="." instance=ExtResource("4_pbn4u")]
+transform = Transform3D(0.30304578, 0.81444263, -0.49481994, 0.5050763, 0.30304587, 0.8081223, 0.80812204, -0.49481988, -0.31951872, -0.04205978, 0.06869042, -0.027159095)

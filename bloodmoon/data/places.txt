@@ -1,0 +1,82 @@
+# The journal's map. `at` is across and down, on a sheet of 100 by 62.
+
+[road ashford_road]
+line: 14 47 22 46 33 45 46 41 58 38
+
+[road county_road]
+when: bridge_open
+line: 58 38 66 35 73 30 72 21 64 15 53 13 43 16 40 25 46 41
+
+[road yard_track]
+line: 14 47 9 41 8 34
+
+[road mast_track]
+when: bridge_open
+line: 72 21 81 16
+
+[water creek]
+line: 0 27 8 29 18 30 30 35 40 36 49 33 56 34 66 41 78 46 100 47
+
+[ridge north]
+line: 30 9 40 6 52 5 66 7 78 5 90 9
+
+[place ashford]
+title: Ashford
+map: ashford_block
+at: 22 46
+Two thousand people, one stoplight. The sheriff, the diner, the hotel.
+
+[place blackwood]
+title: Blackwood yard
+map: blackwood_yard
+at: 8 34
+A logging yard and a mill that never quite closed.
+
+[place hollow_creek]
+title: Hollow Creek
+map: county
+when: bridge_open
+at: 73 30
+A church, a store and more empty houses than full ones.
+
+[place whcr]
+title: WHCR 88.7
+map: radio_booth
+when: bridge_open
+at: 82 16
+The voice of the valley, and lately of somebody else.
+
+[place farm]
+title: Pruitt farm
+map: farmhouse
+when: heard_lodger|met_nell|clue:two_places
+at: 84 40
+Eggs, and rooms to let.
+
+[place cabin]
+title: Tully's cabin
+map: cabin
+when: bridge_open
+at: 48 25
+In the trees, west of the creek road. He'll hear a car before he sees it.
+
+[place station]
+title: North Ridge
+map: station
+when: heard_north_ridge bridge_open
+at: 53 9
+Weather station. No weather.
+
+[place cave]
+title: The cave
+map: cave
+when: heard_cave
+at: 90 26
+North of the Pruitts' pasture.
+
+[place tunnels]
+title: Flume tunnels
+map: flume_tunnels
+when: heard_plan
+at: 10 40
+Under the mill. The bars on the ravine side are rusted through.

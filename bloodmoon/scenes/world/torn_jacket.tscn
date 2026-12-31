@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/environments/props/torn_jacket.glb" id="1_ocxew"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_vgy5v"]
+height = 1.35
+radius = 0.08
+
+[node name="TornJacket" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("1_ocxew")]
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.67, 0)
+shape = SubResource("CylinderShape3D_vgy5v")

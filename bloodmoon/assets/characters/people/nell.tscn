@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/costume.gd" id="1_cr7ki"]
+[ext_resource type="PackedScene" path="res://assets/characters/people/woman.glb" id="2_kl3eq"]
+
+[node name="Nell" type="Node3D"]
+script = ExtResource("1_cr7ki")
+tints = Dictionary[StringName, Color]({
+&"Apron": Color(1.05, 0.98, 0.8, 1),
+&"Belt": Color(0.16, 0.11, 0.08, 1),
+&"Boots": Color(0.4, 0.28, 0.2, 1),
+&"Eyebrows": Color(0.7, 0.45, 0.3, 1),
+&"Long": Color(0.8, 0.5, 0.3, 1),
+&"Pants": Color(0.26, 0.34, 0.48, 1),
+&"Shirt": Color(0.75, 0.32, 0.24, 1)
+})
+wears = Array[StringName]([&"Shirt", &"Pants", &"Apron", &"Boots", &"Long"])
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("2_kl3eq")]
+transform = Transform3D(0.99, 0, 0, 0, 0.99, 0, 0, 0, 0.99, 0, 0, 0)

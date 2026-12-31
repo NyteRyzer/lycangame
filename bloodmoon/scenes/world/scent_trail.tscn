@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/senses/scent_trail.gd" id="1_kxlrg"]
+[ext_resource type="Shader" path="res://assets/environments/effects/scent.gdshader" id="2_y65h6"]
+
+[sub_resource type="Curve3D" id="Curve3D_ru2sf"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0.7, 0, 0, 0, 0, 0, 0, 0, 0, 0.7, -4),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2c4ee"]
+render_priority = 80
+shader = ExtResource("2_y65h6")
+shader_parameter/energy = null
+shader_parameter/pulse_speed = null
+shader_parameter/pulse_gap = null
+shader_parameter/carries = null
+
+[node name="ScentTrail" type="Path3D"]
+curve = SubResource("Curve3D_ru2sf")
+script = ExtResource("1_kxlrg")
+material = SubResource("ShaderMaterial_2c4ee")

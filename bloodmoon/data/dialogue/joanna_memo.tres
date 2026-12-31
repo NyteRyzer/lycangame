@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="Conversation" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/interaction/conversation.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/interaction/spoken_line.gd" id="2"]
+
+[sub_resource type="Resource" id="line_1"]
+script = ExtResource("2")
+speaker = ""
+text = "A black flip phone, one bar of battery, buzzing itself across the desk."
+
+[sub_resource type="Resource" id="line_2"]
+script = ExtResource("2")
+speaker = ""
+text = "One saved memo. October 6, 11:52 p.m."
+
+[sub_resource type="Resource" id="line_3"]
+script = ExtResource("2")
+speaker = "JOANNA"
+text = "It isn't hunting me. I keep thinking it is, and then it just stands there, at the edge of the light."
+
+[sub_resource type="Resource" id="line_4"]
+script = ExtResource("2")
+speaker = "JOANNA"
+text = "It's waiting for me to finish."
+
+[sub_resource type="Resource" id="line_5"]
+script = ExtResource("2")
+speaker = ""
+text = "Boards creak. For a long time she only breathes."
+
+[sub_resource type="Resource" id="line_6"]
+script = ExtResource("2")
+speaker = "JOANNA"
+text = "If somebody finds this, don't look for what did it. Look for me. I'm the one you should be careful of."
+
+[sub_resource type="Resource" id="line_7"]
+script = ExtResource("2")
+speaker = ""
+text = "The memo ends. The phone has stopped buzzing."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("line_1"), SubResource("line_2"), SubResource("line_3"), SubResource("line_4"), SubResource("line_5"), SubResource("line_6"), SubResource("line_7")])

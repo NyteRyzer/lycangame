@@ -1,0 +1,104 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/one_shot.gd" id="1_u6mxp"]
+
+[sub_resource type="Gradient" id="puff_fade"]
+offsets = PackedFloat32Array(0, 0.08, 1)
+colors = PackedColorArray(0.5, 0.47, 0.44, 0, 0.5, 0.47, 0.44, 0.34, 0.35, 0.33, 0.32, 0)
+
+[sub_resource type="GradientTexture1D" id="puff_ramp"]
+gradient = SubResource("puff_fade")
+
+[sub_resource type="ParticleProcessMaterial" id="puff_motion"]
+emission_shape = 1
+emission_sphere_radius = 0.12
+angle_min = -180.0
+angle_max = 180.0
+spread = 180.0
+initial_velocity_min = 0.4
+initial_velocity_max = 1.6
+gravity = Vector3(0, -0.4, 0)
+damping_min = 2.0
+damping_max = 3.0
+scale_min = 0.6
+scale_max = 1.3
+color_ramp = SubResource("puff_ramp")
+
+[sub_resource type="Gradient" id="soft"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 0.8, 1, 1, 1, 0.3, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="soft_round"]
+gradient = SubResource("soft")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StandardMaterial3D" id="puff_look"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = SubResource("soft_round")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="puff"]
+material = SubResource("puff_look")
+size = Vector2(0.4, 0.4)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_tmmjm"]
+angle_min = -180.0
+angle_max = 180.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.6
+scale_max = 1.2
+
+[sub_resource type="Gradient" id="Gradient_b1ei3"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_s7lon"]
+gradient = SubResource("Gradient_b1ei3")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h5xxu"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+albedo_color = Color(1, 0.72, 0.35, 1)
+albedo_texture = SubResource("GradientTexture2D_s7lon")
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_0brk0"]
+material = SubResource("StandardMaterial3D_h5xxu")
+size = Vector2(0.7, 0.7)
+
+[node name="MuzzleFlash" type="Node3D"]
+script = ExtResource("1_u6mxp")
+
+[node name="Smoke" type="GPUParticles3D" parent="."]
+cast_shadow = 0
+emitting = false
+amount = 9
+lifetime = 0.55
+one_shot = true
+explosiveness = 1.0
+visibility_aabb = AABB(-2, -2, -2, 4, 4, 4)
+process_material = SubResource("puff_motion")
+draw_pass_1 = SubResource("puff")
+
+[node name="Flash" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 5
+lifetime = 0.09
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_tmmjm")
+draw_pass_1 = SubResource("QuadMesh_0brk0")

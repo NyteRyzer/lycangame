@@ -1,0 +1,47 @@
+# Builds BLOODMOON for Windows and starts it on a Windows machine, from the menu into the first
+# map, and reports what it looked like and whether it crashed. There is no graphics card there,
+# so it is slow. What counts is that it opens and stays open.
+name: BLOODMOON on Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: ["bloodmoon"]
+    paths: [".github/workflows/bloodmoon-windows.yml", "bloodmoon/export_presets.cfg", "bloodmoon/project.godot", "bloodmoon/tests/soak/on_windows.ps1"]
+permissions:
+  contents: read
+concurrency:
+  group: bloodmoon-windows-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  play:
+    name: windows
+    runs-on: windows-latest
+    timeout-minutes: 40
+    env:
+      GODOT_VERSION: 4.5-stable
+      TEMPLATES: 4.5.stable
+    defaults:
+      run:
+        shell: bash
+        working-directory: bloodmoon
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get Godot
+        run: |
+          base=https://github.com/godotengine/godot/releases/download/$GODOT_VERSION/Godot_v$GODOT_VERSION
+          mkdir -p "$RUNNER_TEMP/g" "$RUNNER_TEMP/out" && cd "$RUNNER_TEMP/g"
+          curl -fsSL -o e.zip "${base}_win64.exe.zip" & curl -fsSL -o t.zip "${base}_export_templates.tpz" & wait
+          7z x -y e.zip > /dev/null && 7z x -y t.zip templates/windows_release_x86_64.exe templates/windows_release_x86_64_console.exe templates/version.txt > /dev/null
+          to="$APPDATA/Godot/export_templates/$TEMPLATES"; mkdir -p "$to" && mv templates/* "$to/"
+          echo "GODOT=$RUNNER_TEMP/g/Godot_v${GODOT_VERSION}_win64_console.exe" >> "$GITHUB_ENV"
+      - name: Import
+        run: for i in 1 2 3; do "$GODOT" --headless --path . --import > "$RUNNER_TEMP/out/import.log" 2>&1 && break; echo "import stopped, trying again"; done
+      - name: Build
+        run: |
+          "$GODOT" --headless --path . --export-release Windows "$RUNNER_TEMP/out/BLOODMOON.exe" > "$RUNNER_TEMP/out/export.log" 2>&1
+          grep -E "ERROR|WARNING" "$RUNNER_TEMP/out/export.log" | sort | uniq -c | sort -rn | head -12 || true
+          ls -l "$RUNNER_TEMP/out/BLOODMOON.exe"
+      - name: Play
+        shell: pwsh
+        timeout-minutes: 25
+        run: ./tests/soak/on_windows.ps1 "$env:RUNNER_TEMP/out/BLOODMOON.exe" "$env:RUNNER_TEMP/out"

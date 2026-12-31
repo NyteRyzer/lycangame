@@ -1,0 +1,98 @@
+# What each map sounds like. The heading is the map's top node.
+#
+# ground: what feet land on where nothing says otherwise: stone, wood, earth, gravel, water
+# room: how big the echo is, and how much of it there is, both 0 to 1
+# always, night, day, rain: what goes on all the time or only then, and how loud in decibels
+# far: heard once in a while at night, from a long way off
+# music: what plays when nobody is after the hunter, and music_when, if not always
+
+[map AshfordBlock]
+ground: stone
+room: 0.35 0.06
+always: wind -17, neon -34
+night: crickets -36
+rain: rain -11
+far: howl_far
+music: music_night
+music_when: night
+
+[map BlackwoodYard]
+ground: earth
+room: 0.45 0.05
+always: forest -13
+night: crickets -28
+rain: rain -11
+far: howl_far
+music: music_night
+
+[map County]
+ground: earth
+room: 0.4 0.035
+always: forest -15
+night: crickets -25
+rain: rain -10
+far: howl_far
+music: music_night
+music_when: night
+
+[map HotelRoom]
+ground: wood
+room: 0.25 0.09
+always: indoors -20
+rain: rain -27
+
+[map RadioBooth]
+ground: wood
+room: 0.15 0.06
+always: machines -30, indoors -26
+rain: rain -29
+
+[map Church]
+ground: wood
+room: 0.85 0.24
+always: indoors -28, wind -27
+rain: rain -24
+music: music_night
+
+[map Store]
+ground: wood
+room: 0.3 0.08
+always: machines -27, clock -26
+rain: rain -27
+
+[map Farmhouse]
+ground: wood
+room: 0.25 0.09
+always: indoors -27, clock -24, fire -26
+rain: rain -26
+
+[map Barn]
+ground: earth
+room: 0.55 0.13
+always: wind -19
+rain: rain -16
+music: drone
+
+[map Cabin]
+ground: wood
+room: 0.2 0.07
+always: fire -19, wind -29
+rain: rain -23
+
+[map Cave]
+ground: gravel
+room: 0.9 0.28
+always: drips -14
+music: drone
+
+[map Station]
+ground: stone
+room: 0.5 0.13
+always: machines -21
+music: drone
+
+[map FlumeTunnels]
+ground: water
+room: 0.95 0.3
+always: drips -11, creek -27
+music: drone

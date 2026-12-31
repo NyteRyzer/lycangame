@@ -1,0 +1,75 @@
+[gd_resource type="Resource" script_class="CreatureConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/creature_config.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/forms/form_config.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/combat/attack_config.gd" id="3"]
+[ext_resource type="PackedScene" path="res://assets/characters/watchman/watchman.tscn" id="4"]
+
+[sub_resource type="Resource" id="chop"]
+script = ExtResource("3")
+clip = &"Chop"
+time = 1.25
+hit_from = 0.5
+hit_until = 0.68
+power = 2.2
+weight = 1.0
+reach = 1.15
+height = 1.1
+width = 0.5
+step = 0.9
+
+[sub_resource type="Resource" id="lunge"]
+script = ExtResource("3")
+clip = &"Axe_Leap"
+time = 1.35
+hit_from = 0.52
+hit_until = 0.74
+power = 2.6
+weight = 1.0
+reach = 1.2
+height = 1.0
+width = 0.6
+step = 1.9
+
+[sub_resource type="Resource" id="body"]
+script = ExtResource("2")
+display_name = "Watchman"
+model = ExtResource("4")
+walk_speed = 1.5
+sprint_speed = 4.7
+acceleration = 11.0
+deceleration = 14.0
+turn_speed = 6.5
+softness = 1.0
+footing = 2.6
+healing = 0.0
+walk_clip_speed = 1.6
+sprint_clip_speed = 3.9
+clips = Dictionary[StringName, StringName]({
+&"fall": &"Fall",
+&"hurt": &"Hurt",
+&"idle": &"Idle",
+&"land": &"Jump_Land",
+&"sprint": &"Sprint",
+&"walk": &"Walk"
+})
+attacks = Array[ExtResource("3")]([SubResource("chop"), SubResource("lunge")])
+
+[resource]
+script = ExtResource("1")
+display_name = "Watchman"
+body = SubResource("body")
+health = 7.0
+sight = 17.0
+sight_angle = 62.0
+notice_time = 1.3
+rest = Vector2(1.0, 1.9)
+combo = 1
+fears_beasts = true
+runs_below = 0.45
+words = Dictionary[StringName, String]({
+&"curious": "Somebody there?",
+&"fleeing": "Get away from me!",
+&"hunting": "You! Get off this land!",
+&"searching": "I know you're out here."
+})

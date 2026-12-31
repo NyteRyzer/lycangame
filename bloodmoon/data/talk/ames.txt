@@ -1,0 +1,27 @@
+# Mr. Ames, the lodger. One of the Order's, and not good at hiding it.
+[start]
+if met_ames -> again
+AMES: Surveyor. I survey. Is there something I can help you with?
+> There isn't a tripod in the room, or any mud on him.
+do met_ames
+-> ask
+
+[again]
+AMES: I'm really very busy with the surveying.
+-> ask
+
+[ask]
+? You lost a man out here -> lost {heard_lodger}
+? What does the Order want with a farm? -> order {heard_north_ridge}
+? Good night -> end
+
+[lost]
+AMES: I don't know what you mean. In September. He was thirty-one. I don't know what you mean.
+do heard_cave
+AMES: He'd marked a cave on his map, north of the pasture. I didn't go in. I wrote down that I did.
+-> ask
+
+[order]
+AMES: I'd lower my voice. I would also, if I were you, not be on the ridge at ten, two or six, because that is when they change over, and I would hate for you to know that.
+do knows_patrol
+-> ask

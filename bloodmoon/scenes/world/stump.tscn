@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/environments/props/stump.glb" id="1_munov"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_cd2i6"]
+height = 0.46
+radius = 0.35
+
+[node name="Stump" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("1_munov")]
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 0)
+shape = SubResource("CylinderShape3D_cd2i6")

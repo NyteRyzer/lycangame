@@ -1,0 +1,96 @@
+# WHCR 88.7, as heard in the car. After every song one piece whose `when` holds is read out,
+# one that hasn't been heard yet if there is any.
+#
+# voice: high, low, or dead for somebody who shouldn't be on the air
+# only: number of times it can be heard at all
+
+[talk station_night]
+when: night
+voice: high
+You're with Marcy Bell on WHCR, 88.7, Hollow Creek. It's late. You should be asleep, or you're driving.
+If you're driving: the bridge is one lane, the deer have no lanes, and nobody has ever hit a deer they were looking at.
+
+[talk station_day]
+when: !night
+voice: low
+WHCR, 88.7, the voice of the county since 1958. I'm Hank Dolan. Marcy's gone home to bed, so you get me, and you get the good records.
+
+[talk weather]
+voice: high
+Weather. Colder than yesterday, wetter than you'd like. Fog in the low places after dark. Full moon on Sunday.
+
+[talk clocks]
+when: !case:dead_air=closed night
+voice: high
+It's coming up on nine o'clock, or it's past it. I've stopped trusting the clocks in here. I'll play something long.
+
+[talk nine_fourteen]
+when: !case:dead_air=closed night
+voice: dead
+only: 2
+The music goes under. A girl with perfect diction reads the weather. High of forty-one. Clear. Wind from the west.
+Lenny? Are you on the line? I left the light on.
+And we're back. I don't know. I don't know, folks. I'm going to play a record.
+
+[talk ada_rests]
+when: ada_rest_len
+voice: high
+Nine fourteen came and went last night, and we were on the air for all of it. I left the light on by the mast anyway. This next one's for Leonard.
+
+[talk ada_burned]
+when: ada_burned
+voice: high
+Nine fourteen came and went last night, and we were on the air for all of it. It's very quiet. I thought I'd like that more.
+
+[talk bridge]
+when: bridge_open
+voice: low
+Sheriff Haskins has the barricades down at the Ashford end, so the county road is open both ways again. He wouldn't say why. He sounded like a man who hadn't been asked to.
+
+[talk joanna_home]
+when: joanna_spared
+voice: high
+Someone called from a payphone to say Joanna Price is alive. They hung up before I could put them on. I'm reading it out because I'd want to hear it.
+
+[talk joanna_gone]
+when: joanna_killed|joanna_order
+voice: high
+There's a service for Joanna Price at the Ashford chapel on Tuesday. Friends and family, and anyone who looked.
+
+[talk pruitt_tom]
+when: case:lodger=open
+voice: low
+On the line is a caller from out by the Pruitt place, who says he waved to Carl on the road, and then drove a mile and waved to Carl in the yard. Sir, how fast were you going?
+
+[talk pruitt_home]
+when: carl_home
+voice: low
+Carl Pruitt is at County General with cuts and a fever, and Nell says he can have visitors, one at a time, if the dog likes you.
+
+[talk order]
+when: case:north_ridge=open
+voice: low
+A few of you have called about the lights up on North Ridge. The county says it's a weather station. I called the weather service, and they say it's a county building.
+
+[talk wolves]
+when: night
+voice: high
+Caller, you're on the air. ...No, ma'am, there are no wolves in this county. ...No, ma'am, I can hear it too.
+
+[talk advert_kessler]
+voice: low
+Kessler's Hardware, Main Street, Ashford. Chain, rope, lamp oil and locks. If you have to ask what it's for, we won't.
+
+[talk advert_diner]
+voice: low
+Ruby's Diner in Ashford has pie until it runs out. It's cherry. It has never run out.
+
+[talk swap_shop]
+when: !night
+voice: low
+Swap Shop. Tom Pruitt has a hay rake, runs, rusty. Mabel at the store has eleven stopped clocks from an estate, make an offer, and she'd like them out of the building.
+
+[talk full_moon]
+when: full_moon
+voice: high
+That's the moon coming up over the mill. I've had four calls and none of them would say what they were calling about. Lock your doors. Stay with me.

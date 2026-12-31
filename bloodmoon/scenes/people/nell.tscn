@@ -1,0 +1,60 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/people/resident.gd" id="1_5db40"]
+[ext_resource type="PackedScene" path="res://assets/characters/people/nell.tscn" id="2_qke1l"]
+[ext_resource type="Script" path="res://scripts/ai/costume.gd" id="3_e6yrt"]
+[ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="4_x7jog"]
+[ext_resource type="Script" path="res://scripts/interaction/talker.gd" id="5_qrefv"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_pv0fq"]
+height = 1.75
+radius = 0.28
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gpjof"]
+size = Vector3(0.7, 1.4, 0.7)
+
+[node name="Nell" type="CharacterBody3D"]
+collision_layer = 16
+collision_mask = 17
+floor_max_angle = 0.8
+floor_snap_length = 0.36
+script = ExtResource("1_5db40")
+full_name = "Nell Pruitt"
+town = &"hollow_creek"
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = SubResource("CylinderShape3D_pv0fq")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Nell" type="Node3D" parent="Model" instance=ExtResource("2_qke1l")]
+script = ExtResource("3_e6yrt")
+tints = Dictionary[StringName, Color]({
+&"Apron": Color(1.05, 0.98, 0.8, 1),
+&"Belt": Color(0.16, 0.11, 0.08, 1),
+&"Boots": Color(0.4, 0.28, 0.2, 1),
+&"Eyebrows": Color(0.7, 0.45, 0.3, 1),
+&"Long": Color(0.8, 0.5, 0.3, 1),
+&"Pants": Color(0.26, 0.34, 0.48, 1),
+&"Shirt": Color(0.75, 0.32, 0.24, 1)
+})
+wears = Array[StringName]([&"Shirt", &"Pants", &"Apron", &"Boots", &"Long"])
+
+[node name="Interactable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_x7jog")
+prompt = "Talk to Nell Pruitt"
+reach = 2.0
+needs = 2
+refused = "not like this"
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable"]
+shape = SubResource("BoxShape3D_gpjof")
+
+[node name="Talker" type="Node" parent="."]
+script = ExtResource("5_qrefv")
+talk = "nell"

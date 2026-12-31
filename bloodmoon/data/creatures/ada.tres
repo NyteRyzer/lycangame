@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="CreatureConfig" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_config.gd" id="1_meeya"]
+[ext_resource type="PackedScene" path="res://assets/characters/people/ada_ghost.tscn" id="2_0oxw1"]
+[ext_resource type="Script" path="res://scripts/forms/form_config.gd" id="3_l3dui"]
+[ext_resource type="Script" path="res://scripts/ai/creature_config.gd" id="4_qo6nw"]
+
+[sub_resource type="Resource" id="Resource_jy1c5"]
+script = ExtResource("1_meeya")
+clip = &"Scratch"
+time = 1.3
+hit_from = 0.5
+hit_until = 0.75
+power = 2.4
+weight = 0.9
+reach = 1.2
+height = 1.1
+step = 0.8
+
+[sub_resource type="Resource" id="Resource_n1qth"]
+script = ExtResource("3_l3dui")
+display_name = "Ada Marsh"
+model = ExtResource("2_0oxw1")
+walk_speed = 1.3
+sprint_speed = 3.6
+acceleration = 11.0
+deceleration = 14.0
+turn_speed = 6.5
+clips = Dictionary[StringName, StringName]({
+&"fall": &"Fall",
+&"hurt": &"Hurt",
+&"idle": &"Idle",
+&"land": &"Jump_Land",
+&"sprint": &"Walk",
+&"walk": &"Walk"
+})
+sprint_clip_speed = 2.4
+attacks = Array[ExtResource("1_meeya")]([SubResource("Resource_jy1c5")])
+footing = 50.0
+healing = 0.0
+
+[resource]
+script = ExtResource("4_qo6nw")
+throat = &"ghost"
+display_name = "Ada Marsh"
+body = SubResource("Resource_n1qth")
+health = 11.0
+takes = Dictionary[StringName, float]({
+&"": 0.0,
+&"iron": 2.6,
+&"lead": 0.0,
+&"salt": 1.0,
+&"silver": 0.0
+})
+fades = true
+sight = 26.0
+sight_angle = 180.0
+notice_time = 0.3
+rest = Vector2(0.8, 1.6)
+blinks_every = 3.4
+words = Dictionary[StringName, String]({
+&"hunting": "Where IS he?",
+&"searching": "Lenny? Are you on the line?"
+})

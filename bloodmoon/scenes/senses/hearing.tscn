@@ -1,0 +1,28 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/senses/hearing.gd" id="1_ll3mo"]
+[ext_resource type="PackedScene" path="res://scenes/senses/ripple.tscn" id="2_8h377"]
+[ext_resource type="Shader" path="res://assets/environments/effects/sense_veil.gdshader" id="3_mepiq"]
+[ext_resource type="Script" path="res://scripts/senses/sense_veil.gd" id="4_88mef"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8en7s"]
+render_priority = 60
+shader = ExtResource("3_mepiq")
+shader_parameter/tint = Color(0.03, 0.045, 0.075, 1)
+shader_parameter/middle = null
+shader_parameter/edge = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_nas7x"]
+material = SubResource("ShaderMaterial_8en7s")
+
+[node name="Hearing" type="Node3D"]
+script = ExtResource("1_ll3mo")
+ripple = ExtResource("2_8h377")
+label = "Listen"
+
+[node name="Veil" type="MeshInstance3D" parent="."]
+visible = false
+cast_shadow = 0
+extra_cull_margin = 16384.0
+mesh = SubResource("QuadMesh_nas7x")
+script = ExtResource("4_88mef")

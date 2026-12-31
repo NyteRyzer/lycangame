@@ -1,0 +1,43 @@
+# The computer in the hotel room. 56K.
+[start]
+> The modem takes its time. The library's page loads from the top down.
+-> ask
+
+[ask]
+? Search: silver -> silver {!lore:silver}
+? Search: wolfsbane -> wolfsbane {!lore:wolfsbane}
+? Search: full moons, 2006 -> moons
+? Search: WHCR fire 1957 -> fire {case:dead_air=open|case:dead_air=hunt !clue:ledger_1957}
+? Search: seen in two places -> twice {case:lodger=open|case:lodger=hunt !lore:lens}
+? Search: Order of North Ridge -> order {heard_north_ridge}
+? Turn it off -> end
+
+[silver]
+> A page somebody made in 1998, white text on black, a spinning cross. Most of it is wrong. The part about silver isn't.
+> Silver stops them healing. Three rounds of it can be cast from a spoon and a camp stove.
+do lore:silver ready_for_joanna
+-> ask
+
+[wolfsbane]
+> A county extension leaflet: Monkshood, wolfsbane. Do not plant near livestock. Grows wild along Hollow Creek and the mill flume.
+> Under it, a scan of something much older: burned beneath the beast's nose, it makes the beast a man, for so long as an Our Father takes to say ten times.
+do lore:wolfsbane ready_for_joanna
+-> ask
+
+[moons]
+> August 9. September 7. October 6. November 5. That's Sunday.
+-> ask
+
+[fire]
+> The Ashford Ledger's archive stops at 1960 and starts again at 1984. For anything older it says to ask at St. Brendan's in Hollow Creek, where the bound copies went after the flood.
+do heard_ledger
+-> ask
+
+[twice]
+> A message board. Somebody's uncle was at a wedding and a funeral on the same afternoon. The only reply that matters: take its picture. The lens won't lie for it. Look at the eyes.
+do lore:lens
+-> ask
+
+[order]
+> No results. Then the page goes white, the modem drops, and it won't dial again for a minute.
+-> ask

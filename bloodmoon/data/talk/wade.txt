@@ -1,0 +1,88 @@
+# Wade Tully, who hunts alone, at his cabin in the forest.
+[start]
+if case:north_ridge=closed -> after
+if has_files met_wade -> plan
+if met_wade -> again
+WADE: That's far enough. I've got two barrels of rock salt and one of silver, and I'll let you guess which one's looking at you.
+? I'm not with the Order -> not_order
+? You can see what I am -> see
+
+[not_order]
+WADE: I know you're not. They drive better.
+-> see
+
+[see]
+WADE: Scratched, not born. A week, maybe two. And you walked up my steps on two feet and knocked. Huh.
+WADE: Wade Tully. I did six years for them before I read something I shouldn't have. Come in out of the light.
+do met_wade case:north_ridge=open
+-> ask
+
+[again]
+WADE: Still on two feet. Good.
+-> ask
+
+[ask]
+? What did you read? -> read
+? Who's Elias? -> elias {order_called}
+? How do I get into North Ridge? -> way {!has_files}
+? I've been inside North Ridge -> plan {has_files}
+? Got anything to trade? -> trade {!wade_gift}
+? Later -> end
+
+[read]
+WADE: One page. It said "reversal", and a number. Six of six. Then a fellow came in and I put it back and I've been out here since.
+WADE: They tell you there's no cure. I think there is one, and I think they've got it written down in a drawer on that ridge.
+do heard_cure
+-> ask
+
+[elias]
+WADE: Elias Mercer? He was the best they had. Killed two years back, I heard. You knew him?
+> He was your partner for five years. You carried the box. They told you not to open it.
+-> ask
+
+[way]
+WADE: Steel door, card lock, a patrol that walks the fence.
+WADE: Three ways. You get a card off one of theirs. You get their frequency and go when they're looking elsewhere. Or you do it the ugly way, with the arms you've got.
+WADE: One of theirs went missing around the Pruitt farm last month. And Marcy at the radio station's been picking up things on her mast she can't explain. If I were asking around, I'd ask there.
+do heard_lodger heard_dead_air
+-> ask
+
+[trade]
+WADE: Take this. Medicine for people like us, the kind they don't give you a leaflet with. Wolfsbane and a vial, that's all it is. You can make your own.
+do wade_gift item:suppressant item:vial+2 lore:suppressant item:salt+2 item:wolfsbane_flower+2
+-> ask
+
+[plan]
+if heard_plan -> ready
+WADE: You found it. Go on, then. Read it to me.
+> You read it to him. He sits down on the step.
+WADE: Six years. I put down eleven people. I told every one of them it couldn't be undone.
+> He doesn't say anything for a while, and you let him not say it.
+WADE: Blood of the one that scratched you. Alive, and under a full moon. That's Mercer, and that's Sunday.
+WADE: The flume tunnels come out under the Blackwood mill. The bars on the ravine side are rusted through.
+WADE: You're going to have to beat him without killing him. Then you're going to have to decide.
+> He's looking at your hands. So you look. The nails haven't gone back since the ridge, and you hadn't noticed.
+WADE: How long have they been doing that? No. Don't tell me. Just be there on Sunday.
+do heard_plan infection=3 item:wolfsbane item:trap item:silver+2 item:bandage
+-> ready
+
+[ready]
+if full_moon -> tonight
+WADE: Rest. You can sleep here if you like, I don't use the bed. The moon's full on the fifth, and again in a month if you're late. It isn't going anywhere, and neither is he.
+-> ask_plan
+
+[tonight]
+WADE: It's up. You feel that? So does he.
+-> ask_plan
+
+[ask_plan]
+? What would you do? -> would
+? I'm ready -> end
+
+[would]
+WADE: I'd take the cure and buy a boat. But nobody ever scratched me. I don't get to say.
+-> end
+
+[after]
+WADE: Heard it went quiet under the mill. Sit down. You don't have to tell me.
+-> end

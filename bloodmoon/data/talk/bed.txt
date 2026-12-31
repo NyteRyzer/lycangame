@@ -1,0 +1,48 @@
+# Any bed.
+[start]
+if hunted_now -> no
+> It has springs in it, and most of them work.
+? Sleep until morning -> morning
+? Sleep until evening -> evening
+? Sleep until the full moon -> moon {has_files !full_moon}
+? Stay up -> end
+
+[morning]
+do sleep:7.5
+-> dream
+
+[evening]
+do sleep:20
+-> dream
+
+[moon]
+do sleep:full_moon
+-> dream
+
+[no]
+> Not with that so close.
+
+# One dream for each stage of the infection, the first time there is any sleep in it.
+[dream]
+if infection>2 !dreamt_3 -> dream_3
+if infection>1 infection<3 !dreamt_2 -> dream_2
+if infection<2 !dreamt_1 -> dream_1
+-> end
+
+[dream_1]
+> You dream about the road here. You're beside the car, and you're keeping up.
+> There's dirt on the sheets, and pine needles. The door is still locked from the inside.
+do dreamt_1
+-> end
+
+[dream_2]
+> You dream about a house with one light on. You know how many hearts are in it before you know whose house it is.
+> You wake up standing at the window. Your hand is on the latch. It takes a moment to remember how hands work.
+do dreamt_2
+-> end
+
+[dream_3]
+> You don't dream. Something does, all night, and it lets you watch.
+> It isn't angry with you. That's the part that keeps you lying there. It thinks you're the one who's lost.
+do dreamt_3
+-> end

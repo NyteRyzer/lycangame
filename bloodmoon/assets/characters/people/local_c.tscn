@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/costume.gd" id="1_cjg86"]
+[ext_resource type="Texture2D" path="res://assets/characters/people/man_skin_dark.png" id="2_8mxnw"]
+[ext_resource type="PackedScene" path="res://assets/characters/people/man.glb" id="3_pvwip"]
+[ext_resource type="PackedScene" path="res://assets/environments/props/cap.glb" id="4_khtrr"]
+
+[node name="LocalC" type="Node3D"]
+script = ExtResource("1_cjg86")
+tints = Dictionary[StringName, Color]({
+&"Belt": Color(0.16, 0.11, 0.08, 1),
+&"Boots": Color(0.35, 0.3, 0.26, 1),
+&"Buzzed": Color(0.2, 0.17, 0.15, 1),
+&"Eyebrows": Color(0.2, 0.17, 0.15, 1),
+&"Pants": Color(0.42, 0.4, 0.36, 1),
+&"Shirt": Color(0.42, 0.24, 0.2, 1)
+})
+wears = Array[StringName]([&"Shirt", &"Pants", &"Boots", &"Buzzed", &"Belt"])
+skin = ExtResource("2_8mxnw")
+worn = Dictionary[StringName, StringName]({
+&"Cap": &"Head"
+})
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("3_pvwip")]
+transform = Transform3D(1.02, 0, 0, 0, 1.02, 0, 0, 0, 1.02, 0, 0, 0)
+
+[node name="Cap" type="Node3D" parent="." instance=ExtResource("4_khtrr")]
+transform = Transform3D(1, 0, 0, 0, 0.99680173, 0.07991469, 0, -0.07991469, 0.99680173, 0, 0.112, 0.022)

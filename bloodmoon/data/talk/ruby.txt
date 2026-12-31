@@ -1,0 +1,51 @@
+# Ruby Lindqvist, who owns the diner.
+[start]
+if met_ruby -> again
+RUBY: Kitchen's closed. Coffee isn't. Sit down before you fall down.
+> She looks at your hands a second too long. They've stopped shaking. They shouldn't have.
+do met_ruby
+-> ask
+
+[again]
+RUBY: Back again. You look worse, honey, and you didn't start out well.
+-> ask
+
+[ask]
+? Did you know Joanna Price? -> joanna
+? The scratches behind your place? -> scratches {!asked_scratches}
+? Anything strange lately? -> strange
+? Could I get some food? -> food {!ruby_fed}
+? Just the coffee -> bye
+
+[joanna]
+RUBY: Every day, half past twelve, grilled cheese. In September she started having steak. Then she started asking for it rare. Then she stopped saying how.
+RUBY: She said she was coming down with something. Everybody who comes down with something around here ends up on a poster.
+do asked_ruby
+-> ask
+
+[scratches]
+RUBY: Out by the dumpster. I heard it do that. I had the radio up and I heard it over the radio.
+RUBY: It was crying. I never told Dale. You tell a man a thing like that was crying and he stops listening.
+do asked_scratches humanity+1
+-> ask
+
+[strange]
+RUBY: Black trucks. Nice boys, short hair, pay with new bills. They ask who's been sick. I say everybody, it's November.
+if case:hollow_creek=closed -> strange_more
+-> ask
+
+[strange_more]
+RUBY: One of them left this under his plate. I guess I'm supposed to call it in if anybody orders their steak like Joanna did.
+> A card with a number and no name. On the back, in small type: North Ridge.
+do heard_north_ridge
+-> ask
+
+[food]
+RUBY: Meat loaf, on the house. Don't tell me how you want it.
+do ruby_fed item:bandage item:cloth
+> She puts a clean towel around it. You eat all of it standing up.
+-> ask
+
+[bye]
+RUBY: Leave by the front, and stay in the light. I'll watch till you're across.
+-> end

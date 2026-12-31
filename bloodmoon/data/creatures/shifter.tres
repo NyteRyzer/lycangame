@@ -1,0 +1,87 @@
+[gd_resource type="Resource" script_class="CreatureConfig" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_config.gd" id="1_mftdk"]
+[ext_resource type="PackedScene" path="res://assets/characters/people/shifter.tscn" id="2_6f4td"]
+[ext_resource type="Script" path="res://scripts/forms/form_config.gd" id="3_j5g5v"]
+[ext_resource type="Script" path="res://scripts/ai/creature_config.gd" id="4_2wdt1"]
+
+[sub_resource type="Resource" id="Resource_r05up"]
+script = ExtResource("1_mftdk")
+clip = &"Punch_R"
+time = 0.72
+hit_from = 0.34
+hit_until = 0.46
+power = 1.9
+weight = 0.8
+reach = 1.05
+height = 1.1
+step = 0.8
+
+[sub_resource type="Resource" id="Resource_utxq0"]
+script = ExtResource("1_mftdk")
+clip = &"Punch_L"
+time = 0.72
+hit_from = 0.34
+hit_until = 0.46
+power = 1.9
+weight = 0.8
+reach = 1.05
+height = 1.1
+step = 0.8
+
+[sub_resource type="Resource" id="Resource_qrwly"]
+script = ExtResource("1_mftdk")
+clip = &"Scratch"
+time = 1.05
+hit_from = 0.5
+hit_until = 0.68
+power = 2.8
+weight = 1.2
+reach = 1.25
+height = 1.1
+step = 1.6
+
+[sub_resource type="Resource" id="Resource_ftqph"]
+script = ExtResource("3_j5g5v")
+display_name = "The lodger"
+model = ExtResource("2_6f4td")
+walk_speed = 1.9
+sprint_speed = 6.0
+acceleration = 11.0
+deceleration = 14.0
+turn_speed = 8.0
+clips = Dictionary[StringName, StringName]({
+&"fall": &"Fall",
+&"hurt": &"Hurt",
+&"idle": &"Lurch",
+&"land": &"Jump_Land",
+&"sprint": &"Sprint",
+&"walk": &"Walk"
+})
+attacks = Array[ExtResource("1_mftdk")]([SubResource("Resource_r05up"), SubResource("Resource_utxq0"), SubResource("Resource_qrwly")])
+footing = 4.0
+healing = 0.3
+
+[resource]
+script = ExtResource("4_2wdt1")
+throat = &"skin"
+display_name = "The lodger"
+body = SubResource("Resource_ftqph")
+health = 15.0
+takes = Dictionary[StringName, float]({
+&"": 0.85,
+&"lead": 0.7,
+&"silver": 1.8
+})
+ended_by = Array[StringName]([&"silver"])
+rises_after = 9.0
+sight = 24.0
+sight_angle = 85.0
+notice_time = 0.5
+rest = Vector2(0.7, 1.4)
+combo = 3
+circles_at = 3.4
+words = Dictionary[StringName, String]({
+&"hunting": "I got him exactly RIGHT.",
+&"searching": "Nell? It's only me, Nell."
+})

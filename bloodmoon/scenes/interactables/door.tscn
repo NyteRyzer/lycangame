@@ -1,0 +1,58 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/interaction/door.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="2"]
+[ext_resource type="PackedScene" path="res://assets/environments/city/doorframe_metal_single.glb" id="3"]
+[ext_resource type="PackedScene" path="res://assets/environments/city/door_1.glb" id="4"]
+
+[sub_resource type="BoxShape3D" id="leaf"]
+size = Vector3(0.98, 2.18, 0.08)
+
+[sub_resource type="BoxShape3D" id="jamb"]
+size = Vector3(0.47, 3, 0.2)
+
+[sub_resource type="BoxShape3D" id="lintel"]
+size = Vector3(1.06, 0.78, 0.2)
+
+[sub_resource type="BoxShape3D" id="reach"]
+size = Vector3(1, 1.6, 0.4)
+
+[node name="Door" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Frame" parent="." instance=ExtResource("3")]
+
+[node name="FrameBody" type="StaticBody3D" parent="."]
+collision_mask = 0
+
+[node name="Left" type="CollisionShape3D" parent="FrameBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.765, 1.5, -0.1)
+shape = SubResource("jamb")
+
+[node name="Right" type="CollisionShape3D" parent="FrameBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.765, 1.5, -0.1)
+shape = SubResource("jamb")
+
+[node name="Lintel" type="CollisionShape3D" parent="FrameBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.61, -0.1)
+shape = SubResource("lintel")
+
+[node name="Leaf" type="AnimatableBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -0.1)
+collision_mask = 0
+sync_to_physics = false
+
+[node name="Mesh" parent="Leaf" instance=ExtResource("4")]
+
+[node name="Shape" type="CollisionShape3D" parent="Leaf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.1, 0)
+shape = SubResource("leaf")
+
+[node name="Interactable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -0.1)
+script = ExtResource("2")
+prompt = "Open door"
+reach = 1.6
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable"]
+shape = SubResource("reach")

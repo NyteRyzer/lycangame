@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/costume.gd" id="1_cvff2"]
+[ext_resource type="PackedScene" path="res://assets/characters/people/man.glb" id="2_a36xe"]
+
+[node name="Captive" type="Node3D"]
+script = ExtResource("1_cvff2")
+tints = Dictionary[StringName, Color]({
+&"Beard": Color(0.9, 0.66, 0.42, 1),
+&"Belt": Color(0.16, 0.11, 0.08, 1),
+&"Body": Color(0.9, 0.85, 0.82, 1),
+&"Eyebrows": Color(0.8, 0.6, 0.4, 1),
+&"Legs": Color(0.9, 0.85, 0.82, 1),
+&"Pants": Color(0.2, 0.22, 0.28, 1),
+&"Parted": Color(0.9, 0.66, 0.42, 1),
+&"Shirt": Color(0.26, 0.3, 0.22, 1)
+})
+wears = Array[StringName]([&"Shirt", &"Pants", &"Parted", &"Beard", &"Belt", &"Legs"])
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("2_a36xe")]

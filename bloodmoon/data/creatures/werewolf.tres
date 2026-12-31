@@ -1,0 +1,100 @@
+[gd_resource type="Resource" script_class="CreatureConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/creature_config.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/forms/form_config.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/combat/attack_config.gd" id="3"]
+[ext_resource type="PackedScene" path="res://assets/characters/hybrid/stranger.tscn" id="4"]
+
+[sub_resource type="Resource" id="claw_r"]
+script = ExtResource("3")
+clip = &"Claw_R"
+time = 0.95
+hit_from = 0.5
+hit_until = 0.66
+power = 2.6
+weight = 0.9
+reach = 1.05
+height = 1.2
+width = 0.7
+step = 1.3
+
+[sub_resource type="Resource" id="claw_l"]
+script = ExtResource("3")
+clip = &"Claw_L"
+time = 0.95
+hit_from = 0.48
+hit_until = 0.64
+power = 2.6
+weight = 0.9
+reach = 1.05
+height = 1.2
+width = 0.7
+step = 1.3
+
+[sub_resource type="Resource" id="leap"]
+script = ExtResource("3")
+clip = &"Slam"
+time = 1.15
+hit_from = 0.5
+hit_until = 1.1
+power = 3.6
+weight = 1.2
+reach = 1.1
+height = 0.9
+width = 0.85
+leap = Vector2(10, 4.8)
+leap_at = 0.5
+
+[sub_resource type="Resource" id="body"]
+script = ExtResource("2")
+display_name = "Werewolf"
+model = ExtResource("4")
+hands = 1
+walk_speed = 2.1
+sprint_speed = 6.2
+acceleration = 15.0
+deceleration = 17.0
+turn_speed = 7.0
+step_height = 0.45
+radius = 0.42
+stand_height = 2.1
+softness = 0.6
+footing = 4.5
+healing = 0.25
+walk_clip_speed = 1.85
+sprint_clip_speed = 4.5
+clips = Dictionary[StringName, StringName]({
+&"fall": &"Fall",
+&"hurt": &"Hurt",
+&"idle": &"Idle",
+&"land": &"Jump_Land",
+&"roar": &"Roar",
+&"sprint": &"Sprint",
+&"walk": &"Walk"
+})
+attacks = Array[ExtResource("3")]([SubResource("claw_r"), SubResource("claw_l")])
+running_attack = SubResource("leap")
+
+[resource]
+script = ExtResource("1")
+throat = &"beast"
+display_name = "Werewolf"
+body = SubResource("body")
+health = 16.0
+takes = Dictionary[StringName, float]({
+&"iron": 1.0,
+&"lead": 0.8,
+&"silver": 1.7,
+&"wolfsbane": 1.4
+})
+ended_by = Array[StringName]([&"silver"])
+rises_after = 16.0
+sight = 20.0
+sight_angle = 75.0
+notice_time = 0.9
+hearing = 1.4
+rest = Vector2(1.1, 2.1)
+combo = 2
+circles_at = 4.2
+leaps_from = Vector2(3.0, 7.5)
+leap_rest = 6.0

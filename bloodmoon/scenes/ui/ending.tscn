@@ -1,0 +1,48 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Theme" path="res://assets/ui/theme.tres" id="1_0t4c0"]
+[ext_resource type="Script" path="res://scripts/ui/ending.gd" id="2_q1ola"]
+
+[node name="Ending" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1_0t4c0")
+script = ExtResource("2_q1ola")
+
+[node name="Dark" type="ColorRect" parent="."]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.012, 0.012, 0.016, 1)
+
+[node name="Text" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 380.0
+offset_top = 120.0
+offset_right = -380.0
+offset_bottom = -160.0
+theme_override_colors/font_color = Color(0.86, 0.84, 0.8, 1)
+theme_override_constants/line_spacing = 10
+theme_override_font_sizes/font_size = 34
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="More" type="Label" parent="."]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.5)
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -220.0
+offset_top = -96.0
+offset_right = -80.0
+offset_bottom = -48.0
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 2

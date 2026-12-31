@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/characters/people/ada.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/people/ghostly.gd" id="2"]
+
+[node name="AdaGhost" type="Node3D"]
+
+[node name="Ada" parent="." instance=ExtResource("1")]
+
+[node name="Ghostly" type="Node" parent="."]
+script = ExtResource("2")
