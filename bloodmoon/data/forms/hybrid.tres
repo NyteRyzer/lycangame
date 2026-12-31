@@ -78,6 +78,10 @@ stand_height = 2.1
 slide_height = 1.2
 walk_clip_speed = 1.85
 sprint_clip_speed = 4.5
+softness = 0.55
+footing = 4.5
+healing = 0.55
+footfall = 1.0
 instinct_cost = 20.0
 instinct_drain = 0.6
 camera_distance = 3.7
@@ -88,6 +92,8 @@ clips = Dictionary[StringName, StringName]({
 &"change_in": &"Change_In",
 &"change_out": &"Change_Out",
 &"climb": &"Climb",
+&"fall": &"Fall",
+&"hurt": &"Hurt",
 &"idle": &"Idle",
 &"jump": &"Jump_Start",
 &"land": &"Jump_Land",

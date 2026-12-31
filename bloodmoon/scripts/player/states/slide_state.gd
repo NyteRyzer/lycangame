@@ -34,6 +34,11 @@ func is_stuck() -> bool:
 	return _time >= player.form.slide_time
 
 
+## Moving too fast to be hit.
+func is_slipping() -> bool:
+	return _time < player.form.slide_time * 0.75
+
+
 func update(delta: float) -> void:
 	var form := player.form
 	_time += delta

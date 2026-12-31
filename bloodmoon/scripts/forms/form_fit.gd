@@ -38,11 +38,11 @@ static func fits(player: Player, form: FormConfig, at: Vector3, crouched: bool) 
 	var query := PhysicsShapeQueryParameters3D.new()
 	query.shape = body
 	query.transform.origin = at + Vector3.UP * (0.06 + body.height * 0.5)
-	query.collision_mask = player.collision_mask
+	query.collision_mask = Player.WORLD
 	query.exclude = [player.get_rid()]
 	return player.get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty()
 
 
 static func _has_floor(player: Player, at: Vector3) -> bool:
-	var query := PhysicsRayQueryParameters3D.create(at + Vector3.UP * 0.3, at + Vector3.DOWN * 0.3, player.collision_mask, [player.get_rid()])
+	var query := PhysicsRayQueryParameters3D.create(at + Vector3.UP * 0.3, at + Vector3.DOWN * 0.3, Player.WORLD, [player.get_rid()])
 	return not player.get_world_3d().direct_space_state.intersect_ray(query).is_empty()

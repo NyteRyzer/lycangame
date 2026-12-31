@@ -41,6 +41,8 @@ clips = Dictionary[StringName, StringName]({
 &"change_in": &"Change_In",
 &"change_out": &"Change_Out",
 &"climb": &"Climb",
+&"fall": &"Fall",
+&"hurt": &"Hurt",
 &"idle": &"Idle",
 &"jump": &"Jump_Start",
 &"land": &"Jump_Land",

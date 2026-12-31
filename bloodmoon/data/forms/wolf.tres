@@ -70,6 +70,10 @@ rump = 0.85
 hand_bone = &"jaw"
 walk_clip_speed = 1.41
 sprint_clip_speed = 9.1
+softness = 0.6
+footing = 4.5
+healing = 0.45
+footfall = 0.7
 instinct_cost = 25.0
 instinct_drain = 1.0
 camera_distance = 4.2
@@ -80,6 +84,8 @@ clips = Dictionary[StringName, StringName]({
 &"change_in": &"Change_In",
 &"change_out": &"Change_Out",
 &"climb": &"Climb",
+&"fall": &"Fall",
+&"hurt": &"Hurt",
 &"idle": &"Idle",
 &"jump": &"Jump_Start",
 &"land": &"Jump_Land",

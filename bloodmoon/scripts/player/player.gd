@@ -10,9 +10,14 @@ signal state_changed(state: StringName)
 signal form_changed(form: FormConfig)
 ## Changing was asked for and cannot happen: &"tired" or &"cramped".
 signal refused(reason: StringName)
+## Beaten, and going down.
+signal fell
 
 ## Below this height the hunter has left the map.
 const FALL_LIMIT := -12.0
+const GROUP := &"hunter"
+## Physics layer of the ground, walls and furniture.
+const WORLD := 1
 ## After an activity ends, presses are ignored this long. The press that closed a notice
 ## must not also open it again.
 const RELEASE_TIME := 0.12
@@ -22,6 +27,8 @@ const CHANGE_GRACE := 0.45
 
 ## Steam and torn cloth, played at the moment of changing.
 @export var change_effect: PackedScene
+## Played where a blow lands.
+@export var hit_effect: PackedScene
 
 ## Everything the hunter can be. The first is what they turn back into.
 @export var forms: Array[FormConfig] = []
@@ -61,9 +68,14 @@ var _sense: Sense
 @onready var camera: ThirdPersonCamera = $CameraRig
 @onready var interactor: Interactor = $Interactor
 @onready var instinct: Instinct = $Instinct
+@onready var health: Health = $Health
 @onready var _model: Node3D = $Model
 @onready var _shape: CollisionShape3D = $Shape
 @onready var _cylinder: CylinderShape3D = _shape.shape
+
+
+func _enter_tree() -> void:
+	add_to_group(GROUP)
 
 
 func _ready() -> void:
@@ -76,6 +88,8 @@ func _ready() -> void:
 		&"busy": BusyState.new(self),
 		&"change": ChangeState.new(self),
 		&"attack": AttackState.new(self),
+		&"hurt": HurtState.new(self),
+		&"down": DownState.new(self),
 	}
 	var arrived := Travel.arrive(self)
 	if not arrived:
@@ -88,6 +102,9 @@ func _ready() -> void:
 	rotation = Vector3.ZERO
 	_model.rotation.y = facing
 	interactor.current_changed.connect(_on_target_changed)
+	($Hittable as Hittable).struck.connect(_on_struck)
+	health.struck.connect(_on_hurt)
+	health.spent.connect(_on_spent)
 	change_state(&"ground")
 	_meet_hud.call_deferred(arrived)
 
@@ -111,6 +128,9 @@ func apply_form(new_form: FormConfig, fit: FormFit = null) -> void:
 	_model.add_child(body)
 	animator.use_model(body, form)
 	_cylinder.radius = form.radius
+	health.softness = form.softness
+	health.footing = form.footing
+	health.healing = form.healing
 	_low = fit != null and fit.low
 	_set_height(form.slide_height if _low else form.stand_height)
 	if fit:
@@ -241,6 +261,8 @@ func _can_change_now() -> bool:
 
 
 func _live_with_form(delta: float) -> void:
+	if state_name() == &"down":
+		return
 	if state_name() != &"change":
 		instinct.amount -= form.instinct_drain * delta
 	if intent.form >= 0 and intent.form < forms.size():
@@ -293,34 +315,12 @@ func turn_toward(direction: Vector3, delta: float) -> void:
 ## Moves by the current velocity, walking up anything no taller than the step height.
 func move(delta: float) -> void:
 	if is_on_floor():
-		_step_up(delta)
+		Footwork.step_up(self, form.step_height, delta)
 	move_and_slide()
 
 
 func fall(delta: float) -> void:
 	velocity.y = maxf(velocity.y - form.gravity * delta, -form.max_fall_speed)
-
-
-func _step_up(delta: float) -> void:
-	var ahead := Vector3(velocity.x, 0.0, velocity.z) * delta
-	if ahead.length_squared() < 0.000001 or not test_move(global_transform, ahead):
-		return
-	# Up, forward, then down: if that lands on flat ground, it was a step.
-	var rise := Vector3.UP * form.step_height
-	var hit := KinematicCollision3D.new()
-	var raised := global_transform
-	if test_move(raised, rise, hit):
-		rise = hit.get_travel()
-	raised.origin += rise
-	var forward := ahead + ahead.normalized() * 0.05
-	if test_move(raised, forward):
-		return
-	raised.origin += forward
-	if not test_move(raised, -rise, hit) or hit.get_normal().angle_to(Vector3.UP) > floor_max_angle:
-		return
-	var climbed := rise.y + hit.get_travel().y
-	if climbed > 0.01:
-		global_position.y += climbed + 0.005
 
 
 func _ease_model(height_before: float, grounded_before: bool, delta: float) -> void:
@@ -351,7 +351,7 @@ func _lay_out_long_body(delta: float) -> void:
 
 func _room_toward(direction: Vector3, length: float) -> float:
 	var from := global_position + Vector3.UP * form.stand_height * 0.75
-	var query := PhysicsRayQueryParameters3D.create(from, from + direction * length, collision_mask, [get_rid()])
+	var query := PhysicsRayQueryParameters3D.create(from, from + direction * length, WORLD, [get_rid()])
 	var hit := get_world_3d().direct_space_state.intersect_ray(query)
 	return length if hit.is_empty() else from.distance_to(hit.position)
 
@@ -359,7 +359,7 @@ func _room_toward(direction: Vector3, length: float) -> float:
 ## Height of the ground at an offset from the feet, relative to them. Level if there is none near.
 func _ground_under(offset: Vector3) -> float:
 	var at := global_position + offset
-	var query := PhysicsRayQueryParameters3D.create(at + Vector3.UP * 0.7, at + Vector3.DOWN * 0.7, collision_mask, [get_rid()])
+	var query := PhysicsRayQueryParameters3D.create(at + Vector3.UP * 0.7, at + Vector3.DOWN * 0.7, WORLD, [get_rid()])
 	var hit := get_world_3d().direct_space_state.intersect_ray(query)
 	return 0.0 if hit.is_empty() else (hit.position as Vector3).y - global_position.y
 
@@ -381,12 +381,66 @@ func chest() -> Vector3:
 
 ## False if something other than the target itself is in the way.
 func can_see(target: Node3D) -> bool:
-	var query := PhysicsRayQueryParameters3D.create(chest(), target.global_position, 1, [get_rid()])
-	var hit := get_world_3d().direct_space_state.intersect_ray(query)
-	return hit.is_empty() or (target.owner != null and (hit.collider == target.owner or target.owner.is_ancestor_of(hit.collider)))
+	return Sweep.is_clear(self, chest(), target)
+
+
+# ------------------------------------------------------------------- blows
+
+func _on_struck(blow: Blow) -> void:
+	var slide := _state as SlideState
+	if health.is_spent() or state_name() == &"change" or (slide and slide.is_slipping()):
+		return
+	health.take(blow)
+
+
+func _on_hurt(blow: Blow, staggered: bool) -> void:
+	HitFlash.on(_model)
+	OneShot.play(hit_effect, get_parent(), chest())
+	camera.shake(0.05 + 0.04 * blow.power)
+	if state_name() == &"busy":
+		var hud := Hud.of(self)
+		if hud and hud.is_open():
+			hud.close()  # whatever it was can wait
+		staggered = true
+	if staggered and state_name() in [&"ground", &"air", &"attack", &"slide", &"busy"]:
+		change_state(&"hurt", blow)
+	else:
+		velocity += blow.direction * blow.push() * 0.4
+
+
+func _on_spent(blow: Blow) -> void:
+	HitFlash.on(_model)
+	camera.shake(0.2)
+	if state_name() == &"busy" and Hud.of(self):
+		Hud.of(self).close()
+	if _sense:
+		_sense.set_active(false)
+	change_state(&"down", blow)
+	fell.emit()
+
+
+## How far off this body can be heard right now, in metres.
+func loudness() -> float:
+	var pace := horizontal_speed()
+	if state_name() == &"attack":
+		return 13.0
+	if not is_on_floor() or pace < 0.5:
+		return 0.0
+	return lerpf(3.0, 14.0, clampf(inverse_lerp(form.walk_speed, form.sprint_speed, pace), 0.0, 1.0)) * form.footfall
+
+
+## How easily this body is made out in the dark. A person standing without a light is 1.
+func showing() -> float:
+	var ease_of_sight := 0.6 if _low else clampf(form.stand_height / 1.8, 0.7, 1.1)
+	return ease_of_sight * (1.5 if _sense is Flashlight and _sense.active else 1.0)
 
 
 # ------------------------------------------------------------------ height
+
+func height() -> float:
+	return _cylinder.height
+
+
 
 func is_low() -> bool:
 	return _low
@@ -413,6 +467,10 @@ func has_room_at(feet: Vector3) -> bool:
 func _set_height(height: float) -> void:
 	_cylinder.height = height
 	_shape.position.y = height * 0.5
+	var target := $Hittable/Shape as CollisionShape3D
+	(target.shape as CylinderShape3D).height = height
+	(target.shape as CylinderShape3D).radius = form.radius
+	$Hittable.position.y = height * 0.5
 
 
 # ------------------------------------------------------------------ safety

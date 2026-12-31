@@ -411,6 +411,11 @@ def build_hybrid(packs):
         "Slam": beast(human.strike(library, hunter, "Sword_Regular_C", 0.10, 1.10), jaw=12, nod=10, grounded=False),
         "Change_Out": beast(human.make_change_out(library, hunter, stand), jaw=4),
     }
+    clips["Hurt"] = beast(human.make_hurt(library, hunter, stand), jaw=14, nod=6)
+    clips["Fall"] = []
+    for p in human.make_fall(library, hunter, stand):
+        down = np.clip(1.3 - 1.6 * p.hips[1] / stand.hips[1], 0, 1)  # its back is thicker than a man's
+        clips["Fall"].append(beastly(p, rig, hunter, jaw=6, lean=1.2 - 0.9 * down, crouch=0.05 - 0.21 * down, grounded=False))
     for name in ("Jump_Start", "Jump_Air_Loop", "Jump_Land", "Climb"):
         poses, rate = human.cut_clip(library, hunter, name, stand)
         clips[name] = beast(poses, grounded=name != "Climb")
@@ -419,6 +424,7 @@ def build_hybrid(packs):
     for i, p in enumerate(roar):
         up = np.clip(min((i / FPS - 0.36) / 0.2, (1.2 - i / FPS) / 0.25), 0, 1)
         clips["Change_In"].append(beastly(p, rig, hunter, lean=1.2 - 1.3 * up, jaw=-12 + 34 * up + 3 * up * np.sin(i * 2.1), nod=34 * up, claws=1 - 0.5 * up))
+    clips["Roar"] = clips["Change_In"][8:]
     for name, poses in clips.items():
         out.clip(name, poses)
     out.glb.save(os.path.join(human.OUT, "hybrid.glb"))
@@ -598,9 +604,16 @@ def wolf_clips(rig):
              **paws(fr=(0.34, 0.22, 0.52, 20, -20))}
     fangs = {**stretch, "jaw": 26, "head": 10, "neck": -14, "chest": 6, "pelvis": 2,
              **paws(fl=(0.05, 0.50, 0.52, 60, -15), fr=(-0.05, 0.50, 0.52, 60, -15), hl=(0, 0.16, -0.50, -58, -30), hr=(0, 0.16, -0.46, -58, -30))}
+    wrench = {"y": -0.12, "pelvis": 8, "chest": 18, "neck": 20, "head": 34, "look": -22, "roll": -9, "jaw": 22, "ears": -36, "tail": 14}
+    wrench_2 = {**wrench, "look": 26, "roll": 11, "chest": 22, "jaw": 28}
     curl = {"y": -0.42, "pelvis": -16, "chest": -10, "neck": -42, "head": -48, "jaw": -4, "ears": -30, "tail": 20,
             **paws(fl=(0.04, 0, 0.02, 12, 0), fr=(-0.04, 0, -0.04, 12, 0), hl=(0.06, 0, 0.20, -30, 0), hr=(-0.06, 0, 0.16, -30, 0))}
     shudder = {**curl, "y": -0.36, "roll": 6, "neck": -30, "head": -30, "jaw": 14, "look": 14}
+    flinch = {"y": -0.14, "z": -0.15, "pelvis": -8, "chest": 11, "neck": 10, "head": -20, "look": 34, "roll": 12, "jaw": 12, "ears": -36, "tail": -30}
+    sink = {"y": -0.30, "pelvis": -8, "chest": -8, "neck": -26, "head": -10, "roll": 9, "jaw": 2, "ears": -30, "tail": -16,
+            **paws(fl=(0.08, 0, 0.22, 8, 0), fr=(-0.06, 0, 0.10, 8, 0), hl=(0.10, 0, 0.16, -30, 0), hr=(-0.08, 0, 0.10, -30, 0))}
+    lain = {"y": -0.50, "pelvis": -2, "chest": -7, "neck": -66, "head": -12, "roll": 14, "look": 12, "jaw": -4, "ears": -24, "tail": -26,
+            **paws(fl=(0.12, 0, 0.36, 10, 0), fr=(-0.10, 0, 0.26, 10, 0), hl=(0.16, 0, 0.24, -30, 0), hr=(-0.12, 0, 0.18, -30, 0))}
     howl = {"y": -0.02, "pelvis": 4, "chest": 15, "neck": 26, "head": 58, "jaw": 12, "ears": -30, "tail": -10}
     return {
         "Idle_Loop": (idle, 1), "Walk_Loop": (walk, 1), "Sprint_Loop": (run, fine),
@@ -614,7 +627,9 @@ def wolf_clips(rig):
         "Bite": (keyed(rig, [(0, {}), (0.12, coil), (0.23, snap_open), (0.29, snap_shut), (0.36, snap_shut), (0.60, {})]), 1),
         "Swipe": (keyed(rig, [(0, {}), (0.14, wind_up), (0.25, swipe), (0.33, swipe), (0.60, {})]), 1),
         "Pounce": (keyed(rig, [(0, gather), (0.12, fangs), (0.70, fangs)]), 1),
-        "Change_Out": (keyed(rig, [(0, {}), (0.18, shudder), (0.30, curl), (0.40, shudder), (0.55, curl)]), 1),
+        "Hurt": (keyed(rig, [(0, {}), (0.08, flinch), (0.20, flinch), (0.48, {})]), 1),
+        "Fall": (keyed(rig, [(0, {}), (0.10, flinch), (0.42, sink), (0.62, lain), (0.72, {**lain, "y": -0.45}), (0.90, lain)]), 1),
+        "Change_Out": (keyed(rig, [(0, {}), (0.18, shudder), (0.30, curl), (0.42, wrench), (0.50, wrench), (0.64, curl), (0.80, wrench_2), (0.88, wrench_2), (1.02, shudder), (1.20, curl)]), 1),
         "Change_In": (keyed(rig, [(0, curl), (0.16, shudder), (0.45, howl), (0.80, howl), (1.05, {})]), 1),
     }
 

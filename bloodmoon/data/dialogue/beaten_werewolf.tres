@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="Conversation" format=3]
+
+[ext_resource type="Script" path="res://scripts/interaction/conversation.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/interaction/spoken_line.gd" id="2"]
+
+[sub_resource type="Resource" id="line_1"]
+script = ExtResource("2")
+speaker = ""
+text = "It is down, but the ribs still rise and fall."
+
+[sub_resource type="Resource" id="line_2"]
+script = ExtResource("2")
+speaker = ""
+text = "Around one wrist, half buried in the fur, is a hospital band gone grey with rain."
+
+[sub_resource type="Resource" id="line_3"]
+script = ExtResource("2")
+speaker = ""
+text = "PRICE, JOANNA. The rest has been chewed away."
+
+[sub_resource type="Resource" id="line_4"]
+script = ExtResource("2")
+speaker = ""
+text = "It never once went for the throat."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("line_1"), SubResource("line_2"), SubResource("line_3"), SubResource("line_4")])

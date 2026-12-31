@@ -112,28 +112,12 @@ func _strike() -> void:
 		if target in _struck or not player.can_see(target):
 			continue
 		_struck.append(target)
-		target.struck.emit(Blow.new(_attack.power, _direction, player))
+		target.struck.emit(Blow.new(_attack.power, _direction, player, _attack.weight))
 		player.instinct.amount += player.instinct.per_hit
 		player.camera.shake(0.05 + 0.03 * _attack.power)
 		if not _attack.leaps():
 			_pause = HIT_PAUSE
 
 
-## Everything from the body out to `reach`, so something pressed up close is not missed.
 func _ahead(direction: Vector3, reach: float) -> Array[Hittable]:
-	var sweep := CapsuleShape3D.new()
-	sweep.radius = _attack.width
-	sweep.height = reach + _attack.width * 2.0
-	var query := PhysicsShapeQueryParameters3D.new()
-	query.shape = sweep
-	var centre := player.global_position + direction * reach * 0.5 + Vector3.UP * _attack.height
-	query.transform = Transform3D(Basis(Quaternion(Vector3.UP, direction)), centre)
-	query.collision_mask = 8
-	query.collide_with_areas = true
-	query.collide_with_bodies = false
-	var out: Array[Hittable] = []
-	for hit in player.get_world_3d().direct_space_state.intersect_shape(query, 16):
-		var target := hit.collider as Hittable
-		if target and (target.global_position - player.global_position).dot(direction) > 0.0:
-			out.append(target)
-	return out
+	return Sweep.ahead(player, &"hunter", _attack, direction, reach)

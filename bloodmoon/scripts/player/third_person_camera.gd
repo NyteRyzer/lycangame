@@ -94,5 +94,5 @@ func _clear_share(from: Vector3, motion: Vector3) -> float:
 	query.shape = _probe
 	query.transform.origin = from
 	query.motion = motion
-	query.collision_mask = _player.collision_mask
+	query.collision_mask = Player.WORLD
 	return _player.get_world_3d().direct_space_state.cast_motion(query)[0]

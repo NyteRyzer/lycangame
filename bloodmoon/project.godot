@@ -154,6 +154,7 @@ form_wolf={
 3d_physics/layer_2="Player"
 3d_physics/layer_3="Interactable"
 3d_physics/layer_4="Hittable"
+3d_physics/layer_5="Creature"
 
 [physics]
 

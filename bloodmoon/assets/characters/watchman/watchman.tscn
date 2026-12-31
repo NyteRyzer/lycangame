@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/costume.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/characters/hunter/hunter.glb" id="2"]
+[ext_resource type="PackedScene" path="res://assets/environments/props/axe.glb" id="3"]
+[ext_resource type="PackedScene" path="res://assets/environments/props/hard_hat.glb" id="4"]
+
+[node name="Watchman" type="Node3D"]
+script = ExtResource("1")
+tints = Dictionary[StringName, Color]({
+&"Beard": Color(0.7, 0.66, 0.62, 1),
+&"Eyebrows": Color(0.7, 0.66, 0.62, 1),
+&"Jacket": Color(0.95, 0.42, 0.16, 1),
+&"Jeans": Color(0.62, 0.56, 0.5, 1)
+})
+left_out = Array[StringName]([&"Hair"])
+worn = Dictionary[StringName, StringName]({
+&"Axe": &"hand_r",
+&"HardHat": &"Head"
+})
+
+[node name="Model" parent="." instance=ExtResource("2")]
+
+[node name="Axe" parent="." instance=ExtResource("3")]
+
+[node name="HardHat" parent="." instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 0.995125, 0.0986229, 0, -0.0986229, 0.995125, 0, 0.1485, 0.0251)

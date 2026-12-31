@@ -510,6 +510,48 @@ def streetlight():
     return p
 
 
+def axe():
+    """Origin is where the right palm holds it; the haft is Y with the head up, the edge faces +Z."""
+    p = Prop()
+    p.tube("wood", [(0, -0.42, 0.012), (0, -0.36, 0.0), (0, 0.1, 0.0), (0, 0.42, 0.006)], [0.021, 0.016, 0.0165, 0.018], 10)
+    # The head: thick at the haft, thinning to a wide edge.
+    back, eye, edge = [(-0.018, 0.365, -0.045), (0.018, 0.365, -0.045), (0.018, 0.435, -0.045), (-0.018, 0.435, -0.045)], None, None
+    eye = [(-0.021, 0.36, 0.03), (0.021, 0.36, 0.03), (0.021, 0.44, 0.03), (-0.021, 0.44, 0.03)]
+    edge = [(-0.0015, 0.318, 0.135), (0.0015, 0.318, 0.135), (0.0015, 0.462, 0.135), (-0.0015, 0.462, 0.135)]
+    p.quad("red_paint", *[back[i] for i in (1, 0, 3, 2)])
+    for a, b, paint in ((back, eye, "red_paint"), (eye, edge, "steel")):
+        for i in range(4):
+            j = (i + 1) % 4
+            p.quad(paint, a[i], a[j], b[j], b[i])
+    p.quad("steel", *edge)
+    return p
+
+
+def hard_hat():
+    """Origin is the middle of the rim; the peak faces +Z."""
+    p = Prop()
+    rings = []
+    for up in np.linspace(0, np.pi / 2, 7):
+        a = np.linspace(0, 2 * np.pi, 21)
+        rings.append(np.stack([np.sin(a) * 0.112 * np.cos(up), np.full(21, 0.118 * np.sin(up)), np.cos(a) * 0.138 * np.cos(up)], 1))
+    for low, high in zip(rings, rings[1:]):
+        for k in range(20):
+            corners = [low[k], low[k + 1], high[k + 1], high[k]]
+            normal = [np.array(c) * (1 / 0.112 ** 2, 1 / 0.118 ** 2, 1 / 0.138 ** 2) for c in corners]
+            normal = [n / np.linalg.norm(n) for n in normal]
+            for tri in ((0, 1, 2), (0, 2, 3)):
+                p.tri("yellow_paint", [corners[t] for t in tri], [normal[t] for t in tri])
+    rim = rings[0]
+    brim = rim * (1.10, 1, 1.08) + np.stack([0 * rim[:, 0], np.full(21, -0.006), np.clip(rim[:, 2], 0, None) * 0.30], 1)
+    for k in range(20):
+        p.quad("yellow_paint", brim[k], brim[k + 1], rim[k + 1], rim[k])
+        p.quad("yellow_paint", rim[k], rim[k + 1], brim[k + 1], brim[k])
+    for x in (-0.028, 0.0, 0.028):
+        a = np.linspace(-1.1, 1.1, 9)
+        p.tube("yellow_paint", [(x, 0.119 * np.cos(t) - abs(x) * 0.12, 0.139 * np.sin(t)) for t in a], 0.006, 6)
+    return p
+
+
 def handset():
     """Origin is where the palm holds it; the long axis is Y, the ear and mouth face +Z."""
     p = Prop()
@@ -1185,7 +1227,7 @@ def main():
         "crate_large": crate(1.5, 1.5, 1.5), "crate_medium": crate(1.2, 0.95, 1.0), "crate_small": crate(0.7, 0.6, 0.7),
         "pallet": pallet(), "barrel": barrel(), "dumpster": dumpster(), "trash_bag_a": trash_bag(1), "trash_bag_b": trash_bag(5),
         "cardboard_a": cardboard(0.55, 0.4, 0.45), "cardboard_b": cardboard(0.4, 0.28, 0.32),
-        "streetlight": streetlight(), "payphone": payphone(), "handset": handset(), "notice_board": notice_board(),
+        "streetlight": streetlight(), "payphone": payphone(), "handset": handset(), "axe": axe(), "hard_hat": hard_hat(), "notice_board": notice_board(),
         "newspaper_box": newspaper_box(), "hydrant": hydrant(), "bench": bench(), "barricade": barricade(False), "barricade_sign": barricade(True), "scaffold": scaffold(), "shelf": shelf(),
         "pine_a": pine(1, 13), "pine_b": pine(2, 17), "pine_c": pine(3, 9), "fence": fence(),
         "utility_pole": utility_pole(), "wire": wire(24, 0.7), "calendar": calendar(), "diner_interior": diner_interior(), "door_notice": door_notice(), "tube_light": tube_light(), "wall_lamp": wall_lamp(),

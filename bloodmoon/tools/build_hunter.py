@@ -377,14 +377,46 @@ def through(keys):
 
 
 def make_change_out(library, rig, stand):
-    """Doubles over and shudders. The model is swapped at the end."""
+    """Fights it: doubles over, is wrenched back, twice, and goes down. The model is swapped at the end."""
     pain = read_clip(library, rig, "Chest_Open")
     low, lower = pain[15].copy(), pain[17].copy()
     for p, twist, dip in ((low, 9, 0.03), (lower, -9, 0.12)):
         for bone in ("spine_02", "spine_03", "neck_01"):
             p.bend(bone, rot("x", 9) @ rot("y", twist / 2))
         p.hips[1] -= dip
-    return ground(through([(0, stand), (0.16, low), (0.26, lower), (0.35, low), (0.45, lower), (0.55, lower)]))
+    keys = [(0, stand), (0.18, low), (0.28, lower)]
+    for at, twist, back in ((0.42, 16, 26), (0.80, -20, 36)):
+        wrench = stand.blend(low, 0.25)
+        for bone in ("spine_01", "spine_02", "spine_03", "neck_01", "Head"):
+            wrench.bend(bone, rot("x", -back * (0.5 if bone == "spine_01" else 0.8)) @ rot("y", twist / 4))
+        for side, sign in (("l", 1), ("r", -1)):
+            wrench.bend(f"upperarm_{side}", rot("x", 34 - twist * sign) @ rot("z", 44 * sign))
+            wrench.bend(f"lowerarm_{side}", rot("x", -34 + twist * sign))
+        keys += [(at, wrench), (at + 0.07, wrench.blend(low, 0.12)), (at + 0.20, lower), (at + 0.27, low.blend(lower, 0.6))]
+    return ground(through(keys + [(1.20, lower)]))
+
+
+def make_fall(library, rig, stand):
+    """Thrown onto the back, and stays there."""
+    poses = strike(library, rig, "Hit_Knockback", 0.0, 0.66)
+    return [stand.blend(p, min((i + 1) / 3, 1)) for i, p in enumerate([stand] + poses)]
+
+
+def make_hurt(library, rig, stand):
+    """Folds around a blow and straightens."""
+    struck = stand.blend(strike(library, rig, "Hit_Knockback", 0.0, 0.1)[0], 0.55)
+    for bone in ("spine_02", "spine_03", "neck_01"):
+        struck.bend(bone, rot("y", 9))
+    struck.bend("Head", rot("z", 14))
+    return ground(through([(0, stand), (0.07, struck), (0.17, struck.blend(stand, 0.15)), (0.50, stand)]))
+
+
+def make_chop(library, rig, stand):
+    """Raises an axe where it can be seen, then brings it across."""
+    chop = strike(library, rig, "TreeChopping_Loop", 0.0, 0.50)
+    chop[0].bend("spine_03", rot("y", -14))
+    raise_it = through([(0, stand), (0.28, chop[0]), (0.40, chop[0])])
+    return raise_it[:-1] + chop + through([(0, chop[-1]), (0.35, stand)])[1:]
 
 
 def make_change_in(library, rig, stand):
@@ -873,6 +905,10 @@ def main(packs):
         out.clip(name, *cut_clip(library, rig, name, idle[0]))
     out.clip("Punch_R", strike(library, rig, "Melee_Hook", 0.10, 0.47))
     out.clip("Punch_L", strike(library, rig, "Melee_Hook", 0.10, 0.47, mirrored=True))
+    out.clip("Hurt", make_hurt(library, rig, idle[0]))
+    out.clip("Fall", make_fall(library, rig, idle[0]))
+    out.clip("Chop", make_chop(library, rig, idle[0]))
+    out.clip("Axe_Leap", strike(library, rig, "Sword_Regular_C", 0.0, 1.35))
     out.clip("Change_Out", make_change_out(library, rig, idle[0]))
     out.clip("Change_In", make_change_in(library, rig, idle[0]))
     out.glb.save(os.path.join(OUT, "hunter.glb"))

@@ -10,9 +10,18 @@ const SHADER := preload("res://assets/characters/fur.gdshader")
 @export_range(4, 32) var shells := 18
 @export var length_scale := 1.0
 @export var density := 235.0
+## Multiplied with the colours painted on the model.
+@export var tint := Color.WHITE
+## The same for what is left of the clothes.
+@export var cloth_tint := Color.WHITE
 
 
 func _ready() -> void:
+	var cloth := find_child("Jeans", true, false) as MeshInstance3D
+	if cloth and cloth_tint != Color.WHITE:
+		var dyed := cloth.get_active_material(0).duplicate() as BaseMaterial3D
+		dyed.albedo_color *= cloth_tint
+		cloth.material_override = dyed
 	var body := find_children("Body", "MeshInstance3D", true, false)[0] as MeshInstance3D
 	body.material_override = _layer(0.0)
 	var fur := body.duplicate() as MeshInstance3D
@@ -34,4 +43,5 @@ func _layer(height: float) -> ShaderMaterial:
 	material.set_shader_parameter(&"shell", height)
 	material.set_shader_parameter(&"length_scale", length_scale)
 	material.set_shader_parameter(&"density", density)
+	material.set_shader_parameter(&"tint", tint)
 	return material

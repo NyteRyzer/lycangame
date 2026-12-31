@@ -52,6 +52,6 @@ func _is_clear(feet: Vector3, landing: Vector3) -> bool:
 
 
 func _ray(from: Vector3, to: Vector3, from_inside: bool) -> Dictionary:
-	var query := PhysicsRayQueryParameters3D.create(from, to, _player.collision_mask, [_player.get_rid()])
+	var query := PhysicsRayQueryParameters3D.create(from, to, Player.WORLD, [_player.get_rid()])
 	query.hit_from_inside = from_inside
 	return _player.get_world_3d().direct_space_state.intersect_ray(query)

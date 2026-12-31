@@ -10,6 +10,8 @@ extends Resource
 @export var hit_from := 0.18
 @export var hit_until := 0.3
 @export var power := 1.0
+## How much of the power goes into knocking the other off balance.
+@export var weight := 1.0
 
 @export_group("Reach")
 ## The blow lands on anything from the body to this far ahead, this far off the ground, and
@@ -23,6 +25,8 @@ extends Resource
 @export var step := 0.7
 ## A leaping attack launches at these speeds, forward and up, and lasts until it lands.
 @export var leap := Vector2.ZERO
+## Seconds crouched before a leap leaves the ground. Enemies give this much warning.
+@export var leap_at := 0.0
 
 
 func leaps() -> bool:

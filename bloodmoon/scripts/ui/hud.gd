@@ -17,6 +17,10 @@ const REFUSALS: Dictionary[StringName, String] = {
 }
 const NOTE_TIME := 2.2
 const FADE_TIME := 0.7
+## Seconds lying there before the screen goes dark.
+const FALL_TIME := 1.5
+## A fight stays named this long after the last blow.
+const FOE_TIME := 4.0
 const MENU := "res://scenes/ui/main_menu.tscn"
 ## Mouse pixels to selector units.
 const WHEEL_MOUSE := 0.6
@@ -28,6 +32,9 @@ var _hint_left := 0.0
 var _watched: Interactable
 var _player: Player
 var _note_left := 0.0
+var _foe: Enemy
+var _hurt := 0.0
+var _health_for := 0.0
 
 @onready var _prompt: Control = %Prompt
 @onready var _prompt_key: Label = %PromptKey
@@ -53,6 +60,11 @@ var _note_left := 0.0
 @onready var _graphics: Button = %Graphics
 @onready var _menu: Button = %Menu
 @onready var _speed: Label = %Speed
+@onready var _health: HealthBar = %Health
+@onready var _foe_box: Control = %Foe
+@onready var _foe_name: Label = %FoeName
+@onready var _foe_health: HealthBar = %FoeHealth
+@onready var _hurt_edge: ColorRect = %HurtEdge
 
 
 static func of(node: Node) -> Hud:
@@ -90,6 +102,7 @@ func _process(delta: float) -> void:
 	_note_left = maxf(_note_left - delta, 0.0)
 	_note.modulate.a = clampf(_note_left * 3.0, 0.0, 1.0)
 	_fade_status(delta)
+	_show_fight(delta)
 	_hints.modulate.a = 0.0 if is_open() or is_paused() else clampf(_hint_left, 0.0, 1.0)
 
 
@@ -124,7 +137,77 @@ func follow(player: Player) -> void:
 	player.instinct.changed.connect(_refresh_status)
 	player.form_changed.connect(func(_form: FormConfig) -> void: _refresh_labels())
 	_status.modulate.a = 0.0
+	_health.start_at(player.health.share())
+	player.health.struck.connect(func(blow: Blow, _staggered: bool) -> void: _hurt = minf(_hurt + 0.3 + blow.power * 0.1, 1.0))
+	player.fell.connect(_start_again)
 	_refresh_labels()
+
+
+## The hunter is beaten: hold on them a moment, then begin the map again.
+func _start_again() -> void:
+	_hurt = 1.0
+	await get_tree().create_timer(FALL_TIME, false).timeout
+	await fade_out()
+	Travel.again(_player)
+
+
+# ------------------------------------------------------------------- fight
+
+func health_shown() -> float:
+	return _health.modulate.a
+
+
+func health_share() -> float:
+	return _health.share
+
+
+## Who is being fought, or nothing.
+func foe_name() -> String:
+	return _foe_name.text if _foe_box.modulate.a > 0.05 else ""
+
+
+## Nothing over the view.
+func is_clear() -> bool:
+	return not _fade.visible and not is_open() and not is_paused()
+
+
+func _show_fight(delta: float) -> void:
+	if not is_instance_valid(_player):
+		return
+	var share := _player.health.share()
+	if share != _health.share:
+		_health.share = share
+	_health_for = 2.5 if share < 1.0 else _health_for - delta
+	var quiet := is_open() or is_paused()
+	_health.modulate.a = move_toward(_health.modulate.a, 1.0 if _health_for > 0.0 and share < 1.0 and not quiet else 0.0, delta * 3.0)
+	_hurt = maxf(_hurt - delta * 1.6, 0.0) if not _player.health.is_spent() else 1.0
+	var worry := clampf(1.0 - share / 0.45, 0.0, 1.0) * (0.5 + 0.1 * sin(Time.get_ticks_msec() * 0.006))
+	var edge := maxf(_hurt, worry)
+	_hurt_edge.visible = edge > 0.01
+	(_hurt_edge.material as ShaderMaterial).set_shader_parameter(&"strength", edge)
+	_name_foe(delta, quiet)
+
+
+## The nearest of those fighting, or the one last struck.
+func _name_foe(delta: float, quiet: bool) -> void:
+	var best: Enemy = null
+	var nearest := 30.0
+	for enemy: Enemy in get_tree().get_nodes_in_group(Enemy.GROUP):
+		var away := enemy.global_position.distance_to(_player.global_position)
+		var fighting := enemy.is_hunting() or enemy.struck_ago < (1.2 if enemy.is_down() else FOE_TIME)
+		if fighting and away < nearest:
+			nearest = away
+			best = enemy
+	if best:
+		if best != _foe:
+			_foe = best
+			_foe_name.text = best.creature.display_name
+			_foe_health.start_at(best.health.share())
+		elif best.health.share() != _foe_health.share:
+			_foe_health.share = best.health.share()
+	elif _foe_box.modulate.a <= 0.0:
+		_foe = null
+	_foe_box.modulate.a = move_toward(_foe_box.modulate.a, 1.0 if best and not quiet else 0.0, delta * 3.0)
 
 
 ## A short message that fades by itself.

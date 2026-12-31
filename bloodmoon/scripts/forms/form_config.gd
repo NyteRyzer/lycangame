@@ -69,6 +69,16 @@ enum Hands { NONE, CLAWS, HUMAN }
 ## Used instead when attacking at a run. Leave empty for none.
 @export var running_attack: AttackConfig
 
+@export_group("Health")
+## Share of each blow that gets through to this form.
+@export var softness: float = 1.0
+## Strain it takes to stagger. A punch is 1.
+@export var footing: float = 2.0
+## Health won back every second after a few quiet ones, out of 10.
+@export var healing: float = 0.18
+## How far its footsteps carry, next to a person's.
+@export var footfall: float = 1.0
+
 @export_group("Sense")
 ## A scene whose root is a Sense.
 @export var sense: PackedScene

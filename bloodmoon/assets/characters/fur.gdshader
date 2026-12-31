@@ -11,6 +11,7 @@ uniform float shell : hint_range(0.0, 1.0) = 0.0;
 uniform float length_scale = 1.0;
 // Strands per metre.
 uniform float density = 235.0;
+uniform vec3 tint : source_color = vec3(1.0);
 uniform vec3 tip_tint : source_color = vec3(0.62, 0.60, 0.57);
 uniform float tip_amount : hint_range(0.0, 1.0) = 0.10;
 
@@ -43,7 +44,7 @@ void vertex() {
 
 void fragment() {
 	float clump = blotch(rest * 34.0) * 0.65 + blotch(rest * 90.0) * 0.35;
-	vec3 colour = COLOR.rgb * COLOR.rgb;
+	vec3 colour = COLOR.rgb * COLOR.rgb * tint;
 	float open_air = mix(0.35, 1.0, COLOR.a);
 	if (shell > 0.0) {
 		if (fur_length < 0.004) {
