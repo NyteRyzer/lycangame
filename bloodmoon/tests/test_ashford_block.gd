@@ -188,8 +188,9 @@ func test_payphone_and_notice_can_be_used() -> void:
 
 
 ## Runs, jumps and grabs at every edge from many starting points.
-func test_nothing_leads_out_of_the_block() -> void:
+func _roam(form: int) -> void:
 	await _open_block()
+	_player.apply_form(_player.forms[form])
 	var starts: Array[Vector3] = [
 		Vector3(-26, 0, 0), Vector3(26, 0, 0), Vector3(-26, 0.1, -4.5), Vector3(26, 0.1, -4.5), Vector3(-26, 0.1, 4.5),
 		Vector3(26, 0.1, 4.5), Vector3(0, 0.1, -4.5), Vector3(10, 0.1, -4.5), Vector3(-6.5, 0.1, 4.5), Vector3(12.5, 0.1, 4.8),
@@ -202,10 +203,24 @@ func test_nothing_leads_out_of_the_block() -> void:
 			var angle := turn * TAU / 8.0
 			_player.input_source.sprint = true
 			_player.input_source.move = Vector2(sin(angle), cos(angle))
+			_player.instinct.amount = 100.0
 			for i in 9:
 				_player.input_source.jump = i % 2 == 0
+				_player.input_source.attack = form > 0 and i % 4 == 3
 				await seconds(0.25)
 				if not BOUNDS.has_point(_player.global_position):
 					check(false, "left the block from %s heading %d, now at %s" % [start, turn * 45, _player.global_position])
 					break
 	check(true, "")
+
+
+func test_nothing_leads_out_as_a_human() -> void:
+	await _roam(0)
+
+
+func test_nothing_leads_out_as_a_hybrid() -> void:
+	await _roam(1)
+
+
+func test_nothing_leads_out_as_a_wolf() -> void:
+	await _roam(2)

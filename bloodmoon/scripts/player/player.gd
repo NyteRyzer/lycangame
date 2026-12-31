@@ -78,7 +78,9 @@ func _ready() -> void:
 		&"change": ChangeState.new(self),
 		&"attack": AttackState.new(self),
 	}
-	apply_form(forms[0])
+	var arrived := Travel.arrive(self)
+	if not arrived:
+		apply_form(forms[0])
 	_safe_position = global_position
 	# Turning the node in a scene sets which way the hunter starts out facing and looking.
 	view_yaw = rotation.y
@@ -88,13 +90,15 @@ func _ready() -> void:
 	_model.rotation.y = facing
 	interactor.current_changed.connect(_on_target_changed)
 	change_state(&"ground")
-	_meet_hud.call_deferred()
+	_meet_hud.call_deferred(arrived)
 
 
-func _meet_hud() -> void:
+func _meet_hud(arrived: bool) -> void:
 	var hud := Hud.of(self)
 	if hud:
 		hud.follow(self)
+		if arrived:
+			hud.fade_in()
 
 
 ## Swaps the body, sizes, animations and sense at once, with no show. request_form is the

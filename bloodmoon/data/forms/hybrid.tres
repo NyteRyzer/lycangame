@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://scripts/forms/form_config.gd" id="1"]
 [ext_resource type="PackedScene" path="res://assets/characters/hybrid/hybrid.tscn" id="2"]
 [ext_resource type="Script" path="res://scripts/combat/attack_config.gd" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/senses/hearing.tscn" id="4"]
+[ext_resource type="Texture2D" path="res://assets/ui/form_hybrid.png" id="5"]
 
 [sub_resource type="Resource" id="claw_r"]
 script = ExtResource("3")
@@ -56,6 +58,7 @@ leap = Vector2(8.0, 4.6)
 script = ExtResource("1")
 display_name = "Hybrid"
 model = ExtResource("2")
+icon = ExtResource("5")
 hands = 1
 walk_speed = 2.6
 sprint_speed = 7.0
@@ -96,3 +99,4 @@ clips = Dictionary[StringName, StringName]({
 })
 attacks = Array[ExtResource("3")]([SubResource("claw_r"), SubResource("claw_l"), SubResource("slam")])
 running_attack = SubResource("slam_run")
+sense = ExtResource("4")

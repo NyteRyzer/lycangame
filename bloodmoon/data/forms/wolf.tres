@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://scripts/forms/form_config.gd" id="1"]
 [ext_resource type="PackedScene" path="res://assets/characters/wolf/wolf.tscn" id="2"]
 [ext_resource type="Script" path="res://scripts/combat/attack_config.gd" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/senses/scent.tscn" id="4"]
+[ext_resource type="Texture2D" path="res://assets/ui/form_wolf.png" id="5"]
 
 [sub_resource type="Resource" id="bite"]
 script = ExtResource("3")
@@ -38,12 +40,13 @@ power = 1.8
 reach = 1.1
 height = 0.85
 width = 0.9
-leap = Vector2(14.0, 6.2)
+leap = Vector2(16.5, 7.4)
 
 [resource]
 script = ExtResource("1")
 display_name = "Full wolf"
 model = ExtResource("2")
+icon = ExtResource("5")
 hands = 0
 walk_speed = 2.2
 sprint_speed = 11.5
@@ -88,3 +91,4 @@ clips = Dictionary[StringName, StringName]({
 })
 attacks = Array[ExtResource("3")]([SubResource("bite"), SubResource("swipe")])
 running_attack = SubResource("pounce")
+sense = ExtResource("4")

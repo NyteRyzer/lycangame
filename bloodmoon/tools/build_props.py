@@ -57,6 +57,19 @@ MATERIALS = {
     "pie": dict(c=(0.45, 0.22, 0.07), r=0.8),
     "menu": dict(c=(1, 1, 1), r=0.5, tex="menu.png", glow=(1, 0.93, 0.8), power=1.1),
     "warm_glow": dict(c=(1, 0.8, 0.55), r=0.5, glow=(1.0, 0.74, 0.42), power=5),
+    "barn": dict(c=(0.20, 0.165, 0.135), r=0.92, tex="wood.png"),
+    "log_end": dict(c=(0.46, 0.32, 0.19), r=0.9, tex="log_end.png"),
+    "roof_tin": dict(c=(0.20, 0.13, 0.10), r=0.6, m=0.5, tex="grime.png", two=True),
+    "rock": dict(c=(0.21, 0.185, 0.16), r=0.95, tex="grime.png"),
+    "red_cloth": dict(c=(0.30, 0.018, 0.02), r=0.9, two=True),
+    "rope": dict(c=(0.24, 0.19, 0.12), r=0.95),
+    "yellow_paint": dict(c=(0.55, 0.32, 0.03), r=0.5, m=0.2, tex="grime.png"),
+    "work_glow": dict(c=(1, 0.95, 0.85), r=0.5, glow=(1.0, 0.88, 0.66), power=14),
+    "phone_glow": dict(c=(0.5, 0.75, 1.0), r=0.4, tex="phone_screen.png", glow=(0.6, 0.8, 1.0), power=2.2),
+    "turf": dict(c=(0.075, 0.06, 0.035), r=0.95, tex="grime.png", two=True),
+    "grass": dict(c=(0.21, 0.23, 0.11), r=0.95, two=True),
+    "page_yard": dict(c=(1, 1, 1), r=0.8, tex="../print/yard_sign.png"),
+    "page_trail": dict(c=(1, 1, 1), r=0.8, tex="../print/trail_sign.png"),
     "page_calendar": dict(c=(1, 1, 1), r=0.9, tex="../print/calendar.png"),
     "road_closed": dict(c=(1, 1, 1), r=0.6, tex="road_closed.png"),
     "chain_link": dict(c=(0.55, 0.57, 0.58), r=0.45, m=0.8, tex="chain_link.png", mask=True, two=True),
@@ -797,10 +810,375 @@ def wall_lamp():
     return p
 
 
+def yard_textures():
+    """The sawn end of a log, a phone screen, and the painted signs."""
+    size = 256
+    y, x = np.mgrid[0:size, 0:size] / size - 0.5
+    noise = tile_noise(size, (6, 6), 21)
+    radius = np.hypot(x, y) * (1 + 0.12 * (noise - 0.5))
+    rings = 0.80 + 0.16 * np.sin(radius * 150 + noise * 3)
+    angle = np.arctan2(y, x)
+    cracks = np.clip(1 - np.abs(np.sin(angle * 2.5 + noise)) * 26, 0, 1) * (radius < 0.36)
+    save_gray(np.where(radius > 0.45, 0.22, rings - 0.5 * cracks), os.path.join(PROPS, "log_end.png"))
+
+    screen = Image.new("RGB", (128, 160), (168, 196, 214))
+    text(screen, (64, 26), "NO SERVICE", "bebas_neue", 24, (24, 36, 60), spacing=2)
+    text(screen, (64, 78), "11:52", "bebas_neue", 58, (24, 36, 60), spacing=2)
+    text(screen, (64, 130), "1 MEMO", "bebas_neue", 30, (130, 24, 24), spacing=2)
+    screen.save(os.path.join(PROPS, "phone_screen.png"))
+
+    board = Image.fromarray((np.stack([tile_noise(768, (3, 90), 4) * 14 + c for c in (44, 38, 31)], -1)).astype(np.uint8)).crop((0, 0, 768, 420))
+    cream = (206, 194, 160)
+    text(board, (384, 92), "BLACKWOOD", "alfa_slab_one", 96, cream)
+    text(board, (384, 186), "TIMBER & MILL CO.", "alfa_slab_one", 48, cream)
+    ImageDraw.Draw(board).line((90, 236, 678, 236), fill=cream, width=4)
+    text(board, (384, 288), "ACTIVE LOGGING AREA", "bebas_neue", 46, (216, 150, 60))
+    text(board, (384, 350), "NO ENTRY AFTER SUNSET", "bebas_neue", 46, (216, 150, 60))
+    wear(board, 9, 0.16).save(os.path.join(PRINT, "yard_sign.png"))
+
+    trail = Image.fromarray((np.stack([tile_noise(640, (3, 60), 6) * 14 + c for c in (66, 44, 26)], -1)).astype(np.uint8)).crop((0, 0, 640, 200))
+    text(trail, (330, 66), "BLACKWOOD TRAIL", "alfa_slab_one", 46, (226, 206, 150))
+    text(trail, (330, 136), "LOGGING YARD  0.8 MI", "bebas_neue", 50, (226, 206, 150))
+    wear(trail, 12, 0.12).save(os.path.join(PRINT, "trail_sign.png"))
+
+
+def add_log(p, a, b, radius, taper=0.92):
+    """A felled trunk from a to b with sawn ends."""
+    a, b = np.asarray(a, float), np.asarray(b, float)
+    way = (b - a) / np.linalg.norm(b - a)
+    p.tube("bark", [a, a + (b - a) * 0.33, a + (b - a) * 0.66, b], [radius, radius * 0.98, radius * (0.96 + taper - 0.94), radius * taper], 14, caps=False)
+    side = np.cross(way, [0, 1.0, 0]) if abs(way[1]) < 0.9 else np.array([1.0, 0, 0])
+    side /= np.linalg.norm(side)
+    up = np.cross(side, way)
+    for centre, s, r in ((a, -1, radius), (b, 1, radius * taper)):
+        ring = [(np.cos(t), np.sin(t)) for t in np.linspace(0, 2 * np.pi, 15)]
+        for (c0, s0), (c1, s1) in zip(ring, ring[1:]):
+            points = [centre + way * s * 0.002, centre + (side * c0 + up * s0) * r, centre + (side * c1 + up * s1) * r]
+            uvs = [(0.5, 0.5), (0.5 + 0.47 * c0, 0.5 + 0.47 * s0), (0.5 + 0.47 * c1, 0.5 + 0.47 * s1)]
+            if np.cross(points[1] - points[0], points[2] - points[0]) @ (way * s) < 0:
+                points, uvs = points[::-1], uvs[::-1]
+            p.tri("log_end", points, uvs=uvs)
+
+
+def log_pile(seed, rows, length=6.0, radius=0.29):
+    """Logs along X, stacked in a pyramid between stakes. Rows count down going up."""
+    p, rng = Prop(), np.random.default_rng(seed)
+    for level in range(rows):
+        count = rows + 1 - level
+        for i in range(count):
+            z = (i - (count - 1) / 2) * radius * 2.02
+            y = radius + level * radius * 1.74
+            r, slip, tilt = radius * rng.uniform(0.9, 1.0), rng.uniform(-0.25, 0.25), rng.uniform(-0.02, 0.02)
+            add_log(p, (-length / 2 + slip, y, z - tilt), (length / 2 + slip, y, z + tilt), r)
+    edge = (rows + 0.2) * radius + 0.12
+    for x in (-length * 0.32, length * 0.32):
+        for s in (-1, 1):
+            p.tube("wood_dark", [(x, 0, s * edge), (x + 0.02, 1.0, s * (edge + 0.05))], 0.05, 8)
+    return p
+
+
+def stump():
+    p = Prop()
+    p.tube("bark", [(0, -0.05, 0), (0, 0.1, 0), (0, 0.46, 0)], [0.52, 0.38, 0.33], 14, caps=False)
+    ring = np.linspace(0, 2 * np.pi, 15)
+    for a, b in zip(ring, ring[1:]):
+        p.tri("log_end", [(0, 0.46, 0), (0.33 * np.cos(b), 0.46, 0.33 * np.sin(b)), (0.33 * np.cos(a), 0.46, 0.33 * np.sin(a))],
+              uvs=[(0.5, 0.5), (0.5 + 0.47 * np.cos(b), 0.5 + 0.47 * np.sin(b)), (0.5 + 0.47 * np.cos(a), 0.5 + 0.47 * np.sin(a))])
+    return p
+
+
+def felled_log():
+    p = Prop()
+    add_log(p, (-4.2, 0.42, 0), (4.2, 0.36, 0.1), 0.42, 0.84)
+    for x, a, r in ((-1.8, 0.7, 0.05), (0.6, -0.9, 0.045), (1.9, 0.3, 0.04), (3.0, 2.4, 0.035)):
+        p.tube("bark", [(x, 0.5, 0), (x + 0.15, 0.5 + 0.55 * np.cos(a), 0.55 * np.sin(a))], [r, r * 0.5], 7)
+    return p
+
+
+def work_light():
+    """Twin halogen lamps on a tripod, shining along +Z."""
+    p = Prop()
+    for a in (0.5, 2.6, 4.7):
+        p.tube("yellow_paint", [(0.55 * np.cos(a), 0, 0.55 * np.sin(a)), (0, 0.95, 0)], 0.014, 8)
+    p.tube("yellow_paint", [(0, 0.6, 0), (0, 2.0, 0)], 0.018, 10)
+    p.box("yellow_paint", (0, 2.0, 0), (0.75, 0.035, 0.035))
+    tip = rot("x", 14)
+    for x in (-0.24, 0.24):
+        p.box("yellow_paint", (x, 2.14, 0), (0.30, 0.21, 0.12), 0.01, tip)
+        p.box("work_glow", np.array([x, 2.14, 0]) + tip @ np.array([0, 0, 0.062]), (0.24, 0.15, 0.006), 0.002, tip)
+        for i in range(4):
+            p.box("black", np.array([x, 2.08 + i * 0.04, 0]) + tip @ np.array([0, 0, 0.075]), (0.27, 0.006, 0.006), 0.001, tip)
+    p.tube("black", [(0, 1.0, 0), (0.12, 0.4, -0.05), (0.3, 0.015, -0.3), (0.9, 0.015, -0.8), (1.6, 0.015, -0.7)], 0.01, 6)
+    return p
+
+
+def signpost(page, width, height, lift, posts):
+    p = Prop()
+    for x in posts:
+        p.box("wood_dark", (x, (lift + height) / 2 + 0.05, -0.06), (0.10, lift + height + 0.1, 0.10), 0.01)
+    p.box("wood_dark", (0, lift + height / 2, 0), (width + 0.06, height + 0.06, 0.05), 0.008)
+    p.page(page, (0, lift + height / 2, 0.027), width, height)
+    return p
+
+
+def pipe_gate():
+    """A forestry gate across a track, five metres wide, shut and chained."""
+    p = Prop()
+    for x in (-2.55, 2.55):
+        p.tube("yellow_paint", [(x, 0, 0), (x, 1.35, 0)], 0.07, 14)
+    for y in (0.5, 0.82, 1.14):
+        p.tube("yellow_paint", [(-2.5, y, 0), (2.4, y, 0)], 0.032, 10)
+    for x in (-2.4, -0.8, 0.8, 2.35):
+        p.tube("yellow_paint", [(x, 0.5, 0), (x, 1.14, 0)], 0.026, 8)
+    p.tube("yellow_paint", [(-2.45, 0.5, 0), (-0.8, 1.14, 0)], 0.02, 8)
+    for i in range(9):
+        a = i * 0.7
+        p.tube("steel_worn", [(2.45 + 0.05 * np.cos(a), 0.98 - 0.015 * i, 0.08 * np.sin(a)), (2.45 + 0.05 * np.cos(a + 0.7), 0.965 - 0.015 * i, 0.08 * np.sin(a + 0.7))], 0.012, 6)
+    p.box("steel_worn", (2.5, 0.80, 0.10), (0.06, 0.07, 0.025), 0.008)
+    return p
+
+
+def torn_jacket():
+    """Snagged on a broken post by the hood, one sleeve gone."""
+    p, rng = Prop(), np.random.default_rng(8)
+    p.tube("wood_dark", [(0, 0, 0), (0.03, 0.8, 0), (0.02, 1.32, 0.02)], [0.075, 0.07, 0.05], 9)
+    around, down = 20, 12
+    grid = np.zeros((down + 1, around + 1, 3))
+    for i in range(down + 1):
+        t = i / down
+        for k in range(around + 1):
+            a = -2.5 + 5.0 * k / around
+            fold = 0.035 * np.sin(a * 5 + 1.5) * t + 0.02 * np.sin(a * 9 + t * 5)
+            r = 0.075 + 0.17 * t ** 0.7 + fold
+            grid[i, k] = (0.02 + np.sin(a) * r * 1.25, 1.36 - 0.80 * t + 0.03 * np.sin(k * 0.9), 0.02 + np.cos(a) * r * 0.62)
+    grid[-1, :, 1] += rng.uniform(-0.05, 0.10, around + 1)
+    for i in range(down):
+        for k in range(around):
+            if (i > 6 and k in (6, 7)) or (i > 8 and k in (13,)):
+                continue  # claw slits
+            p.quad("red_cloth", grid[i, k], grid[i + 1, k], grid[i + 1, k + 1], grid[i, k + 1])
+    p.tube("red_cloth", [(0.20, 1.16, 0.04), (0.29, 0.98, 0.07), (0.31, 0.72, 0.09), (0.30, 0.52, 0.08)], [0.05, 0.062, 0.055, 0.06], 12, caps=False)
+    return p
+
+
+def flip_phone():
+    """Open, lying on its back. The hinge is along X."""
+    p = Prop()
+    p.box("black", (0, 0.008, 0.045), (0.048, 0.016, 0.088), 0.005)
+    lid = rot("x", -68)
+    p.box("black", np.array([0, 0.014, 0]) + lid @ np.array([0, 0.005, -0.045]), (0.048, 0.011, 0.088), 0.004, lid)
+    p.page("phone_glow", np.array([0, 0.014, 0]) + lid @ np.array([0, 0.0112, -0.048]), 0.036, 0.045, lid @ rot("x", -90))
+    for row in range(4):
+        for col in range(3):
+            p.box("steel_worn", (-0.014 + col * 0.014, 0.0165, 0.03 + row * 0.014), (0.011, 0.002, 0.009), 0.001)
+    p.tube("steel_worn", [(-0.024, 0.014, 0), (0.024, 0.014, 0)], 0.006, 10)
+    return p
+
+
+def saw_bench():
+    p = Prop()
+    for x in (-1.6, 1.6):
+        for z in (-0.4, 0.4):
+            p.box("wood_dark", (x, 0.4, z), (0.14, 0.8, 0.14), 0.01)
+    p.box("wood", (0, 0.84, -0.27), (3.8, 0.08, 0.46), 0.008)
+    p.box("wood", (0, 0.84, 0.27), (3.8, 0.08, 0.46), 0.008)
+    teeth, r = 36, 0.62
+    for i in range(teeth):
+        a0, a1 = 2 * np.pi * i / teeth, 2 * np.pi * (i + 1) / teeth
+        ring = [np.array([np.cos(a) * k, 0.86 + np.sin(a) * k, 0]) for a, k in ((a0, r), (a1, r), (a1, r + 0.045))]
+        for s in (-1, 1):
+            off = np.array([0, 0, 0.004 * s])
+            centre = np.array([0, 0.86, 0])
+            tri = [centre + off, ring[0] + off, ring[1] + off]
+            tip = [ring[0] + off, ring[2] + off, ring[1] + off]
+            p.tri("steel_worn", tri if s > 0 else tri[::-1])
+            p.tri("steel_worn", tip if s > 0 else tip[::-1])
+    p.tube("steel", [(0, 0.86, -0.3), (0, 0.86, 0.3)], 0.05, 12)
+    return p
+
+
+def desk():
+    p = Prop()
+    p.box("wood_dark", (0, 0.74, 0), (1.5, 0.05, 0.75), 0.008)
+    for x in (-0.55, 0.55):
+        p.box("wood_dark", (x, 0.36, 0), (0.36, 0.72, 0.68), 0.006)
+        for i in range(3):
+            p.box("wood", (x, 0.14 + i * 0.23, 0.345), (0.31, 0.20, 0.02), 0.004)
+            p.box("steel_worn", (x, 0.15 + i * 0.23, 0.362), (0.09, 0.015, 0.012), 0.003)
+    p.box("cream", (-0.35, 0.768, 0.05), (0.21, 0.006, 0.28), 0.001, rot("y", 12))
+    p.box("white_paint", (-0.33, 0.775, 0.07), (0.21, 0.006, 0.28), 0.001, rot("y", -7))
+    p.tube("green_paint", [(0.52, 0.765, -0.18), (0.52, 0.785, -0.18)], 0.09, 16)
+    p.tube("steel_worn", [(0.52, 0.78, -0.18), (0.50, 1.02, -0.20), (0.40, 1.16, -0.10)], 0.009, 8)
+    p.tube("green_paint", [(0.40, 1.17, -0.10), (0.38, 1.13, -0.07), (0.34, 1.05, -0.02)], [0.03, 0.05, 0.095], 16, caps=False)
+    return p
+
+
+def broken_bridge():
+    """What is left of a footbridge: two posts, and the deck hanging down the bank along -Z."""
+    p, rng = Prop(), np.random.default_rng(3)
+    for x in (-0.75, 0.75):
+        p.box("wood_dark", (x, 0.6, 0.35), (0.16, 1.5, 0.16), 0.012)
+        p.tube("rope", [(x, 1.15, 0.30), (x * 1.02, 0.55, 0.02), (x * 0.96, -0.6, -0.12), (x * 0.9, -2.1, -0.10), (x * 0.8, -3.4, -0.22)], 0.022, 7)
+        p.tube("rope", [(x, 0.05, 0.3), (x, -0.05, 0.02), (x * 0.97, -1.0, -0.06), (x * 0.92, -3.0, -0.08)], 0.022, 7)
+    for i in range(11):
+        if i in (3, 7, 8):
+            continue
+        p.box("wood", (rng.uniform(-0.05, 0.05), -0.22 - i * 0.27, -0.09 - 0.012 * i), (1.55, 0.18, 0.035), 0.004, rot("z", rng.uniform(-7, 7) * (1 + i * 0.25)))
+    for i in range(3):
+        p.box("wood", (0, 0.02, 0.9 - i * 0.24), (1.6, 0.04, 0.19), 0.004, rot("y", rng.uniform(-3, 3)))
+    return p
+
+
+def rock_wall(seed, length=52.0, height=5.7):
+    """A cut earth and rock face along X, top edge at Y = 0, facing +Z. The rock stands 0.05 to 0.5 out from Z = 0."""
+    p, rng = Prop(), np.random.default_rng(seed)
+    nx, ny = int(length / 0.95), 7
+    points = np.zeros((ny + 1, nx + 1, 3))
+    for i in range(ny + 1):
+        for k in range(nx + 1):
+            out = rng.uniform(0.05, 0.5) if 0 < i < ny else rng.uniform(0.08, 0.2)
+            loose = 0 < i < ny
+            points[i, k] = (length * (k / nx - 0.5) + rng.uniform(-0.28, 0.28) * (0 < k < nx),
+                            -height * i / ny + rng.uniform(-0.24, 0.24) * loose, out)
+    for i in range(ny):
+        for k in range(nx):
+            a, b, c, d = points[i, k], points[i + 1, k], points[i + 1, k + 1], points[i, k + 1]
+            for tri in ((a, b, c), (a, c, d)) if rng.random() < 0.5 else ((a, b, d), (b, c, d)):
+                p.tri("rock", tri)
+    for a, b in zip(points[0], points[0][1:]):  # turf over the edge
+        back = np.array([1, 0, 0])
+        p.quad("turf", a * back + [0, 0.012, -0.05], a + [0, 0.012, 0.03], b + [0, 0.012, 0.03], b * back + [0, 0.012, -0.05])
+        p.quad("turf", a + [0, 0.012, 0.03], a + [0, -rng.uniform(0.1, 0.3), 0.05], b + [0, -rng.uniform(0.1, 0.3), 0.05], b + [0, 0.012, 0.03])
+    return p
+
+
+def boulder(seed):
+    p, rng = Prop(), np.random.default_rng(seed)
+    bumps = rng.normal(size=(7, 3))
+    bumps /= np.linalg.norm(bumps, axis=1, keepdims=True)
+    size = rng.uniform(0.75, 1.0, 7)
+
+    def at(i, k):
+        a, b = np.pi * i / 7, 2 * np.pi * (k % 11) / 11
+        n = np.array([np.sin(a) * np.cos(b), np.cos(a), np.sin(a) * np.sin(b)])
+        return n * min(s / max(n @ d, 0.5) for s, d in zip(size, bumps)) * np.array([0.62, 0.46, 0.55]) + np.array([0, 0.25, 0])
+
+    for i in range(7):
+        for k in range(11):
+            a, b, c, d = at(i, k), at(i + 1, k), at(i + 1, k + 1), at(i, k + 1)
+            for tri in ((a, c, b), (a, d, c)):
+                if np.linalg.norm(np.cross(tri[1] - tri[0], tri[2] - tri[0])) > 1e-6:
+                    p.tri("rock", tri)
+    return p
+
+
+def grass_tuft(seed):
+    p, rng = Prop(), np.random.default_rng(seed)
+    for _ in range(16):
+        a, lean, tall = rng.uniform(0, 6.3), rng.uniform(0.12, 0.40), rng.uniform(0.18, 0.46)
+        foot = np.array([rng.normal(0, 0.09), 0, rng.normal(0, 0.09)])
+        out, side = np.array([np.cos(a), 0, np.sin(a)]), np.array([-np.sin(a), 0, np.cos(a)]) * 0.022
+        middle = foot + out * lean * 0.35 + np.array([0, tall * 0.65, 0])
+        tip = foot + out * lean + np.array([0, tall * 0.92, 0])
+        p.tri("grass", [foot - side, foot + side, middle + side * 0.8])
+        p.tri("grass", [foot - side, middle + side * 0.8, middle - side * 0.8])
+        p.tri("grass", [middle - side * 0.8, middle + side * 0.8, tip])
+    return p
+
+
+# The mill: front at Z = 0 facing +Z, running back along -Z. Collision in the yard scene uses the same numbers.
+MILL = dict(half=9.0, deep=11.0, loft=3.9, eave=6.6, ridge=9.2, opening=2.3, lintel=6.9, room=-6.0, room_side=-1.0, door=(3.05, 4.95), door_top=6.5)
+
+
+def mill():
+    p, rng, m = Prop(), np.random.default_rng(17), MILL
+    half, deep, loft, eave, ridge = (m[k] for k in ("half", "deep", "loft", "eave", "ridge"))
+    top = lambda x: eave + (ridge - eave) * (1 - abs(x) / half)
+
+    def board(at, y0, y1, along_x, wide=0.3):
+        """One upright plank, a little out of true."""
+        if y1 - y0 < 0.05:
+            return
+        x, z = at
+        size = (wide - 0.012, y1 - y0, 0.035) if along_x else (0.035, y1 - y0, wide - 0.012)
+        nudge = rng.uniform(-0.008, 0.008)
+        p.box("barn", (x + (0 if along_x else nudge), (y0 + y1) / 2, z + (nudge if along_x else 0)), size, 0.004)
+
+    count = int(half * 2 / 0.3)
+    for i in range(count):
+        x = -half + 0.15 + i * 0.3
+        ragged = rng.uniform(0, 0.05)
+        board((x, 0), ragged, loft - 0.02, True)  # front, lower storey
+        if abs(x) > m["opening"]:
+            board((x, 0), loft + 0.02, top(x) - 0.05, True)
+        else:
+            board((x, 0), m["lintel"], top(x) - 0.05, True)
+        board((x, -deep), ragged, top(x) - 0.05, True)
+        if x > m["room_side"]:  # wall of the office
+            inside_door = m["door"][0] < x < m["door"][1]
+            board((x, m["room"]), m["door_top"] if inside_door else loft, top(x) - 0.05, True)
+    for i in range(int(deep / 0.3) + 1):
+        z = -0.15 - i * 0.3
+        if z < -deep:
+            break
+        for x in (-half, half):
+            gone = x > 0 and i in (28, 29, 30, 31)  # the office window
+            board((x, z), rng.uniform(0, 0.05), 5.0 if gone else eave - 0.05, False)
+            if gone:
+                board((x, z), 6.1, eave - 0.05, False)
+        if z < m["room"]:
+            board((m["room_side"], z), loft, top(m["room_side"]) - 0.05, False)
+    for i in range(count):  # loft floor
+        p.box("barn", (-half + 0.15 + i * 0.3, loft - 0.03, -deep / 2), (0.288, 0.05, deep), 0.004)
+    for x in (-half + 0.1, -m["opening"] - 0.1, m["opening"] + 0.1, half - 0.1):
+        p.box("wood_dark", (x, top(x) / 2 - 0.1, 0.05), (0.2, top(x) - 0.2, 0.14), 0.012)
+    p.box("wood_dark", (0, loft - 0.12, 0.05), (half * 2, 0.24, 0.13), 0.01)
+    p.box("wood_dark", (0, m["lintel"], 0.05), (m["opening"] * 2 + 0.4, 0.22, 0.13), 0.01)
+    for z in (-1.8, -4.2, -7.6, -10.0):  # rafters
+        for s in (-1, 1):
+            angle = np.degrees(np.arctan2(ridge - eave, half))
+            p.box("wood_dark", (s * half / 2, (eave + ridge) / 2 - 0.16, z), (np.hypot(half, ridge - eave), 0.16, 0.10), 0.01, rot("z", -s * angle))
+        p.box("wood_dark", (0, eave + 0.55, z), (half * 1.55, 0.14, 0.09), 0.01)
+    p.box("wood_dark", (0, 7.75, 0.7), (0.2, 0.24, 1.9), 0.012)  # hoist beam
+    p.tube("steel_worn", [(0, 7.62, 1.45), (0, 6.35, 1.45)], 0.018, 7)
+    p.tube("steel_worn", [(0, 6.35, 1.45), (0.09, 6.22, 1.45), (0.07, 6.10, 1.45), (-0.05, 6.08, 1.45), (-0.09, 6.17, 1.45)], 0.022, 8)
+    for y, h in ((1.7, 3.2),):  # sliding door on its rail
+        p.box("steel_worn", (-5.2, 3.42, 0.11), (6.4, 0.07, 0.05), 0.006)
+        for i in range(10):
+            p.box("wood_dark", (-6.35 + i * 0.3, y, 0.10), (0.288, h, 0.04), 0.004)
+        for yy in (0.5, 2.9):
+            p.box("wood_dark", (-5.0, yy, 0.14), (3.0, 0.16, 0.04), 0.006)
+        p.box("wood_dark", (-5.0, y, 0.14), (3.75, 0.16, 0.035), 0.006, rot("z", 39))
+    # Tin roof, corrugated along its length
+    ribs = 88
+    for s in (-1, 1):
+        for i in range(ribs):
+            z0, z1 = (0.55 - (deep + 1.1) * k / ribs for k in (i, i + 1))
+            y0, y1 = (0.035 * (k % 2) for k in (i, i + 1))
+            low, high = s * (half + 0.5), 0.0
+            fall = (ridge - eave) / half * 0.5
+            quad = [(low, eave - fall + y0, z0), (low, eave - fall + y1, z1), (high, ridge + y1, z1), (high, ridge + y0, z0)]
+            if rng.random() < 0.02:
+                continue
+            p.quad("roof_tin", *(quad if s < 0 else quad[::-1]))
+    return p
+
+
+def yard_props():
+    return {
+        "log_pile_a": log_pile(1, 4), "log_pile_b": log_pile(2, 3, 5.2, 0.31), "stump": stump(), "felled_log": felled_log(), "work_light": work_light(),
+        "yard_sign": signpost("page_yard", 2.0, 1.094, 1.05, (-0.8, 0.8)), "trail_sign": signpost("page_trail", 1.28, 0.40, 1.25, (0,)),
+        "pipe_gate": pipe_gate(), "torn_jacket": torn_jacket(), "flip_phone": flip_phone(), "saw_bench": saw_bench(), "desk": desk(),
+        "broken_bridge": broken_bridge(), "rock_wall_a": rock_wall(31), "rock_wall_b": rock_wall(44), "boulder_a": boulder(1), "boulder_b": boulder(6),
+        "grass_a": grass_tuft(1), "grass_b": grass_tuft(2), "mill": mill(),
+    }
+
+
 def main():
     os.makedirs(PROPS, exist_ok=True)
     os.makedirs(PRINT, exist_ok=True)
     textures()
+    yard_textures()
     missing_person(sys.argv[1] if len(sys.argv) > 1 else None)
     small_pages()
     props = {
@@ -812,6 +1190,7 @@ def main():
         "pine_a": pine(1, 13), "pine_b": pine(2, 17), "pine_c": pine(3, 9), "fence": fence(),
         "utility_pole": utility_pole(), "wire": wire(24, 0.7), "calendar": calendar(), "diner_interior": diner_interior(), "door_notice": door_notice(), "tube_light": tube_light(), "wall_lamp": wall_lamp(),
     }
+    props.update(yard_props())
     for name, prop in props.items():
         print(f"{name:15} {prop.save(name)} triangles")
 

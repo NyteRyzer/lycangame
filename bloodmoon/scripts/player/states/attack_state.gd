@@ -80,6 +80,11 @@ func _step(delta: float) -> void:
 
 
 func _leap(delta: float) -> void:
+	if player.velocity.y < 0.0:
+		var ledge := player.ledges.find(_direction, AirState.LEDGE_REACH)
+		if ledge:
+			player.change_state(&"climb", ledge)
+			return
 	player.fall(delta)
 	player.move(delta)
 	if _time > 0.1 and player.is_on_floor():

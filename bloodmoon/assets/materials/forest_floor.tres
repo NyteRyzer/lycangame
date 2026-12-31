@@ -1,0 +1,26 @@
+[gd_resource type="ShaderMaterial" load_steps=6 format=3]
+
+[ext_resource type="Shader" path="res://assets/materials/forest_floor.gdshader" id="1_7hffp"]
+[ext_resource type="Texture2D" path="res://assets/materials/textures/concrete_normal.png" id="2_vlnoh"]
+[ext_resource type="Texture2D" path="res://assets/materials/textures/concrete_basecolor.jpg" id="3_sw7sc"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_pkk7t"]
+seed = 3
+frequency = 0.02
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ti3sc"]
+width = 256
+height = 256
+noise = SubResource("FastNoiseLite_pkk7t")
+seamless = true
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_7hffp")
+shader_parameter/noise = SubResource("NoiseTexture2D_ti3sc")
+shader_parameter/grain = ExtResource("3_sw7sc")
+shader_parameter/bumps = ExtResource("2_vlnoh")
+shader_parameter/litter = null
+shader_parameter/moss = null
+shader_parameter/mud = null

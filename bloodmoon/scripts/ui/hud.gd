@@ -16,6 +16,7 @@ const REFUSALS: Dictionary[StringName, String] = {
 	&"cramped": "Not enough room to change",
 }
 const NOTE_TIME := 2.2
+const FADE_TIME := 0.7
 ## Mouse pixels to selector units.
 const WHEEL_MOUSE := 0.6
 
@@ -38,6 +39,7 @@ var _note_left := 0.0
 @onready var _page: TextureRect = %Page
 @onready var _put_back: Label = %PutBack
 @onready var _note: Label = %Note
+@onready var _fade: ColorRect = %Fade
 @onready var _wheel: FormWheel = %FormWheel
 @onready var _meter: InstinctMeter = %Meter
 @onready var _form_name: Label = %FormName
@@ -77,6 +79,27 @@ func _process(delta: float) -> void:
 	_note.modulate.a = clampf(_note_left * 3.0, 0.0, 1.0)
 	_fade_status(delta)
 	_hints.modulate.a = 0.0 if is_open() or is_paused() else clampf(_hint_left, 0.0, 1.0)
+
+
+# -------------------------------------------------------------------- fade
+
+## Goes to black. Await it.
+func fade_out() -> void:
+	await _fade_to(1.0)
+
+
+## Comes back from black.
+func fade_in() -> void:
+	_fade.color.a = 1.0
+	await _fade_to(0.0)
+
+
+func _fade_to(dark: float) -> void:
+	_fade.visible = true
+	var tween := create_tween()
+	tween.tween_property(_fade, "color:a", dark, FADE_TIME)
+	await tween.finished
+	_fade.visible = dark > 0.0
 
 
 # -------------------------------------------------------------------- form

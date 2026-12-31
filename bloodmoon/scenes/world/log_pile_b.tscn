@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/environments/props/log_pile_b.glb" id="1_wi7sq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3srie"]
+size = Vector3(5.2, 0.6, 2.45)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_488af"]
+size = Vector3(5.2, 0.54, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tx8rw"]
+size = Vector3(5.2, 0.52, 1.2)
+
+[node name="LogPileB" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("1_wi7sq")]
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+shape = SubResource("BoxShape3D_3srie")
+
+[node name="Shape2" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.87, 0)
+shape = SubResource("BoxShape3D_488af")
+
+[node name="Shape3" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+shape = SubResource("BoxShape3D_tx8rw")

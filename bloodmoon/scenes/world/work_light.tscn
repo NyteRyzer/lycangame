@@ -1,0 +1,29 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/environments/props/work_light.glb" id="1_0bpev"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_c5joq"]
+radius = 0.3
+
+[node name="WorkLight" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("1_0bpev")]
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CylinderShape3D_c5joq")
+
+[node name="Lamp" type="SpotLight3D" parent="."]
+transform = Transform3D(-1, 1.3675936e-08, -8.634646e-08, 0, 0.98768836, 0.15643448, 8.742278e-08, 0.15643448, -0.98768836, 0, 2.14, 0.14)
+light_color = Color(1, 0.87, 0.68, 1)
+light_energy = 30.0
+light_volumetric_fog_energy = 1.4
+shadow_enabled = true
+shadow_blur = 1.4
+distance_fade_enabled = true
+distance_fade_begin = 48.0
+distance_fade_shadow = 26.0
+distance_fade_length = 14.0
+spot_range = 26.0
+spot_angle = 48.0

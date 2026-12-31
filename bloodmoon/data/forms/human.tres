@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://scripts/forms/form_config.gd" id="1"]
 [ext_resource type="PackedScene" path="res://assets/characters/hunter/hunter.glb" id="2"]
 [ext_resource type="Script" path="res://scripts/combat/attack_config.gd" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/senses/flashlight.tscn" id="4"]
+[ext_resource type="Texture2D" path="res://assets/ui/form_human.png" id="5"]
 
 [sub_resource type="Resource" id="punch_r"]
 script = ExtResource("3")
@@ -32,6 +34,7 @@ step = 0.6
 script = ExtResource("1")
 display_name = "Human"
 model = ExtResource("2")
+icon = ExtResource("5")
 instinct_drain = -4.0
 clips = Dictionary[StringName, StringName]({
 &"air": &"Jump_Air",
@@ -50,3 +53,4 @@ clips = Dictionary[StringName, StringName]({
 &"walk": &"Walk"
 })
 attacks = Array[ExtResource("3")]([SubResource("punch_r"), SubResource("punch_l")])
+sense = ExtResource("4")

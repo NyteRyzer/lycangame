@@ -1,6 +1,7 @@
 class_name Payphone
 extends Node3D
-## Plays a conversation while the hunter holds the handset.
+## Plays a conversation while the hunter holds something to an ear: a payphone's handset, or
+## a whole mobile phone.
 
 @export var conversation: Conversation
 ## Where the handset sits in the hunter's palm.
@@ -20,6 +21,9 @@ func _call(player: Player) -> void:
 	var in_hand := _handset.duplicate() as Node3D
 	player.hold(in_hand, grip)
 	_handset.visible = false
+	var ringing := get_node_or_null("Noise")  # picked up, so it stops
+	if ringing:
+		ringing.queue_free()
 	hud.show_lines(conversation.lines)
 	await hud.closed
 	in_hand.queue_free()

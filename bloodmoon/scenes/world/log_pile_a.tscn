@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/environments/props/log_pile_a.glb" id="1_lhftf"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tysg4"]
+size = Vector3(6, 0.56, 2.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_utu5w"]
+size = Vector3(6, 0.5, 2.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_28l2h"]
+size = Vector3(6, 0.5, 1.7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l7c2x"]
+size = Vector3(6, 0.5, 1.1)
+
+[node name="LogPileA" type="StaticBody3D"]
+collision_mask = 0
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("1_lhftf")]
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, 0)
+shape = SubResource("BoxShape3D_tysg4")
+
+[node name="Shape2" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.81, 0)
+shape = SubResource("BoxShape3D_utu5w")
+
+[node name="Shape3" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.31, 0)
+shape = SubResource("BoxShape3D_28l2h")
+
+[node name="Shape4" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.82, 0)
+shape = SubResource("BoxShape3D_l7c2x")
