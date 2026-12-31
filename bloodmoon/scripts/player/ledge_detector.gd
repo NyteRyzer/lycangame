@@ -42,10 +42,13 @@ func _top_at(spot: Vector3, feet_height: float) -> Vector3:
 	return hit.position
 
 
-## Room to stand on top, room to rise beside it, and nothing thin in between.
+## Room to stand on top, a way up beside it, and nothing thin in between.
 func _is_clear(feet: Vector3, landing: Vector3) -> bool:
 	var beside := Vector3(feet.x, landing.y, feet.z)
 	if not _player.has_room_at(landing) or not _player.has_room_at(beside):
+		return false
+	# The top of a ceiling is a surface like any other, so look from below as well.
+	if not _ray(feet + Vector3.UP * 0.3, beside + Vector3.UP * _player.height(), true).is_empty():
 		return false
 	var chest := Vector3.UP * 0.6
 	return _ray(beside + chest, landing + chest, false).is_empty()

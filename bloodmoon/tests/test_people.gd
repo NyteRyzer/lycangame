@@ -77,3 +77,42 @@ func test_someone_whose_condition_ends_is_gone() -> void:
 	Chronicle.set_flag(&"joanna_down")
 	await seconds(0.2)
 	check(not joanna.visible and joanna.is_away(), "should be gone once it is decided")
+
+
+## In a narrow room somebody standing in the gap would shut the hunter in.
+func test_makes_way_when_walked_into() -> void:
+	var player := await _hud_and_player(Vector3(0, 0, 3))
+	add_box(Vector3(3, 2, 0.4), Vector3(-2.6, 0, 0))
+	add_box(Vector3(3, 2, 0.4), Vector3(2.6, 0, 0))
+	var mabel := _resident("mabel")
+	await seconds(0.3)
+	player.input_source.move = Vector2(0, 1)
+	await seconds(5.0)
+	check(player.global_position.z < -1.0, "should have been let through, is at %s" % player.global_position)
+	player.input_source.move = Vector2.ZERO
+	player.global_position = Vector3(0, 0, -6)
+	await seconds(4.0)
+	check(mabel.global_position.length() < 0.6, "should have gone back to where they stood, is at %s" % mabel.global_position)
+
+
+func test_somebody_sitting_stays_seated() -> void:
+	var player := await _hud_and_player(Vector3(0, 0, 3))
+	var mabel := _resident("mabel")
+	mabel.pose = &"Sit_Chair"
+	player.input_source.move = Vector2(0, 1)
+	await seconds(3.0)
+	check(mabel.global_position.length() < 0.1, "should have stayed in the chair, is at %s" % mabel.global_position)
+
+
+## Wedged between somebody and a chair, heading past them more than at them.
+func test_makes_way_for_somebody_wedged_beside_them() -> void:
+	var player := await _hud_and_player(Vector3(0.1, 0, 0.9))
+	add_box(Vector3(0.45, 0.9, 0.45), Vector3(0.63, 0, 0.9))
+	_resident("mabel")
+	await seconds(0.3)
+	for i in 60 * 4:
+		var to := Vector3(1.8, 0, -0.3) - player.global_position
+		player.camera.yaw = atan2(-to.x, -to.z)
+		player.input_source.move = Vector2(0, 1) if to.length() > 0.3 else Vector2.ZERO
+		await frames(1)
+	near(player.global_position.x, 1.8, 0.4, "should have got past")

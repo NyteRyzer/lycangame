@@ -19,6 +19,10 @@ const UNSEEN := 34.0
 const NOTICES := 15.0
 const SCARED_FOR := 40.0
 const TELLS := -3
+## Walked into for this long, they step out of the way.
+const PATIENCE := 0.25
+## Nobody in one of these poses gets up for that.
+const SETTLED: Array[StringName] = [&"Sit", &"Sit_Floor", &"Sit_Chair", &"Kneel"]
 
 @export var full_name := ""
 @export_multiline var timetable := ""
@@ -48,6 +52,9 @@ var _playing := &""
 var _talking := false
 var _scared := 0.0
 var _stuck := 0.0
+var _leaned_on := 0.0
+var _aside := 0.0
+var _aside_to := Vector3.ZERO
 var _gone := false
 var _began := false
 var _player: AnimationPlayer
@@ -115,6 +122,9 @@ func _physics_process(delta: float) -> void:
 	var hunter := get_tree().get_first_node_in_group(Player.GROUP) as Player
 	if hunter and not _talking and fears_beasts:
 		_look_out_for(hunter)
+	_aside -= delta
+	if hunter and not _talking and not is_scared():
+		_make_way(hunter, delta)
 	var target := _place.global_position if _place else _here
 	var flat := target - global_position
 	flat.y = 0.0
@@ -124,6 +134,8 @@ func _physics_process(delta: float) -> void:
 		_wants = atan2(to.x, to.z)
 	elif is_scared() and hunter:
 		speed = _run_from(hunter, delta)
+	elif _aside > 0.0:
+		speed = _step_aside(delta)
 	elif flat.length() > 0.45:
 		speed = _walk_to(target, WALK, delta)
 	else:
@@ -227,6 +239,51 @@ func _walk_to(point: Vector3, speed: float, delta: float) -> float:
 	return speed
 
 
+## Lets by somebody who keeps walking into them.
+func _make_way(hunter: Player, delta: float) -> void:
+	var to := _flat(global_position - hunter.global_position)
+	var close := hunter.form.radius + (_shape.shape as CylinderShape3D).radius
+	if _aside > 0.0:
+		if to.length() < close + 0.5:
+			_aside = 1.0  # not back into the gap while they are still in it
+		return
+	var way := hunter.wish()
+	var towards := way.normalized().dot(to.normalized())
+	var held_up := _flat(hunter.get_real_velocity()).length() < 0.4
+	if _clip() in SETTLED or way.length() < 0.3 or to.length() > close + 0.2 or towards < (0.05 if held_up else 0.5):
+		_leaned_on = 0.0
+		return
+	_leaned_on += delta
+	if _leaned_on < PATIENCE:
+		return
+	_leaned_on = 0.0
+	way = way.normalized()
+	var side := way.cross(Vector3.UP)
+	if side.dot(to) < 0.0:
+		side = -side
+	for each: Vector3 in [side, (side + way).normalized(), (way - side).normalized(), -side, way]:
+		var step := each * (close + 0.3)
+		if not test_move(global_transform, step) and _has_floor(global_position + step):
+			_aside = 1.0
+			_aside_to = global_position + step
+			return
+
+
+func _has_floor(point: Vector3) -> bool:
+	var query := PhysicsRayQueryParameters3D.create(point + Vector3.UP * 0.5, point + Vector3.DOWN * 0.5, Player.WORLD)
+	return not get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+
+
+func _step_aside(delta: float) -> float:
+	var to := _flat(_aside_to - global_position)
+	if to.length() < 0.08:
+		return 0.0
+	_wants = atan2(to.x, to.z)
+	var flat := _flat(velocity).move_toward(to.normalized() * WALK * 1.3, 14.0 * delta)
+	velocity = Vector3(flat.x, velocity.y, flat.z)
+	return WALK
+
+
 func _flat(way: Vector3) -> Vector3:
 	return Vector3(way.x, 0.0, way.z)
 
@@ -263,12 +320,16 @@ func _run_from(hunter: Player, delta: float) -> float:
 	return _walk_to(global_position + from.normalized() * 7.0, RUN, delta)
 
 
-func _show(speed: float) -> void:
-	var clip := _pose
+## The pose they hold when nothing else is going on.
+func _clip() -> StringName:
 	for when in poses:
 		if Conditions.met(when):
-			clip = poses[when]
-			break
+			return poses[when]
+	return _pose
+
+
+func _show(speed: float) -> void:
+	var clip := _clip()
 	var rate := 1.0
 	if speed > WALK + 0.1:
 		clip = &"Sprint"

@@ -1685,7 +1685,8 @@ monitoring = false
 script = ExtResource("58_qflge")
 prompt = "Go into the store"
 reach = 1.9
-needs = 0
+needs = 2
+refused = "not like this"
 
 [node name="Shape" type="CollisionShape3D" parent="Village/Doors/DoorToStore/Interactable"]
 shape = SubResource("BoxShape3D_7g65r")
@@ -1707,7 +1708,8 @@ monitoring = false
 script = ExtResource("58_qflge")
 prompt = "Go into the church"
 reach = 1.9
-needs = 0
+needs = 2
+refused = "not like this"
 
 [node name="Shape" type="CollisionShape3D" parent="Village/Doors/DoorToChurch/Interactable"]
 shape = SubResource("BoxShape3D_l6h18")
@@ -1895,7 +1897,8 @@ monitoring = false
 script = ExtResource("58_qflge")
 prompt = "Go into the station"
 reach = 1.9
-needs = 0
+needs = 2
+refused = "not like this"
 
 [node name="Shape" type="CollisionShape3D" parent="Radio/DoorToRadioBooth/Interactable"]
 shape = SubResource("BoxShape3D_o3ekg")
@@ -1967,7 +1970,8 @@ monitoring = false
 script = ExtResource("58_qflge")
 prompt = "Knock and go in"
 reach = 1.9
-needs = 0
+needs = 2
+refused = "not like this"
 
 [node name="Shape" type="CollisionShape3D" parent="Farm/DoorToFarmhouse/Interactable"]
 shape = SubResource("BoxShape3D_be58n")
@@ -2325,7 +2329,8 @@ monitoring = false
 script = ExtResource("58_qflge")
 prompt = "Knock"
 reach = 1.9
-needs = 0
+needs = 2
+refused = "not like this"
 
 [node name="Shape" type="CollisionShape3D" parent="Cabin/DoorToCabin/Interactable"]
 shape = SubResource("BoxShape3D_v8uy2")
@@ -17177,7 +17182,7 @@ beat = PackedVector3Array(0, 0, 0, 5.5, 0, 4.5, -3, 0, 6, -7, 0, 2)
 
 [node name="OnlyWhen" type="Node" parent="Story/DoorGuard"]
 script = ExtResource("130_6imnl")
-condition = "!guard_change"
+condition = "!guard_change !has_files"
 unseen_beyond = 24.0
 
 [node name="GateGuard" type="CharacterBody3D" parent="Story" instance=ExtResource("126_2jnkt")]

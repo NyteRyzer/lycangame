@@ -2860,7 +2860,8 @@ monitoring = false
 script = ExtResource("77_rncyl")
 prompt = "Go up to the room"
 reach = 1.9
-needs = 0
+needs = 2
+refused = "not like this"
 
 [node name="Shape" type="CollisionShape3D" parent="Story/HotelDoor/Interactable"]
 shape = SubResource("BoxShape3D_gmukb")

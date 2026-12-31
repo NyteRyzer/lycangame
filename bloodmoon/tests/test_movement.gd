@@ -260,3 +260,21 @@ func test_starts_facing_the_way_the_scene_turns_it() -> void:
 	near(player.facing_direction().x, 1.0, 0.01, "should face +X")
 	near((-player.camera.global_basis.z).x, 1.0, 0.05, "should look along +X")
 	near(player.rotation.y, 0.0, 0.001, "the body itself stays unturned")
+
+
+## A ledge on the far side of a ceiling is no ledge.
+func test_does_not_climb_through_a_ceiling() -> void:
+	add_floor()
+	add_box(Vector3(6, 2.6, 0.2), Vector3(0, 0, -1.5))
+	add_box(Vector3(6, 0.2, 6), Vector3(0, 2.6, 0))
+	var player := await add_player()
+	for form in player.forms:
+		player.apply_form(form)
+		player.global_position = Vector3(0, 0.02, -0.4)
+		for i in 60 * 4:
+			player.input_source.move = Vector2(0, 1)
+			player.input_source.jump = i % 20 == 0
+			await frames(1)
+			if player.global_position.y > 2.0:
+				break
+		check(player.global_position.y < 2.0, "the %s climbed through the ceiling" % form.display_name)

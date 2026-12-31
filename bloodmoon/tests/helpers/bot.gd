@@ -422,6 +422,21 @@ func be(which: int) -> bool:
 	return fail("could not become %s: '%s', Instinct %.0f" % [player().forms[which].display_name, hud().note_text(), player().instinct.amount])
 
 
+## Gets its breath back before going on: first aid, or a while as something that heals.
+func recover(enough := 0.75) -> void:
+	for i in 40:
+		if lost or player() == null or player().health.is_spent() or player().health.share() >= enough or player().is_hunted():
+			return
+		if player().is_human() and Chronicle.count(&"bandage") > 0:
+			if await hold(&"bandage"):
+				await press(&"use_tool")
+				await wait(0.5)
+		elif player().is_human() and player().instinct.amount > 45.0:
+			await be(1)
+		else:
+			await wait(1.0)
+
+
 func _foe() -> Enemy:
 	var best: Enemy = null
 	var nearest := 45.0
@@ -469,6 +484,9 @@ func fight(limit := 180.0, done := Callable()) -> bool:
 			if quiet > 1.5 and not done.is_valid():
 				note("over, health %.1f to %.1f in %.0f s" % [began, p.health.amount, spent])
 				return true
+			if quiet > 30.0:
+				note("nobody is here to fight")
+				return false
 			continue
 		quiet = 0.0
 		if hud().is_open():

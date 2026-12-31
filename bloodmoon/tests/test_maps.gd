@@ -160,3 +160,66 @@ func test_small_rooms() -> void:
 func test_dark_places() -> void:
 	for map: String in ["cave", "station", "flume_tunnels"]:
 		await _check(map)
+
+
+## Every body jumping at every wall and everything in the room, for a good while. Under a
+## roof one stays under it.
+func _try_to_get_out(name_: String) -> void:
+	Chronicle.reset()
+	var map := (load("res://scenes/locations/%s.tscn" % name_) as PackedScene).instantiate()
+	add_child(map)
+	empty_of_enemies(map)
+	await frames(10)
+	var player: Player = map.get_node("Player")
+	player.input_source = ScriptedInput.new()
+	var start := player.global_position
+	seed(11)
+	for form in player.forms:
+		player.global_position = start
+		player.apply_form(form)
+		player.change_state(&"ground")
+		var above := 0
+		for i in 60 * 22:
+			if i % 50 == 0:
+				player.camera.yaw = randf() * TAU
+			player.input_source.move = Vector2(0, 1)
+			player.input_source.sprint = i % 100 < 50
+			player.input_source.jump = i % 24 == 0
+			await frames(1)
+			if player.is_on_floor():
+				var over := PhysicsRayQueryParameters3D.create(player.chest(), player.chest() + Vector3.UP * 40.0, 1)
+				if map.get_world_3d().direct_space_state.intersect_ray(over).is_empty():
+					above += 1
+		check(above == 0, "%s: the %s got out through the roof, last at %s" % [name_, form.display_name, player.global_position.snapped(Vector3.ONE * 0.1)])
+
+
+func test_nobody_walks_into_a_home_as_a_beast() -> void:
+	var homes := 0
+	for name_: String in ["ashford_block", "county"]:
+		var state := (load(MAPS + name_ + ".tscn") as PackedScene).get_state()
+		var doors: Array[String] = []
+		for i in state.get_node_count():
+			for p in state.get_node_property_count(i):
+				if state.get_node_property_name(i, p) == &"destination":
+					var to := (state.get_node_property_value(i, p) as String).get_file().get_basename()
+					if to in ["hotel_room", "church", "store", "radio_booth", "farmhouse", "cabin"]:
+						doors.append(str(state.get_node_path(i)) + "/Interactable")
+		for i in state.get_node_count():
+			if str(state.get_node_path(i)) in doors:
+				homes += 1
+				var needs := Interactable.Needs.HANDS
+				for p in state.get_node_property_count(i):
+					if state.get_node_property_name(i, p) == &"needs":
+						needs = state.get_node_property_value(i, p)
+				check(needs == Interactable.Needs.HUMAN_HANDS, "%s lets a beast in" % state.get_node_path(i))
+	check(homes == 6, "found %d homes, not 6" % homes)
+
+
+func test_no_way_out_through_the_roof_of_small_rooms() -> void:
+	for name_: String in ["hotel_room", "radio_booth", "farmhouse", "cabin", "store"]:
+		await _try_to_get_out(name_)
+
+
+func test_no_way_out_through_the_roof_of_large_rooms() -> void:
+	for name_: String in ["church", "barn", "station", "cave", "flume_tunnels"]:
+		await _try_to_get_out(name_)
