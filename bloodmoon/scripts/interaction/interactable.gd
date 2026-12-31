@@ -7,6 +7,9 @@ extends Area3D
 signal used(player: Player)
 signal prompt_changed
 
+## What it takes to use this. Paws can still push through something marked ANYONE.
+enum Needs { ANYONE, HANDS, HUMAN_HANDS }
+
 ## What using it does, such as "Open door". Shown beside the key.
 @export var prompt: String = "":
 	set(value):
@@ -15,6 +18,7 @@ signal prompt_changed
 ## How far away, along the ground, it can be used from.
 @export var reach := 1.5
 @export var enabled := true
+@export var needs := Needs.HANDS
 
 
 func _init() -> void:
@@ -26,6 +30,13 @@ func _init() -> void:
 func can_interact(player: Player) -> bool:
 	var to := global_position - player.global_position
 	return enabled and Vector2(to.x, to.z).length() <= reach
+
+
+## Why this form cannot use it, or nothing if it can.
+func refusal(form: FormConfig) -> String:
+	if form.hands >= (needs as int):
+		return ""
+	return "needs hands" if needs == Needs.HANDS else "needs human hands"
 
 
 func interact(player: Player) -> void:

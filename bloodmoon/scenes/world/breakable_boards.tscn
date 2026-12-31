@@ -1,0 +1,105 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/breakable.gd" id="1_orf75"]
+[ext_resource type="Script" path="res://scripts/combat/hittable.gd" id="2_sanxh"]
+[ext_resource type="Material" path="res://assets/materials/wood_old.tres" id="3_0prv2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f46k2"]
+size = Vector3(1.9, 2.6, 0.16)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3n4no"]
+size = Vector3(1.9, 2.6, 0.16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_op2pp"]
+material = ExtResource("3_0prv2")
+size = Vector3(2.0621552, 0.25010312, 0.035)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7ni54"]
+material = ExtResource("3_0prv2")
+size = Vector3(2.1206706, 0.24334449, 0.035)
+
+[sub_resource type="BoxMesh" id="BoxMesh_csht0"]
+material = ExtResource("3_0prv2")
+size = Vector3(2.0652206, 0.23559403, 0.035)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2dwbx"]
+material = ExtResource("3_0prv2")
+size = Vector3(1.9852499, 0.23910163, 0.035)
+
+[sub_resource type="BoxMesh" id="BoxMesh_n6xkv"]
+material = ExtResource("3_0prv2")
+size = Vector3(2.0172052, 0.24672425, 0.035)
+
+[sub_resource type="BoxMesh" id="BoxMesh_u8tgs"]
+material = ExtResource("3_0prv2")
+size = Vector3(2.0694375, 0.24514604, 0.035)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0xw8r"]
+material = ExtResource("3_0prv2")
+size = Vector3(1.9754894, 0.22531247, 0.035)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wx5j7"]
+material = ExtResource("3_0prv2")
+size = Vector3(2.0560524, 0.20504057, 0.035)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3qgrx"]
+material = ExtResource("3_0prv2")
+size = Vector3(2.9, 0.2, 0.035)
+
+[node name="BreakableBoards" type="StaticBody3D"]
+collision_mask = 0
+script = ExtResource("1_orf75")
+toughness = 2.0
+health = 4.0
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+shape = SubResource("BoxShape3D_f46k2")
+
+[node name="Hittable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_sanxh")
+
+[node name="Shape" type="CollisionShape3D" parent="Hittable"]
+shape = SubResource("BoxShape3D_3n4no")
+
+[node name="Pieces" type="Node3D" parent="."]
+
+[node name="Plank" type="MeshInstance3D" parent="Pieces"]
+transform = Transform3D(0.99310976, -0.1171881, 0, 0.1171881, 0.99310976, 0, 0, 0, 1, -0.021890823, 1.14, 0.03)
+mesh = SubResource("BoxMesh_op2pp")
+
+[node name="Plank2" type="MeshInstance3D" parent="Pieces"]
+transform = Transform3D(0.99448884, 0.10484234, 0, -0.10484234, 0.99448884, 0, 0, 0, 1, 0.03111599, 2.1, -0.01)
+mesh = SubResource("BoxMesh_7ni54")
+
+[node name="Plank3" type="MeshInstance3D" parent="Pieces"]
+transform = Transform3D(0.9971534, 0.07539966, 0, -0.07539966, 0.9971534, 0, 0, 0, 1, 0.048590776, 0.18, -0.01)
+mesh = SubResource("BoxMesh_csht0")
+
+[node name="Plank4" type="MeshInstance3D" parent="Pieces"]
+transform = Transform3D(0.9978748, 0.06516062, 0, -0.06516062, 0.9978748, 0, 0, 0, 1, 0.04737137, 1.78, 0.03)
+mesh = SubResource("BoxMesh_2dwbx")
+
+[node name="Plank5" type="MeshInstance3D" parent="Pieces"]
+transform = Transform3D(0.996851, -0.07929727, 0, 0.07929727, 0.996851, 0, 0, 0, 1, 0.029581074, 0.82, -0.01)
+mesh = SubResource("BoxMesh_n6xkv")
+
+[node name="Plank6" type="MeshInstance3D" parent="Pieces"]
+transform = Transform3D(0.9969625, -0.07788361, 0, 0.07788361, 0.9969625, 0, 0, 0, 1, 0.049958665, 2.42, 0.03)
+mesh = SubResource("BoxMesh_u8tgs")
+
+[node name="Plank7" type="MeshInstance3D" parent="Pieces"]
+transform = Transform3D(0.993673, -0.112311766, 0, 0.112311766, 0.993673, 0, 0, 0, 1, -0.03381437, 0.5, 0.03)
+mesh = SubResource("BoxMesh_0xw8r")
+
+[node name="Plank8" type="MeshInstance3D" parent="Pieces"]
+transform = Transform3D(0.9999192, 0.012715469, 0, -0.012715469, 0.9999192, 0, 0, 0, 1, -0.0130727105, 1.46, -0.01)
+mesh = SubResource("BoxMesh_wx5j7")
+
+[node name="Plank9" type="MeshInstance3D" parent="Pieces"]
+transform = Transform3D(0.64278764, -0.76604444, 0, 0.76604444, 0.64278764, 0, 0, 0, 1, 0, 1.3, 0.07)
+mesh = SubResource("BoxMesh_3qgrx")

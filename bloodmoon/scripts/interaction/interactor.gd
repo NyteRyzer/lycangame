@@ -6,7 +6,6 @@ signal current_changed(interactable: Interactable)
 
 ## How far to look. Each interactable sets its own reach within this.
 const SEARCH := 2.0
-const CHEST := Vector3.UP * 1.2
 
 var current: Interactable
 
@@ -31,7 +30,7 @@ func _physics_process(_delta: float) -> void:
 
 
 func use_current() -> bool:
-	if not is_instance_valid(current):
+	if not is_instance_valid(current) or current.refusal(_player.form) != "":
 		return false
 	current.interact(_player)
 	return true
@@ -40,7 +39,7 @@ func use_current() -> bool:
 func _best() -> Interactable:
 	var query := PhysicsShapeQueryParameters3D.new()
 	query.shape = _probe
-	query.transform.origin = _player.global_position + CHEST
+	query.transform.origin = _player.chest()
 	query.collision_mask = 4
 	query.collide_with_areas = true
 	query.collide_with_bodies = false
@@ -48,7 +47,7 @@ func _best() -> Interactable:
 	var best_score := INF
 	for hit in _player.get_world_3d().direct_space_state.intersect_shape(query, 8):
 		var found := hit.collider as Interactable
-		if found == null or not found.can_interact(_player) or not _in_sight(found):
+		if found == null or not found.can_interact(_player) or not _player.can_see(found):
 			continue
 		var to := found.global_position - _player.global_position
 		to.y = 0.0
@@ -61,11 +60,3 @@ func _best() -> Interactable:
 			best = found
 			best_score = score
 	return best
-
-
-## False if something other than the object itself is in the way.
-func _in_sight(target: Interactable) -> bool:
-	var query := PhysicsRayQueryParameters3D.create(
-			_player.global_position + CHEST, target.global_position, 1, [_player.get_rid()])
-	var hit := _player.get_world_3d().direct_space_state.intersect_ray(query)
-	return hit.is_empty() or (target.owner != null and target.owner.is_ancestor_of(hit.collider))

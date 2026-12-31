@@ -8,3 +8,7 @@ var sprint := false
 var jump := false
 var dodge := false
 var interact := false
+var attack := false
+var sense := false
+## Which of Player.forms to change into, or -1.
+var form := -1

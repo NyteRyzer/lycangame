@@ -1,4 +1,4 @@
-"""Small glTF reader and GLB writer. Only what build_hunter.py needs."""
+"""Small glTF reader and GLB writer. Only what the build scripts here need."""
 import json
 import os
 import struct
@@ -50,7 +50,7 @@ class GlbWriter:
     """Collects accessors into one binary chunk and writes a .glb."""
 
     def __init__(self):
-        self.json = {"asset": {"version": "2.0", "generator": "bloodmoon build_hunter.py"},
+        self.json = {"asset": {"version": "2.0", "generator": "bloodmoon tools"},
                      "accessors": [], "bufferViews": [], "images": [], "textures": [],
                      "samplers": [{"magFilter": 9729, "minFilter": 9987}], "materials": [],
                      "meshes": [], "nodes": [], "skins": [], "animations": []}

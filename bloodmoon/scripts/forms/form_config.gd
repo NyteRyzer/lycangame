@@ -1,12 +1,18 @@
 class_name FormConfig
 extends Resource
-## Everything that makes one form move and look different from another.
+## Everything that makes one form move, fight and look different from another.
 ##
 ## The hunter, the hybrid and the full wolf share one player controller. Each is one of
 ## these resources in data/forms/.
 
+## What this form can do with its hands. See Interactable.needs.
+enum Hands { NONE, CLAWS, HUMAN }
+
 @export var display_name: String = ""
 @export var model: PackedScene
+## Outline shown in the form selector.
+@export var icon: Texture2D
+@export var hands := Hands.HUMAN
 
 @export_group("Ground")
 @export var walk_speed: float = 2.2
@@ -44,6 +50,10 @@ extends Resource
 @export var radius: float = 0.3
 @export var stand_height: float = 1.8
 @export var slide_height: float = 0.85
+## How far a long body reaches ahead of and behind its middle. Zero for an upright one.
+## It leans away from walls and tilts with the ground.
+@export var nose: float = 0.0
+@export var rump: float = 0.0
 @export var hand_bone: StringName = &"hand_r"
 
 @export_group("Animation")
@@ -52,6 +62,28 @@ extends Resource
 ## Ground speed at which the walk and sprint clips' feet do not skate.
 @export var walk_clip_speed: float = 1.6
 @export var sprint_clip_speed: float = 3.9
+
+@export_group("Attack")
+## Pressing attack again carries on to the next of these.
+@export var attacks: Array[AttackConfig] = []
+## Used instead when attacking at a run. Leave empty for none.
+@export var running_attack: AttackConfig
+
+@export_group("Sense")
+## A scene whose root is a Sense.
+@export var sense: PackedScene
+
+@export_group("Instinct")
+## Spent on changing into this form.
+@export var instinct_cost: float = 0.0
+## Spent every second in this form. Below zero, it comes back instead.
+@export var instinct_drain: float = 0.0
+
+@export_group("Camera")
+@export var camera_distance: float = 3.1
+## Height of the point the camera turns around, standing and sliding.
+@export var camera_height: float = 1.58
+@export var camera_low_height: float = 0.72
 
 
 func jump_velocity() -> float:

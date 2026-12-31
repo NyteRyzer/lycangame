@@ -6,6 +6,9 @@ var sprint := false
 var jump := false
 var dodge := false
 var interact := false
+var attack := false
+var sense := false
+var form := -1
 
 
 func poll() -> PlayerIntent:
@@ -15,7 +18,13 @@ func poll() -> PlayerIntent:
 	intent.jump = jump
 	intent.dodge = dodge
 	intent.interact = interact
+	intent.attack = attack
+	intent.sense = sense
+	intent.form = form
 	jump = false
 	dodge = false
 	interact = false
+	attack = false
+	sense = false
+	form = -1
 	return intent

@@ -7,11 +7,7 @@ extends Node3D
 
 const PITCH_LIMIT := deg_to_rad(65.0)
 
-@export var distance := 3.1
 @export var shoulder := 0.45
-## Height of the point the camera turns around, standing and sliding.
-@export var height := 1.58
-@export var low_height := 0.72
 @export var fov := 62.0
 @export var sprint_fov := 70.0
 ## Radians turned per pixel of mouse movement.
@@ -24,8 +20,10 @@ var yaw := 0.0
 ## Positive looks up.
 var pitch := deg_to_rad(-8.0)
 
-var _reach := distance
-var _pivot_height := height
+var _distance := 3.1
+var _reach := 3.1
+var _pivot_height := 1.58
+var _shake := 0.0
 var _probe := SphereShape3D.new()
 
 @onready var camera: Camera3D = $Camera3D
@@ -48,6 +46,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## Turns the view, in radians. Positive x turns right, positive y looks up.
 func apply_look(amount: Vector2) -> void:
+	if _player.choosing:  # the same stick and mouse are pointing at a form
+		return
 	yaw = wrapf(yaw - amount.x, -PI, PI)
 	pitch = clampf(pitch + (-amount.y if invert_y else amount.y), -PITCH_LIMIT, PITCH_LIMIT)
 	_player.view_yaw = yaw
@@ -60,7 +60,9 @@ func _process(delta: float) -> void:
 
 
 func _follow(delta: float) -> void:
-	_pivot_height = lerpf(_pivot_height, low_height if _player.is_low() else height, 1.0 - exp(-10.0 * delta))
+	var form := _player.form
+	_pivot_height = lerpf(_pivot_height, form.camera_low_height if _player.is_low() else form.camera_height, 1.0 - exp(-8.0 * delta))
+	_distance = lerpf(_distance, form.camera_distance, 1.0 - exp(-4.0 * delta))
 	var feet := _player.get_global_transform_interpolated().origin + Vector3.UP * _player.model_drop()
 	var turn := Basis(Vector3.UP, yaw) * Basis(Vector3.RIGHT, pitch)
 
@@ -68,15 +70,22 @@ func _follow(delta: float) -> void:
 	var pivot := feet + Vector3.UP * _pivot_height
 	var side := Basis(Vector3.UP, yaw) * Vector3.RIGHT * shoulder
 	pivot += side * _clear_share(pivot, side)
-	var back := turn * Vector3.BACK * distance
-	var room := distance * _clear_share(pivot, back)
+	var back := turn * Vector3.BACK * _distance
+	var room := _distance * _clear_share(pivot, back)
 	# Snap in at once so walls never show, ease back out.
 	_reach = room if room < _reach else lerpf(_reach, room, 1.0 - exp(-6.0 * delta))
 
-	global_transform = Transform3D(turn, pivot + back.normalized() * _reach)
+	_shake *= exp(-9.0 * delta)
+	var jolt := Vector3(randf_range(-1, 1), randf_range(-1, 1), 0.0) * _shake
+	global_transform = Transform3D(turn, pivot + back.normalized() * _reach + turn * jolt)
 	_player.set_body_visible(_reach > 0.6)
 	var fast := clampf(inverse_lerp(_player.form.walk_speed, _player.form.sprint_speed, _player.horizontal_speed()), 0.0, 1.0)
 	camera.fov = lerpf(camera.fov, lerpf(fov, sprint_fov, fast), 1.0 - exp(-5.0 * delta))
+
+
+## Knocks the view about. The amount is in metres and dies away quickly.
+func shake(amount: float) -> void:
+	_shake = maxf(_shake, amount)
 
 
 ## How much of this movement the camera can make before touching something, from 0 to 1.

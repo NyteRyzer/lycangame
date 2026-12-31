@@ -31,6 +31,29 @@ func hand() -> Node3D:
 	return _hand
 
 
+## Clips can also be asked for by name. Attacks do, because each form has its own.
+func play_clip(clip: StringName, blend: float, rate: float) -> void:
+	_hold_for = 0.0
+	_role = clip
+	_player.clear_queue()
+	_player.speed_scale = rate
+	_player.play(clip, blend)
+
+
+func length_of(clip: StringName) -> float:
+	return _player.get_animation(clip).length
+
+
+## Holds the current pose, then carries on from it.
+func set_frozen(frozen: bool) -> void:
+	_player.active = not frozen
+
+
+## What was last asked for: a role, or a clip played by name.
+func current_role() -> StringName:
+	return _role
+
+
 func has_role(role: StringName) -> bool:
 	return _form.clips.has(role) and _player.has_animation(_form.clips[role])
 

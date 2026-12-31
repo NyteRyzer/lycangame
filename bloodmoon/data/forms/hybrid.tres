@@ -1,0 +1,98 @@
+[gd_resource type="Resource" script_class="FormConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/forms/form_config.gd" id="1"]
+[ext_resource type="PackedScene" path="res://assets/characters/hybrid/hybrid.tscn" id="2"]
+[ext_resource type="Script" path="res://scripts/combat/attack_config.gd" id="3"]
+
+[sub_resource type="Resource" id="claw_r"]
+script = ExtResource("3")
+clip = &"Claw_R"
+time = 0.46
+hit_from = 0.2
+hit_until = 0.32
+power = 2.0
+reach = 1.0
+height = 1.2
+width = 0.75
+step = 1.0
+
+[sub_resource type="Resource" id="claw_l"]
+script = ExtResource("3")
+clip = &"Claw_L"
+time = 0.46
+hit_from = 0.18
+hit_until = 0.3
+power = 2.0
+reach = 1.0
+height = 1.2
+width = 0.75
+step = 1.0
+
+[sub_resource type="Resource" id="slam"]
+script = ExtResource("3")
+clip = &"Slam"
+time = 0.9
+hit_from = 0.46
+hit_until = 0.6
+power = 3.5
+reach = 1.2
+height = 0.9
+width = 0.95
+step = 1.6
+
+[sub_resource type="Resource" id="slam_run"]
+script = ExtResource("3")
+clip = &"Slam"
+time = 0.85
+hit_from = 0.3
+hit_until = 0.6
+power = 3.5
+reach = 1.1
+height = 0.9
+width = 1.0
+leap = Vector2(8.0, 4.6)
+
+[resource]
+script = ExtResource("1")
+display_name = "Hybrid"
+model = ExtResource("2")
+hands = 1
+walk_speed = 2.6
+sprint_speed = 7.0
+acceleration = 17.0
+deceleration = 21.0
+turn_speed = 10.0
+step_height = 0.45
+jump_height = 2.0
+slide_speed = 9.5
+slide_time = 0.5
+slide_cooldown = 0.5
+crawl_speed = 1.3
+climb_max = 2.9
+climb_time = 0.45
+radius = 0.42
+stand_height = 2.1
+slide_height = 1.2
+walk_clip_speed = 1.85
+sprint_clip_speed = 4.5
+instinct_cost = 20.0
+instinct_drain = 0.6
+camera_distance = 3.7
+camera_height = 1.95
+camera_low_height = 1.05
+clips = Dictionary[StringName, StringName]({
+&"air": &"Jump_Air",
+&"change_in": &"Change_In",
+&"change_out": &"Change_Out",
+&"climb": &"Climb",
+&"idle": &"Idle",
+&"jump": &"Jump_Start",
+&"land": &"Jump_Land",
+&"slide": &"Low",
+&"slide_exit": &"Dart_End",
+&"slide_start": &"Dart_Start",
+&"sprint": &"Sprint",
+&"walk": &"Walk"
+})
+attacks = Array[ExtResource("3")]([SubResource("claw_r"), SubResource("claw_l"), SubResource("slam")])
+running_attack = SubResource("slam_run")

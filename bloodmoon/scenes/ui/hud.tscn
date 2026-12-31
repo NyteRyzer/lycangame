@@ -5,6 +5,9 @@
 [ext_resource type="FontFile" path="res://assets/fonts/barlow_condensed_600.woff2" id="3"]
 [ext_resource type="FontFile" path="res://assets/fonts/bebas_neue.woff2" id="4"]
 
+[ext_resource type="Script" path="res://scripts/ui/form_wheel.gd" id="5"]
+[ext_resource type="Script" path="res://scripts/ui/instinct_meter.gd" id="6"]
+
 [sub_resource type="StyleBoxFlat" id="key"]
 content_margin_left = 11.0
 content_margin_top = 1.0
@@ -97,6 +100,44 @@ offset_bottom = -34.0
 grow_vertical = 0
 label_settings = SubResource("soft")
 vertical_alignment = 2
+
+[node name="Status" type="VBoxContainer" parent="Root"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -190.0
+offset_top = -176.0
+offset_right = -40.0
+offset_bottom = -30.0
+mouse_filter = 2
+
+[node name="Meter" type="Control" parent="Root/Status"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(118, 104)
+layout_mode = 2
+size_flags_horizontal = 8
+mouse_filter = 2
+script = ExtResource("6")
+
+[node name="FormName" type="Label" parent="Root/Status"]
+unique_name_in_owner = true
+layout_mode = 2
+label_settings = SubResource("soft")
+horizontal_alignment = 2
+
+[node name="Note" type="Label" parent="Root"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchor_top = 0.7
+anchor_right = 1.0
+anchor_bottom = 0.75
+label_settings = SubResource("prompt")
+horizontal_alignment = 1
 
 [node name="Prompt" type="CenterContainer" parent="Root"]
 unique_name_in_owner = true
@@ -202,6 +243,18 @@ text = "[E]  Put it back"
 label_settings = SubResource("soft")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="FormWheel" type="Control" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("5")
+font = ExtResource("2")
+title_font = ExtResource("4")
 
 [node name="Pause" type="ColorRect" parent="Root"]
 unique_name_in_owner = true

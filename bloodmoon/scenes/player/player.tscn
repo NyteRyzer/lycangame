@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player.gd" id="1"]
 [ext_resource type="Resource" path="res://data/forms/human.tres" id="2"]
@@ -7,6 +7,12 @@
 [ext_resource type="Script" path="res://scripts/player/player_input.gd" id="5"]
 [ext_resource type="Script" path="res://scripts/player/third_person_camera.gd" id="6"]
 [ext_resource type="Script" path="res://scripts/interaction/interactor.gd" id="7"]
+
+[ext_resource type="Script" path="res://scripts/forms/form_config.gd" id="8"]
+[ext_resource type="Resource" path="res://data/forms/hybrid.tres" id="9"]
+[ext_resource type="Resource" path="res://data/forms/wolf.tres" id="10"]
+[ext_resource type="Script" path="res://scripts/forms/instinct.gd" id="11"]
+[ext_resource type="PackedScene" path="res://scenes/effects/change_burst.tscn" id="12"]
 
 [sub_resource type="CylinderShape3D" id="shape"]
 resource_local_to_scene = true
@@ -20,7 +26,8 @@ collision_mask = 1
 floor_snap_length = 0.36
 floor_max_angle = 0.8
 script = ExtResource("1")
-form = ExtResource("2")
+change_effect = ExtResource("12")
+forms = Array[ExtResource("8")]([ExtResource("2"), ExtResource("9"), ExtResource("10")])
 
 [node name="Shape" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
@@ -39,6 +46,9 @@ script = ExtResource("4")
 
 [node name="Interactor" type="Node" parent="."]
 script = ExtResource("7")
+
+[node name="Instinct" type="Node" parent="."]
+script = ExtResource("11")
 
 [node name="CameraRig" type="Node3D" parent="."]
 script = ExtResource("6")

@@ -354,6 +354,48 @@ def cut_clip(library, rig, name, stand):
     return poses, rate
 
 
+def strike(library, rig, clip, start, end, mirrored=False):
+    """A blow from the library, kept on the spot. The game moves the body forward itself."""
+    poses = [p.copy() for p in read_clip(library, rig, clip)[round(start * FPS) : round(end * FPS) + 1]]
+    if mirrored:
+        poses = [p.mirrored() for p in poses]
+    for p in poses:
+        p.hips[[0, 2]] = rig.rest_pos["pelvis"][[0, 2]]
+    return poses
+
+
+def through(keys):
+    """Poses at FPS through (seconds, pose) keys, easing in and out of each."""
+    out = []
+    for f in range(round(keys[-1][0] * FPS) + 1):
+        t = f / FPS
+        i = min(max(sum(k[0] <= t for k in keys) - 1, 0), len(keys) - 2)
+        (ta, a), (tb, b) = keys[i], keys[i + 1]
+        u = np.clip((t - ta) / (tb - ta), 0, 1)
+        out.append(a.blend(b, u * u * (3 - 2 * u)))
+    return out
+
+
+def make_change_out(library, rig, stand):
+    """Doubles over and shudders. The model is swapped at the end."""
+    pain = read_clip(library, rig, "Chest_Open")
+    low, lower = pain[15].copy(), pain[17].copy()
+    for p, twist, dip in ((low, 9, 0.03), (lower, -9, 0.12)):
+        for bone in ("spine_02", "spine_03", "neck_01"):
+            p.bend(bone, rot("x", 9) @ rot("y", twist / 2))
+        p.hips[1] -= dip
+    return ground(through([(0, stand), (0.16, low), (0.26, lower), (0.35, low), (0.45, lower), (0.55, lower)]))
+
+
+def make_change_in(library, rig, stand):
+    """Comes to on hands and knees and gets up."""
+    poses = [p.copy() for p in read_clip(library, rig, "LayToIdle")[22:]]
+    for i, p in enumerate(poses):
+        p.hips[[0, 2]] = rig.rest_pos["pelvis"][[0, 2]]
+        poses[i] = p.blend(stand, np.clip((i - len(poses) + 8) / 7, 0, 1))
+    return poses
+
+
 # ----------------------------------------------------------------- clothes
 
 class Body:
@@ -829,6 +871,10 @@ def main(packs):
     out.clip("Sprint_Loop", make_sprint(library, rig))
     for name in CLIPS:
         out.clip(name, *cut_clip(library, rig, name, idle[0]))
+    out.clip("Punch_R", strike(library, rig, "Melee_Hook", 0.10, 0.47))
+    out.clip("Punch_L", strike(library, rig, "Melee_Hook", 0.10, 0.47, mirrored=True))
+    out.clip("Change_Out", make_change_out(library, rig, idle[0]))
+    out.clip("Change_In", make_change_in(library, rig, idle[0]))
     out.glb.save(os.path.join(OUT, "hunter.glb"))
     print("hunter.glb", os.path.getsize(os.path.join(OUT, "hunter.glb")) // 1024, "KB")
 

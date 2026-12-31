@@ -1,0 +1,139 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/breakable.gd" id="1_wxspk"]
+[ext_resource type="Script" path="res://scripts/combat/hittable.gd" id="2_2l285"]
+[ext_resource type="Material" path="res://assets/materials/wood_old.tres" id="3_113ba"]
+[ext_resource type="PackedScene" path="res://assets/environments/props/crate_medium.glb" id="4_a26va"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vhwlp"]
+size = Vector3(1, 0.95, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_agvdo"]
+size = Vector3(1, 0.95, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hl3rl"]
+material = ExtResource("3_113ba")
+size = Vector3(0.95, 0.16, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_eevo4"]
+material = ExtResource("3_113ba")
+size = Vector3(0.95, 0.16, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wosaw"]
+material = ExtResource("3_113ba")
+size = Vector3(0.95, 0.16, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_m52ue"]
+material = ExtResource("3_113ba")
+size = Vector3(0.95, 0.16, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cax2x"]
+material = ExtResource("3_113ba")
+size = Vector3(0.95, 0.16, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_njsk3"]
+material = ExtResource("3_113ba")
+size = Vector3(0.03, 0.16, 0.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fvirk"]
+material = ExtResource("3_113ba")
+size = Vector3(0.03, 0.16, 0.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vi2tf"]
+material = ExtResource("3_113ba")
+size = Vector3(0.03, 0.16, 0.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jlqda"]
+material = ExtResource("3_113ba")
+size = Vector3(0.03, 0.16, 0.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_365yd"]
+material = ExtResource("3_113ba")
+size = Vector3(0.03, 0.16, 0.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ns1nt"]
+material = ExtResource("3_113ba")
+size = Vector3(0.18, 0.03, 0.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_84ha8"]
+material = ExtResource("3_113ba")
+size = Vector3(0.18, 0.03, 0.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_f8fvq"]
+material = ExtResource("3_113ba")
+size = Vector3(0.18, 0.03, 0.9)
+
+[node name="BreakableCrate" type="StaticBody3D"]
+collision_mask = 0
+script = ExtResource("1_wxspk")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+shape = SubResource("BoxShape3D_vhwlp")
+
+[node name="Hittable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_2l285")
+
+[node name="Shape" type="CollisionShape3D" parent="Hittable"]
+shape = SubResource("BoxShape3D_agvdo")
+
+[node name="Pieces" type="Node3D" parent="."]
+
+[node name="Plank" type="MeshInstance3D" parent="Pieces"]
+transform = Transform3D(0.9945219, 0.104528464, 0, -0.104528464, 0.9945219, 0, 0, 0, 1, 0, 0.1, -0.46)
+mesh = SubResource("BoxMesh_hl3rl")
+
+[node name="Plank2" type="MeshInstance3D" parent="Pieces"]
+transform = Transform3D(0.9986295, 0.05233596, 0, -0.05233596, 0.9986295, 0, 0, 0, 1, 0, 0.29, 0.46)
+mesh = SubResource("BoxMesh_eevo4")
+
+[node name="Plank3" type="MeshInstance3D" parent="Pieces"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, -0.46)
+mesh = SubResource("BoxMesh_wosaw")
+
+[node name="Plank4" type="MeshInstance3D" parent="Pieces"]
+transform = Transform3D(0.9986295, -0.05233596, 0, 0.05233596, 0.9986295, 0, 0, 0, 1, 0, 0.67, 0.46)
+mesh = SubResource("BoxMesh_m52ue")
+
+[node name="Plank5" type="MeshInstance3D" parent="Pieces"]
+transform = Transform3D(0.9945219, -0.104528464, 0, 0.104528464, 0.9945219, 0, 0, 0, 1, 0, 0.86, -0.46)
+mesh = SubResource("BoxMesh_cax2x")
+
+[node name="Plank6" type="MeshInstance3D" parent="Pieces"]
+transform = Transform3D(1, 0, 0, 0, 0.99026805, 0.1391731, 0, -0.1391731, 0.99026805, -0.46, 0.1, 0)
+mesh = SubResource("BoxMesh_njsk3")
+
+[node name="Plank7" type="MeshInstance3D" parent="Pieces"]
+transform = Transform3D(1, 0, 0, 0, 0.9975641, 0.06975647, 0, -0.06975647, 0.9975641, 0.46, 0.29, 0)
+mesh = SubResource("BoxMesh_fvirk")
+
+[node name="Plank8" type="MeshInstance3D" parent="Pieces"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.46, 0.48, 0)
+mesh = SubResource("BoxMesh_vi2tf")
+
+[node name="Plank9" type="MeshInstance3D" parent="Pieces"]
+transform = Transform3D(1, 0, 0, 0, 0.9975641, -0.06975647, 0, 0.06975647, 0.9975641, 0.46, 0.67, 0)
+mesh = SubResource("BoxMesh_jlqda")
+
+[node name="Plank10" type="MeshInstance3D" parent="Pieces"]
+transform = Transform3D(1, 0, 0, 0, 0.99026805, -0.1391731, 0, 0.1391731, 0.99026805, -0.46, 0.86, 0)
+mesh = SubResource("BoxMesh_365yd")
+
+[node name="Plank11" type="MeshInstance3D" parent="Pieces"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.9, 0)
+mesh = SubResource("BoxMesh_ns1nt")
+
+[node name="Plank12" type="MeshInstance3D" parent="Pieces"]
+transform = Transform3D(0.9945219, 0, 0.104528464, 0, 1, 0, -0.104528464, 0, 0.9945219, 0, 0.9, 0)
+mesh = SubResource("BoxMesh_84ha8")
+
+[node name="Plank13" type="MeshInstance3D" parent="Pieces"]
+transform = Transform3D(0.9781476, 0, 0.2079117, 0, 1, 0, -0.2079117, 0, 0.9781476, 0.3, 0.9, 0)
+mesh = SubResource("BoxMesh_f8fvq")
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("4_a26va")]
+transform = Transform3D(0.8333333, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)

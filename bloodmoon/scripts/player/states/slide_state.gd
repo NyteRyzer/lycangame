@@ -3,24 +3,35 @@ extends PlayerState
 ## The dodge: a fast, low slide. If it ends under something low, the hunter crawls until
 ## there is room to stand.
 
+const STUCK_BLEND := 0.2
+
 var _time := 0.0
 var _direction := Vector3.ZERO
 var _off_floor_for := 0.0
 
 
-func enter(_data: Variant) -> void:
-	_time = 0.0
+## Pass true to start already stuck low, with no dash.
+func enter(stuck: Variant) -> void:
+	_time = player.form.slide_time if stuck else 0.0
 	_off_floor_for = 0.0
 	var wish := player.wish()
 	_direction = wish.normalized() if wish.length() > 0.2 else player.facing_direction()
 	player.facing = atan2(_direction.x, _direction.z)
 	player.crouch_low()
+	if stuck:
+		player.animator.play(&"slide", STUCK_BLEND)
+		return
 	player.animator.play(&"slide_start", 0.08, 1.5)
 	player.animator.queue(&"slide")
 
 
 func exit() -> void:
 	player.slide_ready_in = player.form.slide_cooldown
+
+
+## Past the dash, and only still low because there is no room to stand.
+func is_stuck() -> bool:
+	return _time >= player.form.slide_time
 
 
 func update(delta: float) -> void:

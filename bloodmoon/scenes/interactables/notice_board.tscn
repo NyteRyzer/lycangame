@@ -28,6 +28,7 @@ shape = SubResource("board")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0.1)
 script = ExtResource("2")
 prompt = "Read notice"
+needs = 2
 reach = 1.5
 
 [node name="Shape" type="CollisionShape3D" parent="Interactable"]

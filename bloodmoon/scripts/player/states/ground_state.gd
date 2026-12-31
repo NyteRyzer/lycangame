@@ -18,6 +18,10 @@ func update(delta: float) -> void:
 
 	if player.intent.interact and player.interactor.use_current():
 		return
+	if player.intent.attack and not form.attacks.is_empty():
+		var running := form.running_attack != null and player.horizontal_speed() > lerpf(form.walk_speed, form.sprint_speed, 0.6)
+		player.change_state(&"attack", true if running else 0)
+		return
 	if player.take_jump():
 		var toward := wish.normalized() if wish.length() > 0.2 else player.facing_direction()
 		var ledge := player.ledges.find(toward, CLIMB_REACH)

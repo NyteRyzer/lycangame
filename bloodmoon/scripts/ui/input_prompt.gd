@@ -5,7 +5,13 @@ extends RefCounted
 const PAD_NAMES: Dictionary[JoyButton, String] = {
 	JOY_BUTTON_A: "A", JOY_BUTTON_B: "B", JOY_BUTTON_X: "X", JOY_BUTTON_Y: "Y",
 	JOY_BUTTON_LEFT_SHOULDER: "LB", JOY_BUTTON_RIGHT_SHOULDER: "RB",
+	JOY_BUTTON_DPAD_LEFT: "D-pad left", JOY_BUTTON_DPAD_UP: "D-pad up", JOY_BUTTON_DPAD_RIGHT: "D-pad right",
 	JOY_BUTTON_START: "Start", JOY_BUTTON_BACK: "Back",
+}
+
+
+const MOUSE_NAMES: Dictionary[MouseButton, String] = {
+	MOUSE_BUTTON_LEFT: "Left mouse", MOUSE_BUTTON_RIGHT: "Right mouse", MOUSE_BUTTON_MIDDLE: "Middle mouse",
 }
 
 
@@ -14,6 +20,10 @@ static func label_for(action: StringName, on_pad: bool) -> String:
 		if on_pad and event is InputEventJoypadButton:
 			var button := (event as InputEventJoypadButton).button_index
 			return PAD_NAMES.get(button, "Button %d" % button)
+		if on_pad and event is InputEventJoypadMotion:
+			match (event as InputEventJoypadMotion).axis:
+				JOY_AXIS_TRIGGER_LEFT: return "LT"
+				JOY_AXIS_TRIGGER_RIGHT: return "RT"
 		if not on_pad and event is InputEventKey:
 			var key := event as InputEventKey
 			var code := key.keycode
@@ -21,5 +31,6 @@ static func label_for(action: StringName, on_pad: bool) -> String:
 				code = DisplayServer.keyboard_get_keycode_from_physical(key.physical_keycode)
 			return OS.get_keycode_string(code if code != KEY_NONE else key.physical_keycode)
 		if not on_pad and event is InputEventMouseButton:
-			return "Mouse %d" % (event as InputEventMouseButton).button_index
+			var button := (event as InputEventMouseButton).button_index
+			return MOUSE_NAMES.get(button, "Mouse %d" % button)
 	return "?"
