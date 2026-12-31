@@ -1,0 +1,53 @@
+# Opens and plays BLOODMOON on real Macs, because it is made on a machine that is not one.
+name: BLOODMOON on a Mac
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/peaceful-meitner-xkfx1g"]
+    paths: [".github/workflows/bloodmoon-mac.yml", "bloodmoon/export_presets.cfg"]
+permissions:
+  contents: read
+concurrency:
+  group: bloodmoon-mac-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  play:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      GODOT_VERSION: 4.5-stable
+      TEMPLATES: 4.5.stable
+    defaults:
+      run:
+        shell: bash
+        working-directory: bloodmoon
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get Godot
+        run: |
+          base=https://github.com/godotengine/godot/releases/download/$GODOT_VERSION/Godot_v$GODOT_VERSION
+          mkdir -p "$RUNNER_TEMP/g" "$RUNNER_TEMP/out" && cd "$RUNNER_TEMP/g"
+          curl -fsSL -o e.zip "${base}_macos.universal.zip" & curl -fsSL -o t.zip "${base}_export_templates.tpz" & wait
+          unzip -q e.zip && unzip -q t.zip templates/macos.zip templates/version.txt
+          to="$HOME/Library/Application Support/Godot/export_templates/$TEMPLATES"; mkdir -p "$to" && mv templates/* "$to/"
+          sw_vers; sysctl -n machdep.cpu.brand_string; system_profiler SPDisplaysDataType | head -30
+      - name: Import and export
+        run: |
+          G="$RUNNER_TEMP/g/Godot.app/Contents/MacOS/Godot"
+          "$G" --headless --path . --import > "$RUNNER_TEMP/out/import.log" 2>&1 || true
+          "$G" --headless --path . --export-release macOS "$RUNNER_TEMP/out/app.zip" > "$RUNNER_TEMP/out/export.log" 2>&1
+          cd "$RUNNER_TEMP/out" && unzip -q app.zip && codesign --verify --deep --strict --verbose=2 BLOODMOON.app
+      - name: Play
+        run: bash tests/soak/on_a_mac.sh "$RUNNER_TEMP/g/Godot.app/Contents/MacOS/Godot" "$RUNNER_TEMP/out"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: result-${{ matrix.os }}
+          path: |
+            ${{ runner.temp }}/out/*.log
+            ${{ runner.temp }}/out/*.png
+            ${{ runner.temp }}/out/*.ips
