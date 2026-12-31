@@ -1,4 +1,5 @@
-# Opens and plays BLOODMOON on real Macs, because it is made on a machine that is not one.
+# Builds BLOODMOON's Mac app and plays it on real Macs. It has to be built on a Mac: only there
+# can Godot prepare the shaders, and without that the first start freezes for minutes.
 name: BLOODMOON on a Mac
 on:
   workflow_dispatch:
@@ -15,11 +16,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Each way of playing gets a Mac of its own, so none is helped by another's shaders.
-        way: [app, usual, plain_atomics, low, low_plain_atomics]
+        include:
+          - { way: ready_for_11, os: macos-15, bake: "true", oldest: "11.00" }
+          - { way: ready_for_14, os: macos-15, bake: "true", oldest: "14.00" }
+          - { way: not_ready, os: macos-15, bake: "false", oldest: "11.00" }
+          - { way: intel, os: macos-15-intel, bake: "true", oldest: "14.00" }
     name: ${{ matrix.way }}
-    runs-on: macos-15
-    timeout-minutes: 12
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
     env:
       GODOT_VERSION: 4.5-stable
       TEMPLATES: 4.5.stable
@@ -33,20 +37,29 @@ jobs:
         run: |
           base=https://github.com/godotengine/godot/releases/download/$GODOT_VERSION/Godot_v$GODOT_VERSION
           mkdir -p "$RUNNER_TEMP/g" "$RUNNER_TEMP/out" && cd "$RUNNER_TEMP/g"
-          curl -fsSL -o e.zip "${base}_macos.universal.zip" && unzip -q e.zip
-          sw_vers; sysctl -n machdep.cpu.brand_string
-      - name: Import
-        run: |
-          "$RUNNER_TEMP/g/Godot.app/Contents/MacOS/Godot" --headless --path . --import > "$RUNNER_TEMP/out/import.log" 2>&1 || true
-      - name: Export the app
-        if: matrix.way == 'app'
-        run: |
-          cd "$RUNNER_TEMP/g"
-          curl -fsSL -o t.zip https://github.com/godotengine/godot/releases/download/$GODOT_VERSION/Godot_v${GODOT_VERSION}_export_templates.tpz
-          unzip -q t.zip templates/macos.zip templates/version.txt
+          curl -fsSL -o e.zip "${base}_macos.universal.zip" & curl -fsSL -o t.zip "${base}_export_templates.tpz" & wait
+          unzip -q e.zip && unzip -q t.zip templates/macos.zip templates/version.txt
           to="$HOME/Library/Application Support/Godot/export_templates/$TEMPLATES"; mkdir -p "$to" && mv templates/* "$to/"
-          cd "$GITHUB_WORKSPACE/bloodmoon"
-          "$RUNNER_TEMP/g/Godot.app/Contents/MacOS/Godot" --headless --path . --export-release macOS "$RUNNER_TEMP/out/app.zip" > "$RUNNER_TEMP/out/export.log" 2>&1
-          cd "$RUNNER_TEMP/out" && unzip -q app.zip && codesign --verify --deep --strict --verbose=2 BLOODMOON.app
+          echo "GODOT=$RUNNER_TEMP/g/Godot.app/Contents/MacOS/Godot" >> "$GITHUB_ENV"
+          sw_vers; sysctl -n machdep.cpu.brand_string; xcrun metal --version | head -2
+      - name: Import
+        # Godot 4.5 sometimes aborts here on a Mac. Trying again finishes the job.
+        run: for i in 1 2 3 4; do "$GODOT" --headless --path . --import > "$RUNNER_TEMP/out/import.log" 2>&1 && break; echo "import stopped, trying again"; done
+      - name: Build
+        run: |
+          sed -i '' -e 's/^shader_baker\/enabled=.*/shader_baker\/enabled=${{ matrix.bake }}/' -e 's/^application\/min_macos_version_arm64=.*/application\/min_macos_version_arm64="${{ matrix.oldest }}"/' export_presets.cfg
+          grep -n "shader_baker\|arm64=" export_presets.cfg
+          # Not headless: the shaders to prepare are found by the renderer.
+          time "$GODOT" --path . --export-release macOS "$RUNNER_TEMP/out/BLOODMOON-macOS.zip" > "$RUNNER_TEMP/out/export.log" 2>&1
+          grep -E "ERROR|WARNING|baker|Baking" "$RUNNER_TEMP/out/export.log" | sort | uniq -c | sort -rn | head -12
+          ls -l "$RUNNER_TEMP/out/BLOODMOON-macOS.zip"
+          cd "$RUNNER_TEMP/out" && unzip -q BLOODMOON-macOS.zip && codesign --verify --deep --strict --verbose=2 BLOODMOON.app
+          rm -rf "$HOME/Library/Application Support/Godot/app_userdata"
       - name: Play
-        run: bash tests/soak/on_a_mac.sh ${{ matrix.way }} "$RUNNER_TEMP/g/Godot.app/Contents/MacOS/Godot" "$RUNNER_TEMP/out"
+        run: bash tests/soak/on_a_mac.sh "$RUNNER_TEMP/out/BLOODMOON.app" "$RUNNER_TEMP/out"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: BLOODMOON-macOS-${{ matrix.way }}
+          path: ${{ runner.temp }}/out/BLOODMOON-macOS.zip
+          compression-level: 0

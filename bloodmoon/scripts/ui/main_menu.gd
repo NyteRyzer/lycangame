@@ -26,6 +26,8 @@ func _ready() -> void:
 	_back.pressed.connect(_hide_controls)
 	_quit.pressed.connect(get_tree().quit)
 	_play.grab_focus()
+	GameLog.machine()
+	GameLog.seen("Menu")
 
 
 func _input(event: InputEvent) -> void:

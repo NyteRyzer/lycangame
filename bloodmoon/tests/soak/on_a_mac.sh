@@ -1,35 +1,37 @@
 #!/bin/bash
-# on_a_mac.sh <way> <godot> <folder with BLOODMOON.app>
-# Opens or plays the game one way on a Mac and prints what happened. Everything goes to the
-# log. Used by .github/workflows/bloodmoon-mac.yml.
-WAY=$1; G=$2; OUT=$3; LOG="$OUT/$WAY.log"; limit=240
-export SOAK_SHOTS=1
-soak=(--path . --resolution 1280x720 --fixed-fps 60 -s res://tests/soak/random_play.gd -- 1 blackwood_yard 600 60)
-case $WAY in
-  app) limit=60; run=("$OUT/BLOODMOON.app/Contents/MacOS/BLOODMOON" --verbose) ;;
-  *plain_atomics) export GODOT_MTL_DISABLE_IMAGE_ATOMICS=1; run=("$G" "${soak[@]}") ;;
-  *) run=("$G" "${soak[@]}") ;;
-esac
-case $WAY in low*) export SOAK_LOW=1 ;; esac
-
-"${run[@]}" > "$LOG" 2>&1 & pid=$!
-start=$SECONDS
-for at in 25 80 160 235; do
-  while kill -0 $pid 2>/dev/null && [ $((SECONDS - start)) -lt $at ] && [ $((SECONDS - start)) -lt $limit ]; do sleep 1; done
-  kill -0 $pid 2>/dev/null || break
-  [ $((SECONDS - start)) -lt $limit ] || break
-  echo "STILL RUNNING after $((SECONDS - start)) s: $(ps -o %cpu=,rss= -p $pid) (cpu, kB)"
-  # What each busy thread is doing.
-  sample $pid 2 -file "$OUT/sample_$at.txt" > /dev/null 2>&1
-  awk '/^Call graph/{on=1} /^Total number/{on=0} on' "$OUT/sample_$at.txt" | grep -vE '^ *$' | cut -c1-170 | head -${LINES_OF_SAMPLE:-70}
-done
-[ $WAY = app ] && screencapture -x "$OUT/app.png" && sips -Z 900 -s format jpeg "$OUT/app.png" --out "$OUT/app.jpg" > /dev/null &&
-  base64 -i "$OUT/app.jpg" | tr -d '\n' | fold -w 3000 | awk '{print "IMG app " NR-1 " " $0}'
-kill -9 $pid 2>/dev/null && echo "STOPPED it after $((SECONDS - start)) s"
-wait $pid 2>/dev/null; code=$?
-echo "RESULT $WAY: exit $code after $((SECONDS - start)) s"
-cut -c1-3100 "$LOG" | grep -v '^$' | awk '/^IMG/ || n++ < 160'
-for f in "$HOME/Library/Logs/DiagnosticReports"/*.ips; do
+# on_a_mac.sh <BLOODMOON.app> <folder to write in>
+# Opens the finished app on a Mac for the first time, plays it with real key presses, and prints
+# how long everything took, pictures of the screen and any crash report.
+APP=$1; OUT=$2; LOG="$OUT/app.log"
+"$APP/Contents/MacOS/BLOODMOON" > "$LOG" 2>&1 & pid=$!
+start=$SECONDS; n=0
+now() { echo $((SECONDS - start)); }
+alive() { kill -0 $pid 2>/dev/null; }
+picture() {
+  n=$((n + 1)); screencapture -x "$OUT/s.png" && sips -Z 800 -s format jpeg -s formatOptions 60 "$OUT/s.png" --out "$OUT/s.jpg" > /dev/null &&
+    base64 -i "$OUT/s.jpg" | tr -d '\n' | fold -w 3000 | awk -v t="${n}_$1" '{print "IMG " t " " NR-1 " " $0}'
+}
+until_seen() { # words in the log, seconds to wait
+  while alive && ! grep -q "$1 on screen" "$LOG" && [ $(now) -lt $2 ]; do sleep 0.5; done
+  if grep "$1 on screen" "$LOG"; then return 0; fi
+  echo "NOT SEEN: $1 by $(now) s"; sample $pid 1 -file "$OUT/sample.txt" > /dev/null 2>&1
+  awk '/^Call graph/{on=1} /^Total number/{on=0} on' "$OUT/sample.txt" | grep -E "in BLOODMOON" | cut -c1-170 | tail -25; return 1
+}
+key() { osascript -e "tell application \"System Events\" to key code $1" || echo "key press refused"; }
+hold() { osascript -e "tell application \"System Events\"" -e "key down \"$1\"" -e "delay $2" -e "key up \"$1\"" -e "end tell"; }
+if until_seen Menu 200; then
+  sleep 1; picture menu; key 36
+  if until_seen AshfordBlock 420; then
+    sleep 1; picture ashford
+    hold w 2; echo "changing at $(now) s"; key 19; sleep 0.7; picture changing; sleep 3; picture hybrid
+    hold w 2; key 20; sleep 4; picture wolf; key 53; sleep 1; picture paused
+  fi
+fi
+alive && echo "STILL OPEN after $(now) s" || echo "IT CLOSED BY ITSELF before $(now) s"
+kill $pid 2>/dev/null; sleep 2; kill -9 $pid 2>/dev/null; wait $pid 2>/dev/null; echo "RESULT exit $?"
+grep -v '^$' "$LOG" | cut -c1-400 | head -${LINES_OF_LOG:-70}
+grep -E 'ERROR|WARNING' "$LOG" | sort | uniq -c | sort -rn | head -15
+for f in "$HOME/Library/Logs/DiagnosticReports"/*BLOOD*.ips; do
   [ -f "$f" ] || continue
   echo "CRASH REPORT $(basename "$f")"
   python3 - "$f" <<'P'
@@ -43,5 +45,4 @@ for t in r.get("threads", []):
             print("  ", images[f["imageIndex"]].get("name"), f.get("symbol", hex(f["imageOffset"])))
 P
 done
-# 137 is this script stopping it, which is only right for the app.
-[ $code = 0 ] || { [ $WAY = app ] && [ $code = 137 ]; }
+grep -q "AshfordBlock on screen" "$LOG"

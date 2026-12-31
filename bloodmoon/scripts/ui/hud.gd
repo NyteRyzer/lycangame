@@ -69,6 +69,8 @@ func _ready() -> void:
 	_hint_left = hint_time
 	_refresh_labels()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if get_parent() is Node3D:
+		GameLog.seen(get_parent().name)
 
 
 func _exit_tree() -> void:
