@@ -74,7 +74,7 @@ This is version 0.7, a playtest.
 
 - People and beasts are stand-in models, and nobody speaks out loud. Scripts made all the sound and music.
 - A rare fault in the game engine's sound can close the game. It saves by itself as you go, so **Continue** should bring you back close to where you were.
-- It has been started on Windows, macOS and Linux test machines, but it has not been tried on many real ones. Controllers have not been tried by hand.
+- So far it has only been checked on Windows, macOS and Linux test machines, not on people's own computers. Controllers have not been tried by hand.
 
 Found a problem? [Open an issue](https://github.com/NyteRyzer/lycangame/issues) and say what you were doing and which computer you have.
 
