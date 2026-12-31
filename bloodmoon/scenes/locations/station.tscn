@@ -1155,6 +1155,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -5.6
 script = ExtResource("6_lytra")
 destination = "res://scenes/locations/county.tscn"
 arrive_at = &"FromVentOut"
+sound = &"cloth"
 
 [node name="Interactable" type="Area3D" parent="Vent"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)

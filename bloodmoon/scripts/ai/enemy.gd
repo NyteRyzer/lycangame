@@ -11,6 +11,10 @@ signal fell
 signal shot(at: Vector3)
 ## Up again after being beaten.
 signal rose
+## Begins a blow: this is the moment to get out of the way.
+signal strikes(attack: AttackConfig)
+## Somewhere else from one moment to the next.
+signal moved_at_once
 ## Brought back to itself, by what its CreatureConfig says calms it, while beaten.
 signal calmed
 
@@ -286,6 +290,7 @@ func strike(attack: AttackConfig) -> void:
 	_leapt = false
 	_struck.clear()
 	animator.play_clip(attack.clip, 0.1, animator.length_of(attack.clip) / attack.time)
+	strikes.emit(attack)
 
 
 func _swing(delta: float) -> void:
@@ -359,6 +364,7 @@ func _shoot(prey: Player) -> void:
 func blink_to(point: Vector3) -> void:
 	if change_effect:
 		OneShot.play(change_effect, get_parent(), global_position)
+	moved_at_once.emit()
 	global_position = point
 	velocity = Vector3.ZERO
 	reset_physics_interpolation()

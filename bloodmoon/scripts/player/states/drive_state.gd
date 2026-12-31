@@ -46,6 +46,8 @@ func update(delta: float) -> void:
 		hud.watch(_car.way_out)
 	elif hud and absf(_car.speed) >= 6.0 and hud.watching() == _car.way_out:
 		hud.watch(null)
+	if player.intent.sense and not held:
+		_car.radio.switch()
 	if player.intent.interact and _since > 0.4 and absf(_car.speed) < 6.0:
 		if _car.let_out():
 			player.change_state(&"ground")

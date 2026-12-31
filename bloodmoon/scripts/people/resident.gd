@@ -58,6 +58,7 @@ var _aside_to := Vector3.ZERO
 var _gone := false
 var _began := false
 var _player: AnimationPlayer
+var _steps := Steps.new(self, 0.68, 1.2, -4.0)
 
 @onready var _model: Node3D = $Model
 @onready var _shape: CollisionShape3D = $Shape
@@ -151,6 +152,7 @@ func _physics_process(delta: float) -> void:
 	if speed > 0.0 or not is_on_floor():
 		move_and_slide()
 	_show(speed)
+	_steps.update(delta, speed, RUN, is_on_floor())
 
 
 # --------------------------------------------------------------- where to be
@@ -295,6 +297,7 @@ func _look_out_for(hunter: Player) -> void:
 	if not get_world_3d().direct_space_state.intersect_ray(query).is_empty():
 		return
 	_scared = SCARED_FOR
+	Sounds.from(self, &"hurt", -6.0, 50.0, 1.25)
 	if _talk:
 		_talk.enabled = false
 	var hud := Hud.of(self)

@@ -35,6 +35,7 @@ func leaf_edge() -> Vector3:
 
 func toggle(player: Player) -> void:
 	if is_zero_approx(_target):
+		Sounds.at(self, &"door_open", -8.0)
 		_target = OPEN_ANGLE if to_local(player.global_position).z > 0.0 else -OPEN_ANGLE
 	else:
 		_target = 0.0
@@ -48,6 +49,8 @@ func _physics_process(delta: float) -> void:
 	if _would_touch_someone(next):
 		return
 	_angle = next
+	if is_shut():
+		Sounds.at(self, &"door_shut", -7.0)
 	_leaf.rotation.y = -_angle
 
 

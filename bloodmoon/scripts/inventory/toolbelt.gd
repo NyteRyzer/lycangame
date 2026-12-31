@@ -10,6 +10,7 @@ const SUPPRESSED_FOR := 90.0
 const BANDAGE := 5.0
 const WOLFSBANE_REACH := 4.5
 const SALT_REACH := 4.0
+const HEARD: Dictionary[StringName, StringName] = {&"bandage": &"bandage", &"suppressant": &"bottle", &"wolfsbane": &"sizzle", &"salt": &"salt", &"trap": &"reload"}
 
 @export var smoke_effect: PackedScene
 @export var salt_effect: PackedScene
@@ -73,6 +74,7 @@ func use() -> bool:
 			set_down.global_position = _player.global_position + _player.facing_direction() * 0.9
 		_:
 			return _refuse("Hold %s to aim" % InputPrompt.label_for(&"aim", false))
+	Sounds.at(_player, HEARD[tool], -6.0)
 	Chronicle.give(tool, -1)
 	return true
 

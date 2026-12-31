@@ -541,6 +541,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0
 script = ExtResource("3_me754")
 destination = "res://scenes/locations/blackwood_yard.tscn"
 arrive_at = &"FromTunnels"
+sound = &"step_water"
 
 [node name="Interactable" type="Area3D" parent="WayOut"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)

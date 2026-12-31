@@ -11,6 +11,7 @@ func _ready() -> void:
 	Chronicle.news.case_changed.connect(_on_case)
 	Chronicle.news.given.connect(_on_given)
 	Chronicle.news.point_earned.connect(func() -> void: tell("A skill to learn", "In the journal, under Self"))
+	Chronicle.news.slept.connect(func() -> void: Sounds.here(get_tree(), &"sleep", -7.0))
 
 
 func tell(title: String, more := "") -> void:
@@ -44,6 +45,7 @@ func _on_clue(id: StringName) -> void:
 	var clue := CaseFile.clue_named(id)
 	if clue:
 		tell("Clue: " + clue.title)
+		Sounds.here(get_tree(), &"clue", -7.0)
 
 
 func _on_case(id: StringName, stage: StringName) -> void:
@@ -51,8 +53,12 @@ func _on_case(id: StringName, stage: StringName) -> void:
 	if case == null:
 		return
 	match stage:
-		CaseFile.OPEN: tell("New case", case.title)
-		CaseFile.CLOSED: tell("Case closed", case.title)
+		CaseFile.OPEN:
+			tell("New case", case.title)
+			Sounds.here(get_tree(), &"clue", -7.0, 0.8)
+		CaseFile.CLOSED:
+			tell("Case closed", case.title)
+			Sounds.here(get_tree(), &"closed_case", -6.0)
 
 
 func _on_given(id: StringName, count: int) -> void:

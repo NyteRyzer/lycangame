@@ -77,6 +77,7 @@ running_attack = SubResource("leap")
 
 [resource]
 script = ExtResource("1")
+throat = &"beast"
 display_name = "Werewolf"
 body = SubResource("body")
 health = 16.0

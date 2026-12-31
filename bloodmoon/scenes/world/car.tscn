@@ -1,9 +1,11 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scripts/vehicles/car.gd" id="1_r482l"]
 [ext_resource type="PackedScene" path="res://assets/environments/props/car_black.glb" id="2_me5iu"]
 [ext_resource type="PackedScene" path="res://assets/environments/props/wheel.glb" id="3_r2m2p"]
 [ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="4_iaeu1"]
+[ext_resource type="Script" path="res://scripts/audio/car_sounds.gd" id="snd0"]
+[ext_resource type="Script" path="res://scripts/audio/radio.gd" id="snd1"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ad3rg"]
 size = Vector3(1.8, 1.05, 4.7)
@@ -88,3 +90,9 @@ needs = 0
 
 [node name="Shape" type="CollisionShape3D" parent="WayOut"]
 shape = SubResource("BoxShape3D_vyoa7")
+
+[node name="Sounds" type="Node" parent="."]
+script = ExtResource("snd0")
+
+[node name="Radio" type="Node" parent="."]
+script = ExtResource("snd1")

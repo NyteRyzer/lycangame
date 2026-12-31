@@ -12,6 +12,7 @@
 [ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="10"]
 [ext_resource type="Script" path="res://scripts/interaction/spoken_words.gd" id="11"]
 [ext_resource type="Resource" path="res://data/dialogue/beaten_werewolf.tres" id="12"]
+[ext_resource type="Script" path="res://scripts/audio/enemy_sounds.gd" id="snd0"]
 
 [sub_resource type="BoxShape3D" id="reach"]
 size = Vector3(1.4, 0.6, 1.4)
@@ -77,3 +78,6 @@ shape = SubResource("reach")
 [node name="Words" type="Node" parent="."]
 script = ExtResource("11")
 conversation = ExtResource("12")
+
+[node name="Sounds" type="Node" parent="."]
+script = ExtResource("snd0")

@@ -25,6 +25,8 @@
 [ext_resource type="PackedScene" path="res://scenes/effects/wolfsbane_smoke.tscn" id="19"]
 [ext_resource type="PackedScene" path="res://scenes/effects/salt_burst.tscn" id="20"]
 [ext_resource type="PackedScene" path="res://scenes/world/jaw_trap.tscn" id="21"]
+[ext_resource type="Script" path="res://scripts/audio/player_sounds.gd" id="snd0"]
+[ext_resource type="Script" path="res://scripts/audio/soundscape.gd" id="snd1"]
 
 [sub_resource type="CylinderShape3D" id="target"]
 resource_local_to_scene = true
@@ -97,3 +99,9 @@ current = true
 fov = 62.0
 near = 0.08
 far = 260.0
+
+[node name="Sounds" type="Node" parent="."]
+script = ExtResource("snd0")
+
+[node name="Soundscape" type="Node" parent="."]
+script = ExtResource("snd1")

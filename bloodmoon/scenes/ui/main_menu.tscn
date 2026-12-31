@@ -53,9 +53,9 @@ expand_mode = 1
 [node name="Rows" type="VBoxContainer" parent="."]
 layout_mode = 1
 anchor_left = 0.08
-anchor_top = 0.2
+anchor_top = 0.14
 anchor_right = 0.08
-anchor_bottom = 0.2
+anchor_bottom = 0.14
 offset_right = 700.0
 theme_override_constants/separation = 12
 
@@ -86,6 +86,22 @@ custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 size_flags_horizontal = 0
 text = "Graphics: high"
+alignment = 0
+
+[node name="SoundVolume" type="Button" parent="Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Sound: 100%"
+alignment = 0
+
+[node name="MusicVolume" type="Button" parent="Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Music: 100%"
 alignment = 0
 
 [node name="Controls" type="Button" parent="Rows"]

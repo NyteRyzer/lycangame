@@ -123,6 +123,7 @@ func shut() -> void:
 	if not visible:
 		return
 	visible = false
+	Sounds.here(get_tree(), &"page", -11.0, 0.9)
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	shut_again.emit()
@@ -130,6 +131,7 @@ func shut() -> void:
 
 func turn_to(which: int) -> void:
 	page = posmod(which, PAGES.size())
+	Sounds.here(get_tree(), &"page", -9.0)
 	_naming = null
 	_at = 0
 	refresh()
@@ -147,6 +149,7 @@ func show_entry(index: int) -> void:
 
 ## Presses one of the buttons of the entry that is showing.
 func act(words: String) -> void:
+	Sounds.here(get_tree(), &"choose", -4.0)
 	_entries[_at].actions[words].call()
 
 
@@ -341,6 +344,7 @@ func _self() -> Array[Entry]:
 		if not known and Chronicle.points > 0:
 			entry.actions["Learn it"] = func() -> void:
 				Goods.learn(skill.id)
+				Sounds.here(get_tree(), &"learned", -4.0)
 				refresh()
 		out.append(entry)
 	return out

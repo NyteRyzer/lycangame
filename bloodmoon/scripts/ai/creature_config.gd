@@ -48,6 +48,12 @@ extends Resource
 ## Turns up somewhere else this often while hunting. 0 for things that have to walk.
 @export var blinks_every := 0.0
 
+@export_group("Heard")
+## Whose voice it has: man, beast, ghost or skin. See EnemySounds.
+@export var throat := &"man"
+## What its gun sounds like, if it has one.
+@export var gun := &"shotgun"
+
 @export_group("Words")
 ## Said on coming into a mood, by the mood's name.
 @export var words: Dictionary[StringName, String] = {}

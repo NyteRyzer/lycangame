@@ -56,6 +56,7 @@ func handle(event: InputEvent) -> bool:
 
 func _pick(index: int) -> void:
 	picked = posmod(index, _rows.size())
+	Sounds.here(get_tree(), &"tick", -4.0)
 	for i in _rows.size():
 		var on := i == picked
 		var bare := _rows[i].text.trim_prefix("›  ").strip_edges()

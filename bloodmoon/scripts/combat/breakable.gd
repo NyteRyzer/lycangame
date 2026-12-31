@@ -55,6 +55,7 @@ func _on_struck(blow: Blow) -> void:
 		return
 	_rattle = 0.02
 	set_process(true)
+	Sounds.at(self, &"hit", -9.0, 35.0, 1.3)
 	if blow.power < toughness:
 		var hud := Hud.of(self)
 		if hud:
@@ -69,6 +70,7 @@ func _on_struck(blow: Blow) -> void:
 
 func _break(blow: Blow) -> void:
 	collision_layer = 0
+	Sounds.at(self, &"break_wood", -2.0, 60.0)
 	_hittable.queue_free()
 	if _model:
 		_model.queue_free()

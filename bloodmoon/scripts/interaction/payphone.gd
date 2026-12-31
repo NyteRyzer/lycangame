@@ -26,6 +26,7 @@ func _call(player: Player) -> void:
 	var in_hand := _handset.duplicate() as Node3D
 	player.hold(in_hand, grip)
 	_handset.visible = false
+	Sounds.at(self, &"light", -8.0, 20.0, 0.7)
 	var ringing := get_node_or_null("Noise")  # picked up, so it stops
 	if ringing:
 		ringing.queue_free()

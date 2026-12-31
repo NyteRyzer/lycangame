@@ -36,4 +36,6 @@ shape = SubResource("reach")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 script = ExtResource("5")
 carries = 55.0
-every = 3.0
+every = 3.2
+sound = &"flip_ring"
+loud = -10.0

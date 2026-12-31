@@ -44,6 +44,7 @@ healing = 0.0
 
 [resource]
 script = ExtResource("5_l6if0")
+gun = &"rifle"
 display_name = "Order patrol"
 body = SubResource("Resource_fi3v6")
 health = 9.0

@@ -33,5 +33,6 @@ func _refresh() -> void:
 
 func _take(_player: Player) -> void:
 	Chronicle.flags[flag] = maxi(Clock.day(), 0)
+	Sounds.at(self, &"pick_up", -7.0)
 	Effects.apply(gives)
 	_refresh()

@@ -64,6 +64,7 @@ var _interrupted := false
 @onready var _quit: Button = %Quit
 @onready var _graphics: Button = %Graphics
 @onready var _menu: Button = %Menu
+@onready var _volumes: Dictionary[StringName, Button] = {&"World": %SoundVolume, &"Music": %MusicVolume}
 @onready var _speed: Label = %Speed
 @onready var _health: ThinBar = %Health
 @onready var _foe_box: Control = %Foe
@@ -89,6 +90,10 @@ func _ready() -> void:
 	_quit.pressed.connect(get_tree().quit)
 	_graphics.pressed.connect(_switch_graphics)
 	_menu.pressed.connect(_leave_for_menu)
+	for bus: StringName in _volumes:
+		_volumes[bus].pressed.connect(_turn_volume.bind(bus))
+		_volumes[bus].text = Volume.label(bus)
+	Sounds.on_buttons(_pause)
 	get_viewport().size_changed.connect(_refresh_graphics)
 	_refresh_graphics()
 	_hint_left = hint_time
@@ -244,9 +249,9 @@ func _name_foe(delta: float, quiet: bool) -> void:
 
 
 ## A short message that fades by itself.
-func say(words: String) -> void:
+func say(words: String, stays := NOTE_TIME) -> void:
 	_note.text = words
-	_note_left = NOTE_TIME
+	_note_left = stays
 
 
 func note_text() -> String:
@@ -443,6 +448,7 @@ func close() -> void:
 
 
 func _show_line() -> void:
+	Sounds.here(get_tree(), &"tick", -9.0, 0.8)
 	var line := _lines[_line]
 	_speaker.text = line.speaker
 	_speaker.visible = line.speaker != ""
@@ -542,6 +548,11 @@ func _leave_for_menu() -> void:
 func _switch_graphics() -> void:
 	Graphics.switch()
 	_refresh_graphics()
+
+
+func _turn_volume(bus: StringName) -> void:
+	Volume.turn(bus)
+	_volumes[bus].text = Volume.label(bus)
 
 
 func _refresh_graphics() -> void:

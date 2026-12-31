@@ -20,6 +20,7 @@ func _ready() -> void:
 func _read(player: Player) -> void:
 	var hud := Hud.of(self)
 	player.begin_busy(&"read", global_position)
+	Sounds.here(get_tree(), &"page", -8.0)
 	hud.show_document(page)
 	await hud.closed
 	player.end_busy()

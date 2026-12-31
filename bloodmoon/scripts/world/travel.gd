@@ -49,6 +49,7 @@ static func _bring_car(player: Player) -> void:
 ## Starts over from nothing.
 static func begin(tree: SceneTree, map: String) -> void:
 	Chronicle.reset()
+	Radio.forget()
 	_arrive_at = &""
 	_came_by = &""
 	_driving = false

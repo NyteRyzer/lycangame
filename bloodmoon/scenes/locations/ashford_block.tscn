@@ -2629,6 +2629,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -25.
 script = ExtResource("76_5whga")
 destination = "res://scenes/locations/blackwood_yard.tscn"
 arrive_at = &"FromAshford"
+sound = &"step_earth"
 
 [node name="Interactable" type="Area3D" parent="Interactables/WayOut"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
@@ -2648,17 +2649,23 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 1.5, 5.5)
 script = ExtResource("78_3mvsi")
 carries = 18.0
 every = 0.9
+sound = &"dial"
+loud = -26.0
 
 [node name="NeonBuzz" type="Marker3D" parent="Interactables"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 4.5, -5.9)
 script = ExtResource("78_3mvsi")
 every = 0.3
+sound = &"neon"
+loud = -15.0
 
 [node name="TubeHum" type="Marker3D" parent="Interactables"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.9, -17)
 script = ExtResource("78_3mvsi")
 carries = 16.0
 every = 0.5
+sound = &"neon"
+loud = -17.0
 
 [node name="Air" type="Marker3D" parent="Interactables"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.9, 3.6, -16.9)

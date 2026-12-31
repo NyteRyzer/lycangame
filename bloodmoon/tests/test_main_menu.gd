@@ -120,3 +120,31 @@ func test_graphics_setting_is_remembered() -> void:
 	DirAccess.remove_absolute(Graphics.file)
 	Graphics.recall()
 	check(not Graphics.low, "without a file it is high")
+
+
+func test_everything_in_the_menus_fits_on_the_screen() -> void:
+	var before := get_window().size
+	get_window().size = Vector2i(1280, 720)
+	SaveFile.write()
+	var menu := (load("res://scenes/ui/main_menu.tscn") as PackedScene).instantiate()
+	add_child(menu)
+	await frames(3)
+	_fits(menu.get_node("Rows"))
+	var version := (menu.get_node("%Version") as Control).get_global_rect()
+	check((menu.get_node("%Quit") as Control).get_global_rect().end.y + 16.0 < version.position.y, "Quit should be clear of the version")
+	menu.free()
+	add_floor()
+	var hud := add_hud()
+	await add_player()
+	hud.set_paused(true)
+	await frames(3)
+	_fits(hud.get_node("Root/Pause"))
+	hud.set_paused(false)
+	get_window().size = before
+
+
+func _fits(within: Node) -> void:
+	var screen := get_viewport().get_visible_rect()
+	for part: Control in within.find_children("*", "Control", true, false):
+		if part.is_visible_in_tree():
+			check(screen.encloses(part.get_global_rect()), "%s is off the screen, %s" % [part.name, part.get_global_rect()])

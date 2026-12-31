@@ -32,6 +32,7 @@ static func scale_for(screen_lines: float) -> float:
 static func switch() -> void:
 	low = not low
 	var settings := ConfigFile.new()
+	settings.load(file)  # there may be more in it than this
 	settings.set_value("graphics", "low", low)
 	settings.save(file)
 

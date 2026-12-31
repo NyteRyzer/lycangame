@@ -94,3 +94,35 @@ func test_moon_and_sun() -> void:
 	check(Clock.hour() == 9 and Clock.is_day(), "morning")
 	Clock.sleep_to_full_moon()
 	check(Clock.is_full_moon() and Clock.is_night(), "the next one comes round")
+
+
+func test_a_case_only_moves_forward() -> void:
+	Chronicle.set_case(&"lodger", &"open")
+	Chronicle.set_case(&"lodger", &"closed")
+	Chronicle.set_case(&"lodger", &"hunt")
+	check(Chronicle.stage_of(&"lodger") == &"closed", "went back to %s" % Chronicle.stage_of(&"lodger"))
+	Chronicle.set_case(&"lodger", &"open")
+	check(Chronicle.stage_of(&"lodger") == &"closed", "went back to %s" % Chronicle.stage_of(&"lodger"))
+
+
+func test_a_new_game_forgets_everything() -> void:
+	var fresh := Chronicle.to_dictionary()
+	Chronicle.car_map = "res://scenes/locations/county.tscn"
+	Chronicle.car_position = Vector3(1, 2, 3)
+	Chronicle.car_turned = 2.0
+	Chronicle.set_flag(&"met_dale")
+	Chronicle.add_clue(&"tape")
+	Chronicle.add_lore(&"silver")
+	Chronicle.give(&"rounds", 7)
+	Chronicle.set_case(&"lodger", &"closed")
+	Chronicle.infection = 3
+	Chronicle.humanity = 40
+	Chronicle.control = 12
+	Chronicle.minutes += 9000
+	Chronicle.health = 1.0
+	Chronicle.points = 4
+	Chronicle.form = 2
+	Chronicle.reset()
+	var now := Chronicle.to_dictionary()
+	for part: Variant in fresh:
+		check(str(now[part]) == str(fresh[part]), "%s is still %s" % [part, now[part]])

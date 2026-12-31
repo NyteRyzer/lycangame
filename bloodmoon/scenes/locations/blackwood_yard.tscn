@@ -787,6 +787,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, -5.4, -5.2)
 script = ExtResource("14_jwh60")
 carries = 13.0
 every = 0.0
+sound = &"creek"
+loud = -5.0
 
 [node name="Mill" type="Node3D" parent="."]
 
@@ -897,6 +899,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 2.1, 7.4)
 script = ExtResource("14_jwh60")
 carries = 12.0
 every = 0.4
+sound = &"neon"
+loud = -18.0
 
 [node name="LogPileA" parent="Yard" instance=ExtResource("29_gdy2q")]
 transform = Transform3D(0.10452842, 0, 0.9945219, 0, 1, 0, -0.9945219, 0, 0.10452842, -15.5, 0, 14.5)
@@ -1957,6 +1961,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0, 28.6)
 script = ExtResource("45_j6md5")
 destination = "res://scenes/locations/ashford_block.tscn"
 arrive_at = &"FromBlackwood"
+sound = &"step_earth"
 
 [node name="Interactable" type="Area3D" parent="Interactables/WayOut"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
@@ -2115,6 +2120,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, -5.5, -9.7)
 script = ExtResource("45_j6md5")
 destination = "res://scenes/locations/flume_tunnels.tscn"
 arrive_at = &"FromRavine"
+sound = &"step_water"
 open_when = "heard_plan"
 shut = "Rusted bars. Something a long way in is breathing"
 

@@ -28,7 +28,7 @@ const DRIVEN_ON := 16
 var speed := 0.0
 var steer := 0.0
 var driver: Player
-var radio_on := false
+var _braking := false
 
 var _heading := 0.0
 var _tilt := Basis.IDENTITY
@@ -39,6 +39,7 @@ var _bumped: Array[Enemy] = []
 @onready var _lights: Node3D = $Model/Lights
 @onready var _in: Interactable = $Interactable
 @onready var way_out: Interactable = $WayOut
+@onready var radio: Radio = $Radio
 
 
 func _ready() -> void:
@@ -96,6 +97,7 @@ func take(player: Player) -> void:
 	driver = player
 	collision_layer = DRIVEN_ON
 	_lights.visible = true
+	radio.run(true)
 	_refresh()
 
 
@@ -114,6 +116,7 @@ func let_out() -> bool:
 			speed = 0.0
 			collision_layer = PARKED_ON
 			_lights.visible = false
+			radio.run(false)
 			Chronicle.car_map = _map()
 			Chronicle.car_position = global_position
 			Chronicle.car_turned = _heading
@@ -126,12 +129,18 @@ func heading() -> float:
 	return _heading
 
 
+## Leaving rubber on the road.
+func is_braking_hard() -> bool:
+	return _braking
+
+
 func forward() -> Vector3:
 	return Vector3(sin(_heading), 0.0, cos(_heading))
 
 
 ## One step of driving. `pull` and `turn` are -1 to 1.
 func drive(pull: float, turn: float, handbrake: bool, delta: float) -> void:
+	_braking = handbrake and absf(speed) > 3.0 or pull * speed < -8.0
 	if handbrake:
 		speed = move_toward(speed, 0.0, BRAKES * delta)
 	elif pull * speed < -0.1:
@@ -175,12 +184,14 @@ func _bump(wanted: float) -> void:
 			_bumped.append(enemy)
 			enemy.hittable().struck.emit(Blow.new(wanted * 0.45, forward() * signf(speed), driver, 1.5))
 			get_tree().create_timer(1.0, false).timeout.connect(func() -> void: _bumped.erase(enemy))
+			Sounds.at(self, &"crash", -6.0, 80.0, 0.8)
 			speed *= 0.8
 			return
 		if absf(hit.get_normal().y) < 0.6:
 			var into := absf(hit.get_normal().dot(forward()))
 			if wanted * into > 4.0 and driver:
 				driver.camera.shake(0.015 * wanted * into)
+				Sounds.at(self, &"crash", lerpf(-14.0, 0.0, clampf(wanted * into / 16.0, 0.0, 1.0)), 80.0)
 			speed *= 1.0 - 0.8 * into
 
 

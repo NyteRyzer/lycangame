@@ -20,6 +20,10 @@ const LATER: Array[String] = [
 	"res://scenes/effects/hit_burst.tscn",
 	"res://scenes/effects/change_burst.tscn",
 	"res://scenes/effects/ground_burst.tscn",
+	"res://scenes/effects/muzzle_flash.tscn",
+	"res://scenes/effects/salt_burst.tscn",
+	"res://scenes/effects/wolfsbane_smoke.tscn",
+	"res://assets/characters/people/ada_ghost.tscn",
 ]
 ## Share of the bar for reading files.
 const READING := 0.3
@@ -49,6 +53,7 @@ static func is_ready_for(map: String) -> bool:
 func run(map: String) -> void:
 	var paths: Array[String] = [map]
 	paths.append_array(LATER)
+	Sounds.get_ready()
 	for i in paths.size():
 		await _read(paths[i], float(i) / paths.size(), 1.0 / paths.size())
 	for path in paths:
@@ -66,6 +71,8 @@ func run(map: String) -> void:
 	for path in LATER:
 		var thing := (load(path) as PackedScene).instantiate() as Node3D
 		_room.add_child(thing)
+		if "characters" in path:
+			HitFlash.on(thing)
 		if "hunter" in path:
 			await _next_frame()
 			Tearing.wear(thing)

@@ -1657,6 +1657,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.6355, -2, 109.59614)
 script = ExtResource("56_ryvja")
 carries = 16.0
 every = 0.0
+sound = &"creek"
+loud = -6.0
 
 [node name="Bridge2" type="Node3D" parent="Roads" instance=ExtResource("55_g0p4k")]
 transform = Transform3D(0.93527305, 0, 0.35392702, 0, 1, 0, -0.35392702, 0, 0.93527305, -175.24135, 0, 68.890884)
@@ -1666,6 +1668,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -170.24135, -2, 68.890884)
 script = ExtResource("56_ryvja")
 carries = 16.0
 every = 0.0
+sound = &"creek"
+loud = -6.0
 
 [node name="Village" type="Node3D" parent="."]
 
@@ -2427,6 +2431,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -109
 script = ExtResource("57_1p3pn")
 destination = "res://scenes/locations/station.tscn"
 arrive_at = &"FromVent"
+sound = &"cloth"
 
 [node name="Interactable" type="Area3D" parent="NorthRidge/Vent"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
@@ -2649,6 +2654,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 206, 5.6687703, 11.9)
 script = ExtResource("57_1p3pn")
 destination = "res://scenes/locations/cave.tscn"
 arrive_at = &"FromPasture"
+sound = &"step_gravel"
 open_when = "shifter_dead"
 shut = "Blocked with stones, set by hand from outside. He'd hear you moving them"
 

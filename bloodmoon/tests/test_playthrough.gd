@@ -14,7 +14,7 @@ const TO_THE_MAST: Array[Vector2] = [Vector2(65, -10), Vector2(56, -38), Vector2
 const TO_THE_FARM: Array[Vector2] = [Vector2(42, 44), Vector2(56, 64), Vector2(88, 88), Vector2(120, 104), Vector2(138, 120)]
 const ROUND_THE_NORTH: Array[Vector2] = [Vector2(61, 28), Vector2(65, 2), Vector2(56, -38), Vector2(22, -72), Vector2(-24, -94), Vector2(-74, -106), Vector2(-124, -96), Vector2(-172, -74), Vector2(-198, -34)]
 const TO_THE_CABIN: Array[Vector2] = [Vector2(-196, 10), Vector2(-180, 4), Vector2(-166, 2), Vector2(-158, 3)]
-const BACK_TO_ASHFORD: Array[Vector2] = [Vector2(-196, 14), Vector2(-181, 54), Vector2(-160, 100), Vector2(-122, 134), Vector2(-80, 146), Vector2(-55, 150), Vector2(-56, 174)]
+const BACK_TO_ASHFORD: Array[Vector2] = [Vector2(-196, 14), Vector2(-181, 54), Vector2(-160, 100), Vector2(-122, 134), Vector2(-80, 146), Vector2(-60, 145), Vector2(-46, 144), Vector2(-50, 154), Vector2(-54, 165), Vector2(-57, 175)]
 
 
 static func _back(places: Array[Vector2]) -> Array[Vector2]:
@@ -408,5 +408,18 @@ func test_the_whole_story() -> void:
 	await _under_the_mill(bot, "Leave it. I can carry this")
 	await _the_end(bot, "You left the needle")
 	_has("ending_both joanna_spared ada_rest_len carl_home case:north_ridge=closed case:dead_air=closed case:lodger=closed case:hollow_creek=closed")
+	bot.done()
+	await _finish()
+
+
+func test_the_long_way_round() -> void:
+	seed(31)
+	var bot := Bot.new(self)
+	await bot.carry_on_with(AFTER_THE_FIRST + " met_wade has_files heard_plan item:car_keys", "res://scenes/locations/ashford_block.tscn", Vector3(18, 0, 4), 0.0, FULL_MOON)
+	await _into_the_county(bot)
+	await bot.drive(FROM_ASHFORD + TO_THE_FARM)
+	await bot.drive(_back(TO_THE_FARM) + ROUND_THE_NORTH + TO_THE_CABIN)
+	await bot.drive(_back(TO_THE_CABIN) + BACK_TO_ASHFORD, "AshfordBlock")
+	check(bot.map().name == &"AshfordBlock", "should be back in Ashford")
 	bot.done()
 	await _finish()

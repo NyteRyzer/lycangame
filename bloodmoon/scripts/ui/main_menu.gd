@@ -9,6 +9,7 @@ const FIRST_MAP := "res://scenes/locations/ashford_block.tscn"
 @onready var _play: Button = %Play
 @onready var _graphics: Button = %Graphics
 @onready var _controls: Button = %Controls
+@onready var _volumes: Dictionary[StringName, Button] = {&"World": %SoundVolume, &"Music": %MusicVolume}
 @onready var _quit: Button = %Quit
 @onready var _rows: Control = $Rows
 @onready var _page: Control = %ControlsPage
@@ -21,6 +22,12 @@ var _sure := false
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	Graphics.recall()
+	Volume.recall()
+	Score.want(get_tree(), &"music_menu", -7.0, 3.0)
+	Sounds.on_buttons(self)
+	for bus: StringName in _volumes:
+		_volumes[bus].pressed.connect(_turn_volume.bind(bus))
+		_volumes[bus].text = Volume.label(bus)
 	_graphics.text = Graphics.label()
 	%Version.text = "Playtest %s" % ProjectSettings.get_setting("application/config/version")
 	_play.pressed.connect(_start)
@@ -64,6 +71,11 @@ func _continue() -> void:
 func _switch_graphics() -> void:
 	Graphics.switch()
 	_graphics.text = Graphics.label()
+
+
+func _turn_volume(bus: StringName) -> void:
+	Volume.turn(bus)
+	_volumes[bus].text = Volume.label(bus)
 
 
 func _show_controls() -> void:

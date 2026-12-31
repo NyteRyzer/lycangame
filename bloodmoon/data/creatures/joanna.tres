@@ -75,6 +75,7 @@ healing = 0.25
 
 [resource]
 script = ExtResource("4_b1cvr")
+throat = &"beast"
 display_name = "Werewolf"
 body = SubResource("Resource_e7u5h")
 health = 17.0

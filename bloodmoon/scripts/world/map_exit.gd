@@ -9,6 +9,8 @@ extends Node3D
 @export var open_when := ""
 ## Said when it is shut.
 @export var shut := "Locked"
+## Heard on going through.
+@export var sound := &"door_open"
 
 @onready var _interactable: Interactable = $Interactable
 
@@ -20,7 +22,9 @@ func _ready() -> void:
 func _leave(player: Player) -> void:
 	if not Conditions.met(open_when):
 		Hud.of(self).say(shut)
+		Sounds.at(self, &"door_shut" if sound else &"", -12.0, 25.0, 1.2)
 		return
 	player.begin_busy(&"idle")
+	Sounds.here(get_tree(), sound, -9.0, 1.0, &"Effects")
 	await Hud.of(self).fade_out()
 	Travel.go(player, destination, arrive_at)

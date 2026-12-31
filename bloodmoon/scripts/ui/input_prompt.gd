@@ -55,8 +55,8 @@ static func controls(on_pad: bool, sense: String) -> Array[PackedStringArray]:
 		["Right stick" if on_pad else "Mouse", "Look"],
 	]
 	var names: Dictionary[StringName, String] = {
-		&"sprint": "Sprint", &"jump": "Jump or climb", &"dodge": "Slide", &"interact": "Use",
-		&"attack": "Attack", &"sense": sense, &"form_wheel": "Change form",
+		&"sprint": "Sprint", &"jump": "Jump or climb", &"dodge": "Slide. Handbrake when driving", &"interact": "Use",
+		&"attack": "Attack", &"sense": sense + ". Radio when driving" if sense else "", &"form_wheel": "Change form",
 		&"use_tool": "Use tool", &"next_tool": "Next tool", &"aim": "Aim", &"journal": "Journal",
 	}
 	for action in names:

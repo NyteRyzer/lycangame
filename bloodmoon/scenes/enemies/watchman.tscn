@@ -9,6 +9,7 @@
 [ext_resource type="Script" path="res://scripts/combat/hittable.gd" id="7"]
 [ext_resource type="Script" path="res://scripts/senses/noise_source.gd" id="8"]
 [ext_resource type="PackedScene" path="res://scenes/effects/hit_burst.tscn" id="9"]
+[ext_resource type="Script" path="res://scripts/audio/enemy_sounds.gd" id="snd0"]
 
 [sub_resource type="CylinderShape3D" id="body"]
 resource_local_to_scene = true
@@ -56,3 +57,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 script = ExtResource("8")
 carries = 24.0
 every = 0.8
+
+[node name="Sounds" type="Node" parent="."]
+script = ExtResource("snd0")

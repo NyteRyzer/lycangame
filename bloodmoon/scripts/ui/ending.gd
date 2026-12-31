@@ -16,6 +16,7 @@ var _moving := false
 
 func _ready() -> void:
 	_pages = pages()
+	Score.want(get_tree(), &"music_menu" if Chronicle.has_flag(&"ending_pack") else &"music_morning", -8.0, 4.0)
 	_text.modulate.a = 0.0
 	_more.text = "[%s]" % InputPrompt.label_for(&"interact", false)
 	_next()
@@ -62,6 +63,7 @@ func _next() -> void:
 		get_tree().change_scene_to_file(MENU)
 		return
 	_text.text = _pages[_page]
+	Sounds.here(get_tree(), &"page", -18.0, 0.8)
 	tween.tween_property(_text, "modulate:a", 1.0, FADE)
 	await tween.finished
 	_moving = false

@@ -585,7 +585,11 @@ func drive(places: Array[Vector2], to_map := "") -> void:
 	var stood := 0.0
 	var backing := false
 	var spent_turning := 0.0
-	for i in 60 * 120:
+	var there := false
+	var last := Vector2.INF
+	var reversing := 0
+	var stuck := 0
+	for i in 60 * 260:
 		await tree().physics_frame
 		if map() != here:
 			let_go()
@@ -596,6 +600,7 @@ func drive(places: Array[Vector2], to_map := "") -> void:
 		while next < places.size() and at.distance_to(places[next]) < 6.5:
 			next += 1
 		if next >= places.size() and to_map == "":
+			there = true
 			break
 		var to := places[mini(next, places.size() - 1)] - at
 		var turn := angle_difference(car.heading(), atan2(to.x, to.y))
@@ -616,12 +621,25 @@ func drive(places: Array[Vector2], to_map := "") -> void:
 			_steer(signf(-turn) * (-1.0 if backing else 1.0), (-1.0 if car.speed > -3.0 else 0.0) if backing else (1.0 if car.speed < 3.5 else 0.0))
 			slow = 0.0
 			continue
-		var cautious := 6.0 if absf(turn) > 0.35 else 14.0
+		var cautious := 3.0 if absf(turn) > 0.9 else 6.0 if absf(turn) > 0.35 else 14.0
 		_steer(-turn * 2.5, 1.0 if car.speed < cautious else (-0.6 if car.speed > cautious + 3.0 else 0.0))
-		slow = slow + 1.0 / 60.0 if car.speed < 0.6 else 0.0
-		if slow > 5.0:
-			fail("the car is stuck at %s" % at)
-			return
+		if reversing > 0:
+			reversing -= 1
+			_steer(signf(turn) if absf(turn) > 0.1 else 1.0, -1.0)
+			continue
+		slow += 1.0 / 60.0
+		if slow > 1.5:  # up against something: back off it
+			slow = 0.0
+			if at.distance_to(last) < 0.4:
+				reversing = 110
+				stuck += 1
+				if stuck > 8:
+					fail("the car is stuck at %s" % at)
+					return
+			last = at
+	if not there:
+		fail("still driving, %d of %d places passed" % [next, places.size()])
+		return
 	for i in 60 * 6:
 		await tree().physics_frame
 		var car: Car = map().find_children("*", "Car", true, false)[0]

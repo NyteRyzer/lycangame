@@ -35,6 +35,7 @@ func _on_body_entered(body: Node3D) -> void:
 	_done = true
 	_open.visible = false
 	_shut.visible = true
+	Sounds.at(self, &"trap", -2.0, 60.0)
 	enemy.hittable().struck.emit(Blow.new(POWER, Vector3.UP, self, 0.0, &"iron"))
 	var trapper := Chronicle.knows(&"trapper")
 	enemy.hold_fast(HOLDS * (1.5 if trapper else 1.0))
