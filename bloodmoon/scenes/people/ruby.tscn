@@ -1,0 +1,60 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/people/resident.gd" id="1_dc6ny"]
+[ext_resource type="PackedScene" path="res://assets/characters/people/ruby.tscn" id="2_piybb"]
+[ext_resource type="Script" path="res://scripts/ai/costume.gd" id="3_wn7o6"]
+[ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="4_bnyje"]
+[ext_resource type="Script" path="res://scripts/interaction/talker.gd" id="5_c8cje"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_lt384"]
+height = 1.75
+radius = 0.28
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hot2o"]
+size = Vector3(0.7, 1.4, 0.7)
+
+[node name="Ruby" type="CharacterBody3D"]
+collision_layer = 16
+collision_mask = 17
+floor_max_angle = 0.8
+floor_snap_length = 0.36
+script = ExtResource("1_dc6ny")
+full_name = "Ruby"
+pose = &"Work"
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = SubResource("CylinderShape3D_lt384")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Ruby" type="Node3D" parent="Model" instance=ExtResource("2_piybb")]
+script = ExtResource("3_wn7o6")
+tints = Dictionary[StringName, Color]({
+&"Apron": Color(1.15, 1.12, 1.05, 1),
+&"Belt": Color(0.16, 0.11, 0.08, 1),
+&"Boots": Color(1.6, 1.6, 1.55, 1),
+&"Buns": Color(1.5, 0.55, 0.28, 1),
+&"Eyebrows": Color(1.2, 0.6, 0.35, 1),
+&"Shirt": Color(0.55, 0.85, 0.82, 1),
+&"Skirt": Color(0.55, 0.85, 0.82, 1)
+})
+wears = Array[StringName]([&"Shirt", &"Skirt", &"Apron", &"Boots", &"Buns", &"Legs"])
+
+[node name="Interactable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_bnyje")
+prompt = "Talk to Ruby"
+reach = 2.0
+needs = 2
+refused = "not like this"
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable"]
+shape = SubResource("BoxShape3D_hot2o")
+
+[node name="Talker" type="Node" parent="."]
+script = ExtResource("5_c8cje")
+talk = "ruby"

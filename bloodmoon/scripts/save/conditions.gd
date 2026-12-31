@@ -6,7 +6,9 @@ extends RefCounted
 ##   item:rounds>5       more than five         skill:steady_hand   a skill learned
 ##   case:lodger=open    where a case is        named:lodger=ghost  what it was called
 ##   night  day  full_moon                      control<30  infection>1  humanity>0
+##   hour>7 hour<18       the time of day, in hours
 ##   standing.ashford>10                        lore:silver
+##   guard_change        ten, two and six, and half an hour after
 ##   in_control          enough of the beast learned to live with it
 ##
 ## Several with spaces between must all hold. `a|b` is either one. `!` turns one round.
@@ -28,6 +30,7 @@ static func _holds(word: String) -> bool:
 	match word:
 		"night": return Clock.is_night()
 		"day": return Clock.is_day()
+		"guard_change": return Clock.hour() % 4 == 2 and fmod(Clock.hours(), 1.0) < 0.5
 		"full_moon": return Clock.is_full_moon()
 		"in_control": return Chronicle.is_in_control()
 	var kind := word.get_slice(":", 0) if ":" in word else ""
@@ -55,6 +58,7 @@ static func _amount(kind: String, what: String) -> float:
 		"control": return Chronicle.control
 		"infection": return Chronicle.infection
 		"humanity": return Chronicle.humanity
+		"hour": return Clock.hours()
 		"skills": return Chronicle.skills.size()
 	push_error("Conditions: nothing called '%s'" % what)
 	return 0.0

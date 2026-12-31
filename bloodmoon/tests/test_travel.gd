@@ -6,6 +6,7 @@ const ASHFORD := "res://scenes/locations/ashford_block.tscn"
 
 ## Opens a map the way the game does, so that it can be left for another.
 func _start(map: String) -> void:
+	Chronicle.set_flag(&"heard_opening")
 	get_tree().change_scene_to_file(map)
 	await seconds(0.6)
 

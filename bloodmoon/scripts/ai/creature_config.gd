@@ -14,6 +14,10 @@ extends Resource
 @export var ended_by: Array[StringName] = []
 ## Gets up again after lying there this long, unless ended by the right thing. 0 for never.
 @export var rises_after := 0.0
+## What brings it back to itself once beaten.
+@export var calmed_by: Array[StringName] = []
+## Nothing is left of it once it is settled.
+@export var fades := false
 @export_group("Noticing")
 ## Farthest it can make somebody out, standing, at night.
 @export var sight := 16.0
@@ -38,6 +42,11 @@ extends Resource
 @export var fears_beasts := false
 ## Share of health at which it runs.
 @export var runs_below := 0.0
+
+## Fights harder below this share of its health.
+@export var rages_below := 0.0
+## Turns up somewhere else this often while hunting. 0 for things that have to walk.
+@export var blinks_every := 0.0
 
 @export_group("Words")
 ## Said on coming into a mood, by the mood's name.

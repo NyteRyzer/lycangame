@@ -13,6 +13,12 @@ extends Resource
 ## How much of the power goes into knocking the other off balance.
 @export var weight := 1.0
 
+## Fires instead of swinging, at `hit_from`. Only for enemies.
+@export var shoots := false
+## What it is made of. See Blow.kind.
+@export var kind := &""
+@export var effect: PackedScene
+
 @export_group("Reach")
 ## The blow lands on anything from the body to this far ahead, this far off the ground, and
 ## this far to either side.

@@ -19,6 +19,8 @@ enum Needs { ANYONE, HANDS, HUMAN_HANDS }
 @export var reach := 1.5
 @export var enabled := true
 @export var needs := Needs.HANDS
+## Said instead of what it needs, where hands are not the point.
+@export var refused := ""
 
 
 func _init() -> void:
@@ -36,6 +38,8 @@ func can_interact(player: Player) -> bool:
 func refusal(form: FormConfig) -> String:
 	if form.hands >= (needs as int):
 		return ""
+	if refused:
+		return refused
 	return "needs hands" if needs == Needs.HANDS else "needs human hands"
 
 

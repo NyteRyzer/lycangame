@@ -54,6 +54,12 @@ func test_enter_starts_a_new_game() -> void:
 	check(await _wait_for("AshfordBlock"), "should reach Ashford")
 	await seconds(1.0)
 	var player := get_tree().current_scene.get_node("Player") as Player
+	check(Hud.of(player).is_open(), "should begin with what the hunter thinks")
+	for i in 30:
+		if player.is_free():
+			break
+		await _press(KEY_E)
+		await seconds(0.2)
 	check(player.is_human() and player.is_free(), "should be human and in control")
 	near(player.global_position.x, -21.0, 0.2, "should be at the usual start")
 	await _finish()

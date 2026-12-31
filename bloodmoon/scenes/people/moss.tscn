@@ -1,0 +1,64 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/people/resident.gd" id="1_mlmgy"]
+[ext_resource type="PackedScene" path="res://assets/characters/people/moss.tscn" id="2_onlen"]
+[ext_resource type="Script" path="res://scripts/ai/costume.gd" id="3_xxskj"]
+[ext_resource type="Texture2D" path="res://assets/characters/people/man_skin_dark.png" id="4_wo4dj"]
+[ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="5_15kyx"]
+[ext_resource type="Script" path="res://scripts/interaction/talker.gd" id="6_mvom0"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_g8bra"]
+height = 1.75
+radius = 0.28
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tv5ee"]
+size = Vector3(0.7, 1.4, 0.7)
+
+[node name="Moss" type="CharacterBody3D"]
+collision_layer = 16
+collision_mask = 17
+floor_max_angle = 0.8
+floor_snap_length = 0.36
+script = ExtResource("1_mlmgy")
+full_name = "Father Moss"
+town = &"hollow_creek"
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = SubResource("CylinderShape3D_g8bra")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Moss" type="Node3D" parent="Model" instance=ExtResource("2_onlen")]
+script = ExtResource("3_xxskj")
+tints = Dictionary[StringName, Color]({
+&"Belt": Color(0.16, 0.11, 0.08, 1),
+&"Boots": Color(0.2, 0.18, 0.17, 1),
+&"Buzzed": Color(1.1, 1.1, 1.05, 1),
+&"Eyebrows": Color(0.6, 0.6, 0.58, 1),
+&"LongSkirt": Color(0.13, 0.13, 0.15, 1),
+&"Shirt": Color(0.13, 0.13, 0.15, 1)
+})
+wears = Array[StringName]([&"Shirt", &"LongSkirt", &"Boots", &"Buzzed", &"Legs"])
+skin = ExtResource("4_wo4dj")
+worn = Dictionary[StringName, StringName]({
+&"Collar": &"neck_01"
+})
+
+[node name="Interactable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("5_15kyx")
+prompt = "Talk to Father Moss"
+reach = 2.0
+needs = 2
+refused = "not like this"
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable"]
+shape = SubResource("BoxShape3D_tv5ee")
+
+[node name="Talker" type="Node" parent="."]
+script = ExtResource("6_mvom0")
+talk = "moss"

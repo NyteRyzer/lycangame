@@ -25,6 +25,7 @@ const FALL_TIME := 1.5
 ## A fight stays named this long after the last blow.
 const FOE_TIME := 4.0
 const MENU := "res://scenes/ui/main_menu.tscn"
+const ENDING := "res://scenes/ui/ending.tscn"
 ## Mouse pixels to selector units.
 const WHEEL_MOUSE := 0.6
 
@@ -92,6 +93,7 @@ func _ready() -> void:
 	_refresh_graphics()
 	_hint_left = hint_time
 	Chronicle.news.changed.connect(_refresh_goal)
+	Chronicle.news.told.connect(_on_told)
 	_refresh_goal()
 	_refresh_labels()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -140,6 +142,16 @@ func _fade_to(dark: float) -> void:
 	tween.tween_property(_fade, "color:a", dark, FADE_TIME)
 	await tween.finished
 	_fade.visible = dark > 0.0
+
+
+## The story is over.
+func _on_told(what: StringName) -> void:
+	if what != &"ending":
+		return
+	while is_inside_tree() and is_open():
+		await get_tree().process_frame
+	await fade_out()
+	get_tree().change_scene_to_file(ENDING)
 
 
 # -------------------------------------------------------------------- form
@@ -334,6 +346,10 @@ func watch(target: Interactable) -> void:
 	if _watched:
 		_watched.prompt_changed.connect(_refresh_prompt)
 	_refresh_prompt()
+
+
+func watching() -> Interactable:
+	return _watched if is_instance_valid(_watched) else null
 
 
 ## The visible prompt as plain text, or nothing if hidden.

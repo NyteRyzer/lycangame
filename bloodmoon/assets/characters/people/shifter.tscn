@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/costume.gd" id="1_t6524"]
+[ext_resource type="PackedScene" path="res://assets/characters/people/man.glb" id="2_ssrwq"]
+
+[node name="Shifter" type="Node3D"]
+script = ExtResource("1_t6524")
+tints = Dictionary[StringName, Color]({
+&"Belt": Color(0.16, 0.11, 0.08, 1),
+&"Body": Color(1.05, 1, 1.02, 1),
+&"Eyebrows": Color(1.5, 1.4, 1.4, 1),
+&"Legs": Color(1.05, 1, 1.02, 1),
+&"Pants": Color(0.26, 0.34, 0.5, 1),
+&"Shirt": Color(0.36, 0.48, 0.3, 1)
+})
+wears = Array[StringName]([&"Shirt", &"Pants", &"Belt", &"Legs"])
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("2_ssrwq")]
+transform = Transform3D(1.06, 0, 0, 0, 1.06, 0, 0, 0, 1.06, 0, 0, 0)

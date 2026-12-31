@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/costume.gd" id="1_dap3g"]
+[ext_resource type="PackedScene" path="res://assets/characters/people/woman.glb" id="2_35ild"]
+
+[node name="Ada" type="Node3D"]
+script = ExtResource("1_dap3g")
+tints = Dictionary[StringName, Color]({
+&"Belt": Color(0.16, 0.11, 0.08, 1),
+&"Boots": Color(1.5, 1.5, 1.5, 1),
+&"Eyebrows": Color(1.2, 0.95, 0.6, 1),
+&"Long": Color(1.7, 1.35, 0.8, 1),
+&"Shirt": Color(0.95, 1.15, 1.4, 1),
+&"Skirt": Color(0.95, 1.15, 1.4, 1)
+})
+wears = Array[StringName]([&"Shirt", &"Skirt", &"Boots", &"Long", &"Legs"])
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("2_35ild")]
+transform = Transform3D(0.97, 0, 0, 0, 0.97, 0, 0, 0, 0.97, 0, 0, 0)

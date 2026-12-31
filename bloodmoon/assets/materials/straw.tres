@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/materials/textures/concrete_normal.png" id="1_a1i88"]
+
+[resource]
+resource_name = "straw"
+albedo_color = Color(0.46, 0.36, 0.17, 1)
+roughness = 0.95
+normal_enabled = true
+normal_scale = 0.35
+normal_texture = ExtResource("1_a1i88")
+uv1_scale = Vector3(0.4, 0.4, 0.4)
+uv1_triplanar = true

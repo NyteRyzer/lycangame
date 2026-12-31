@@ -71,6 +71,14 @@ static func time_text() -> String:
 	return "%d:%02d %s" % [12 if noon_based == 0 else noon_based, minute, "a.m." if hour() < 12 else "p.m."]
 
 
+## Lets this many real seconds go by. Tells everybody when the hour strikes.
+static func tick(seconds: float) -> void:
+	var before := int(Chronicle.minutes / 60.0)
+	Chronicle.minutes += seconds * PACE
+	if int(Chronicle.minutes / 60.0) != before:
+		Chronicle.news.changed.emit()
+
+
 static func pass_hours(count: float) -> void:
 	Chronicle.minutes += count * 60.0
 	Chronicle.news.changed.emit()

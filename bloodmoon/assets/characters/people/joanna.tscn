@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/costume.gd" id="1_2sv3f"]
+[ext_resource type="PackedScene" path="res://assets/characters/people/woman.glb" id="2_e5cxe"]
+
+[node name="Joanna" type="Node3D"]
+script = ExtResource("1_2sv3f")
+tints = Dictionary[StringName, Color]({
+&"Belt": Color(0.16, 0.11, 0.08, 1),
+&"Eyebrows": Color(0.4, 0.27, 0.2, 1),
+&"Long": Color(0.42, 0.26, 0.17, 1),
+&"Pants": Color(0.3, 0.32, 0.36, 1),
+&"Shirt": Color(0.62, 0.58, 0.52, 1)
+})
+wears = Array[StringName]([&"Shirt", &"Pants", &"Long", &"Belt", &"Legs"])
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("2_e5cxe")]
+transform = Transform3D(0.99, 0, 0, 0, 0.99, 0, 0, 0, 0.99, 0, 0, 0)

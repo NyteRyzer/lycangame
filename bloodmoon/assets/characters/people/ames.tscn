@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/costume.gd" id="1_rl8uj"]
+[ext_resource type="PackedScene" path="res://assets/characters/people/man.glb" id="2_8w77b"]
+[ext_resource type="PackedScene" path="res://assets/environments/props/glasses.glb" id="3_xhafx"]
+
+[node name="Ames" type="Node3D"]
+script = ExtResource("1_rl8uj")
+tints = Dictionary[StringName, Color]({
+&"Belt": Color(0.16, 0.11, 0.08, 1),
+&"Boots": Color(0.12, 0.1, 0.1, 1),
+&"Eyebrows": Color(0.25, 0.2, 0.17, 1),
+&"Hem": Color(0.42, 0.43, 0.46, 1),
+&"Jacket": Color(0.42, 0.43, 0.46, 1),
+&"Pants": Color(0.42, 0.43, 0.46, 1),
+&"Parted": Color(0.28, 0.22, 0.18, 1),
+&"Shirt": Color(1.45, 1.45, 1.42, 1)
+})
+wears = Array[StringName]([&"Shirt", &"Jacket", &"Pants", &"Boots", &"Parted", &"Hem"])
+worn = Dictionary[StringName, StringName]({
+&"Glasses": &"Head"
+})
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("2_8w77b")]
+transform = Transform3D(0.99, 0, 0, 0, 0.99, 0, 0, 0, 0.99, 0, 0, 0)
+
+[node name="Glasses" type="Node3D" parent="." instance=ExtResource("3_xhafx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.098, 0.102)

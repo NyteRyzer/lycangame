@@ -7,8 +7,12 @@ extends CharacterBody3D
 
 signal mood_changed(mood: StringName)
 signal fell
+## Fired a gun, from here.
+signal shot(at: Vector3)
 ## Up again after being beaten.
 signal rose
+## Brought back to itself, by what its CreatureConfig says calms it, while beaten.
+signal calmed
 
 const GROUP := &"enemies"
 const SIDE := &"foe"
@@ -26,12 +30,18 @@ const HURT_TIME := 0.6
 const ONLY_FOR_SOME: Array[StringName] = [&"wolfsbane", &"salt"]
 const PATH_EVERY := 0.35
 const ARRIVED := 0.45
+## Going down this soon after breathing what calms it counts.
+const CALM_LASTS := 30.0
+## How far to the side of a shot somebody has to be.
+const SHOT_WIDTH := 0.75
 
 enum Act { MOVE, STRIKE, HURT, DOWN }
 
 @export var creature: CreatureConfig
 ## Played where a blow lands.
 @export var hit_effect: PackedScene
+## Played when it turns back into somebody.
+@export var change_effect: PackedScene
 ## Places it walks between while calm, from where it starts.
 @export var beat: PackedVector3Array = []
 
@@ -50,6 +60,8 @@ var home_facing := 0.0
 var struck_ago := INF
 ## Once true it stays down when it goes down.
 var ended := false
+## Down, and what comes next is up to an Encounter.
+var stays_down := false
 
 var _act := Act.MOVE
 var _time := 0.0
@@ -64,6 +76,7 @@ var _path := PackedVector3Array()
 var _path_to := Vector3.INF
 var _path_in := 0.0
 var _blocked_for := 0.0
+var _calmed_ago := INF
 
 @onready var health: Health = $Health
 @onready var awareness: Awareness = $Awareness
@@ -106,6 +119,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	struck_ago += delta
+	_calmed_ago += delta
 	_time += delta
 	if not is_down():
 		awareness.update(delta)
@@ -124,7 +138,7 @@ func _physics_process(delta: float) -> void:
 				_act = Act.MOVE
 		Act.DOWN:
 			_slow(5.0, delta)
-			if creature.rises_after > 0.0 and not ended and _time > creature.rises_after:
+			if creature.rises_after > 0.0 and not ended and not stays_down and _time > creature.rises_after:
 				_rise()
 	if not is_on_floor():
 		velocity.y = maxf(velocity.y - form.gravity * delta, -form.max_fall_speed)
@@ -234,13 +248,7 @@ func go_home_at_once() -> void:
 
 ## The way there around walls. Empty where the map has no paths laid out.
 func find_path(point: Vector3) -> PackedVector3Array:
-	var map := get_world_3d().navigation_map
-	if NavigationServer3D.map_get_iteration_id(map) == 0:
-		return PackedVector3Array()
-	var path := NavigationServer3D.map_get_path(map, global_position, point, true)
-	if path.size() > 1:
-		path.remove_at(0)  # where it already is
-	return path
+	return Paths.between(self, point)
 
 
 func _flat(vector: Vector3) -> Vector3:
@@ -301,7 +309,11 @@ func _swing(delta: float) -> void:
 	var speed := _attack.step / (_attack.hit_until - launch) if moving else 0.0
 	var flat := _flat(velocity).move_toward(_direction * speed, form.acceleration * 3.0 * delta)
 	velocity = Vector3(flat.x, velocity.y, flat.z)
-	if _time >= _attack.hit_from and moving:
+	if _attack.shoots:
+		if not _leapt and _time >= _attack.hit_from:
+			_leapt = true
+			_shoot(prey)
+	elif _time >= _attack.hit_from and moving:
 		_hit()
 	if _time >= _attack.time:
 		_end_strike()
@@ -325,6 +337,31 @@ func _hit() -> void:
 			continue
 		_struck.append(target)
 		target.struck.emit(Blow.new(_attack.power, _direction, self, _attack.weight))
+
+
+## Fires where it was last aiming. Whoever has moved out of the way since is missed.
+func _shoot(prey: Player) -> void:
+	shot.emit(chest())
+	if _attack.effect:
+		OneShot.play(_attack.effect, get_parent(), chest() + _direction * 0.8)
+	if prey == null or not can_see(prey):
+		return
+	var to := prey.global_position - global_position
+	var ahead := _flat(to).dot(_direction)
+	var aside := absf(_flat(to).cross(_direction).y)
+	if ahead > 0.0 and ahead < _attack.reach + 4.0 and aside < SHOT_WIDTH:
+		var target := prey.hittable()
+		_struck.append(target)
+		target.struck.emit(Blow.new(_attack.power, _direction, self, _attack.weight, _attack.kind))
+
+
+## Somewhere else at once, for what isn't quite here.
+func blink_to(point: Vector3) -> void:
+	if change_effect:
+		OneShot.play(change_effect, get_parent(), global_position)
+	global_position = point
+	velocity = Vector3.ZERO
+	reset_physics_interpolation()
 
 
 func _end_strike() -> void:
@@ -372,10 +409,17 @@ func _on_spent(blow: Blow) -> void:
 	if _closer_look:
 		_closer_look.enabled = true
 	fell.emit()
+	if _calmed_ago < CALM_LASTS and not ended:
+		calmed.emit()
 
 
 ## Smoke or salt in the air around it.
 func breathe(kind: StringName, who: Node3D) -> void:
+	if kind in creature.calmed_by:
+		_calmed_ago = 0.0
+		if is_down() and not ended:
+			calmed.emit()
+			return
 	var away := _flat(global_position - who.global_position)
 	_on_struck(Blow.new(4.0, away.normalized() if away.length() > 0.05 else Vector3.BACK, who, 3.0, kind))
 

@@ -181,6 +181,11 @@ form_wolf={
 3d_physics/layer_4="Hittable"
 3d_physics/layer_5="Creature"
 
+[navigation]
+
+world/map_use_async_iterations=false
+world/region_use_async_iterations=false
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

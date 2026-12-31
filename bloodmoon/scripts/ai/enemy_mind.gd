@@ -19,6 +19,7 @@ var _around := 1.0
 var _turn_in := 0.0
 var _spot := Vector3.INF
 var _linger := 0.0
+var _blink_in := 1.5
 
 @onready var _enemy: Enemy = owner
 @onready var _knows: Awareness = $"../Awareness"
@@ -65,6 +66,8 @@ func _begin_rest() -> void:
 	_rest = randf_range(_enemy.creature.rest.x, _enemy.creature.rest.y)
 	if _is_wary():
 		_rest *= 1.5
+	if _enemy.health.share() < _enemy.creature.rages_below:
+		_rest *= 0.45
 
 
 func _enter(mood: StringName) -> void:
@@ -152,6 +155,13 @@ func _hunt(delta: float) -> void:
 		return
 	var gap := _enemy.gap_to(prey)
 	_enemy.look_at_point(prey.global_position)
+	_blink_in -= delta
+	if _enemy.creature.blinks_every > 0.0 and _blink_in <= 0.0 and gap > 2.5:
+		_blink_in = _enemy.creature.blinks_every * randf_range(0.8, 1.3)
+		var spot := prey.global_position + Vector3.FORWARD.rotated(Vector3.UP, randf() * TAU) * 2.4
+		var way := _enemy.find_path(spot)
+		_enemy.blink_to(way[-1] if way else Vector3(spot.x, _enemy.global_position.y, spot.z))
+		return
 	if _rest > 0.0:
 		_rest -= delta
 		_keep_away(prey, gap, delta)

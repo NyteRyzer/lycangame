@@ -64,12 +64,20 @@ layout_mode = 2
 text = "Bloodmoon"
 label_settings = SubResource("title")
 
+[node name="CarryOn" type="Button" parent="Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Continue"
+alignment = 0
+
 [node name="Play" type="Button" parent="Rows"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 size_flags_horizontal = 0
-text = "Play"
+text = "New game"
 alignment = 0
 
 [node name="Graphics" type="Button" parent="Rows"]

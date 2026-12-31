@@ -23,6 +23,9 @@ const WEARS: Array[float] = [1.0, 1.0, 1.45, 1.9]
 var is_lost := false
 var suppressed_for := 0.0
 
+## Of the usual rest, on the nights it pulls hardest.
+const FULL_MOON_REST := 0.25
+
 @onready var _player: Player = owner
 
 
@@ -72,7 +75,7 @@ func _physics_process(delta: float) -> void:
 			_let_go()
 	elif _player.is_human():
 		if not _player.is_hunted():
-			Chronicle.control += REST * delta
+			Chronicle.control += REST * delta * (FULL_MOON_REST if Clock.is_full_moon() else 1.0)
 	elif _player.state_name() != &"change":
 		wear(PER_SECOND_CHANGED * delta)
 

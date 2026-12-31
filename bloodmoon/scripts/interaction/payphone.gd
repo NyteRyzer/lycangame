@@ -4,6 +4,11 @@ extends Node3D
 ## a whole mobile phone.
 
 @export var conversation: Conversation
+## A talk from data/talk/ in place of the conversation, while `talk_when` holds.
+@export var talk := ""
+@export var talk_when := ""
+## Effects of having listened.
+@export var also := ""
 ## Where the handset sits in the hunter's palm.
 @export var grip := Transform3D.IDENTITY
 
@@ -24,8 +29,13 @@ func _call(player: Player) -> void:
 	var ringing := get_node_or_null("Noise")  # picked up, so it stops
 	if ringing:
 		ringing.queue_free()
-	hud.show_lines(conversation.lines)
-	await hud.closed
+	if talk and Conditions.met(talk_when):
+		await Talk.from("res://data/talk/%s.txt" % talk).play(hud)
+	else:
+		hud.show_lines(conversation.lines)
+		await hud.closed
 	in_hand.queue_free()
 	_handset.visible = true
 	player.end_busy()
+	if not hud.take_interruption():
+		Effects.apply(also)

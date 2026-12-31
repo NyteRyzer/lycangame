@@ -1,5 +1,6 @@
 shader_type sky;
-// Night over Ashford: stars, thin cloud and a moon a few days short of full.
+// The sky over Ashford: stars, thin cloud and a moon a few days short of full, or November
+// daylight. DayNight sets the last four values below as time goes by.
 // The first DirectionalLight3D in the scene is the moon, so its light comes from the disc.
 
 uniform vec3 zenith : source_color = vec3(0.012, 0.018, 0.04);
@@ -9,6 +10,9 @@ uniform vec3 moon_color : source_color = vec3(1.0, 0.86, 0.70);
 uniform float moon_radius = 0.034;
 /** Part of the disc in shadow. */
 uniform float waning = 0.16;
+/** 0 at night, 1 by day. */
+uniform float daylight = 0.0;
+uniform float overcast = 0.0;
 uniform sampler2D cloud_noise : repeat_enable, filter_linear_mipmap;
 
 float hash(vec3 p) {
@@ -50,5 +54,9 @@ void sky() {
 		color = mix(color, vec3(0.03, 0.034, 0.05) + moon_color * (halo * 1.3), cloud * 0.72);
 		color += moon_color * halo * 0.35;
 	}
-	COLOR = color;
+	color = mix(color, vec3(0.022, 0.026, 0.036), overcast * 0.9);
+	vec3 blue = mix(vec3(0.52, 0.56, 0.60), vec3(0.20, 0.31, 0.47), pow(up, 0.55));
+	blue = mix(blue, vec3(0.60, 0.61, 0.62), cloud * 0.7);
+	blue = mix(blue, vec3(0.36, 0.38, 0.41) * (0.85 + 0.3 * cloud), overcast);
+	COLOR = mix(color, blue, daylight);
 }

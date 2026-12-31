@@ -10,6 +10,8 @@ var _player: Player
 
 
 func _open() -> void:
+	Chronicle.reset()
+	Chronicle.set_case(&"hollow_creek", &"hunt")
 	_yard = (load(YARD) as PackedScene).instantiate()
 	add_child(_yard)
 	_player = _yard.get_node("Player")
@@ -18,7 +20,7 @@ func _open() -> void:
 
 
 func _enemy(who: String) -> Enemy:
-	return _yard.get_node(who) as Enemy
+	return (_yard.get_node("Story/JoannaHunt") as Encounter).foe if who == "Werewolf" else _yard.get_node(who) as Enemy
 
 
 ## Everything the walkable area is made of must be where it was when it was worked out.

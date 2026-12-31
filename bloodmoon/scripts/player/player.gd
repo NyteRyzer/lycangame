@@ -108,6 +108,7 @@ func _ready() -> void:
 		&"hurt": HurtState.new(self),
 		&"down": DownState.new(self),
 		&"aim": AimState.new(self),
+		&"drive": DriveState.new(self),
 	}
 	var arrived := Travel.arrive(self)
 	if not arrived:
@@ -126,6 +127,8 @@ func _ready() -> void:
 	affliction.lost.connect(_on_control_lost)
 	shot.connect(_be_heard)
 	change_state(&"ground")
+	Chronicle.news.case_changed.connect(_on_case_changed)
+	Chronicle.news.slept.connect(_on_slept)
 	_meet_hud.call_deferred(arrived)
 
 
@@ -135,6 +138,23 @@ func _meet_hud(arrived: bool) -> void:
 		hud.follow(self)
 		if arrived:
 			hud.fade_in()
+	Travel.keep(self)
+
+
+func _on_case_changed(_case: StringName, _stage: StringName) -> void:
+	while is_inside_tree() and not is_free():
+		await get_tree().physics_frame
+	if is_inside_tree():
+		Travel.keep(self)
+
+
+## Whole again, and it is remembered.
+func _on_slept() -> void:
+	health.amount = Health.FULL
+	instinct.amount = Instinct.FULL
+	if Hud.of(self):
+		Hud.of(self).fade_in()
+	Travel.keep(self)
 
 
 ## Swaps the body, sizes, animations and sense at once, with no show. request_form is the
@@ -177,6 +197,7 @@ func sense() -> Sense:
 
 
 func _physics_process(delta: float) -> void:
+	Clock.tick(delta)
 	intent = input_source.call(&"poll")
 	_deaf_for -= delta
 	if choosing or _deaf_for > 0.0:
@@ -321,7 +342,7 @@ func _can_change_now() -> bool:
 
 
 func _live_with_form(delta: float) -> void:
-	if state_name() == &"down":
+	if state_name() in [&"down", &"drive"]:
 		return
 	if state_name() != &"change":
 		instinct.amount -= drain() * delta
@@ -466,7 +487,7 @@ func model_drop() -> float:
 
 
 func set_body_visible(shown: bool) -> void:
-	_model.visible = shown
+	_model.visible = shown and state_name() != &"drive"
 
 
 # ------------------------------------------------------------------- sight

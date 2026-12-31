@@ -90,5 +90,5 @@ func _release(kind: StringName, reach: float, effect: PackedScene) -> void:
 		OneShot.play(effect, _player.get_parent(), _player.global_position)
 	for enemy: Enemy in get_tree().get_nodes_in_group(Enemy.GROUP):
 		var to := enemy.global_position - _player.global_position
-		if to.length() < reach and not enemy.is_down():
+		if to.length() < reach:
 			enemy.breathe(kind, _player)

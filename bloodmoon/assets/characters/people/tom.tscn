@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/costume.gd" id="1_ttsgw"]
+[ext_resource type="Texture2D" path="res://assets/characters/people/man_skin_dark.png" id="2_7shtd"]
+[ext_resource type="PackedScene" path="res://assets/characters/people/man.glb" id="3_jkh6n"]
+
+[node name="Tom" type="Node3D"]
+script = ExtResource("1_ttsgw")
+tints = Dictionary[StringName, Color]({
+&"Belt": Color(0.16, 0.11, 0.08, 1),
+&"Boots": Color(0.4, 0.3, 0.2, 1),
+&"Buzzed": Color(0.25, 0.2, 0.17, 1),
+&"Eyebrows": Color(0.2, 0.16, 0.13, 1),
+&"Hem": Color(0.56, 0.4, 0.2, 1),
+&"Jacket": Color(0.56, 0.4, 0.2, 1),
+&"Pants": Color(0.32, 0.3, 0.3, 1),
+&"Shirt": Color(0.9, 0.88, 0.8, 1)
+})
+wears = Array[StringName]([&"Shirt", &"Jacket", &"Pants", &"Boots", &"Buzzed", &"Hem"])
+skin = ExtResource("2_7shtd")
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("3_jkh6n")]
+transform = Transform3D(0.98, 0, 0, 0, 0.98, 0, 0, 0, 0.98, 0, 0, 0)

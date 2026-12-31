@@ -7,6 +7,8 @@ const GROUP := &"scent_trails"
 const PUFF_SPACING := 0.09
 const PUFF_SIZE := Vector2(0.24, 0.30)
 const FADE_TIME := 0.5
+## How much of it heavy rain takes away.
+const RAIN_WASHES := 0.6
 
 @export var material: ShaderMaterial
 @export var colour := Color(0.95, 0.20, 0.30)
@@ -39,7 +41,7 @@ func is_showing() -> bool:
 func _process(delta: float) -> void:
 	_shown = move_toward(_shown, 1.0 if _wanted else 0.0, delta / FADE_TIME)
 	_puffs.visible = _shown > 0.0
-	_puffs.set_instance_shader_parameter(&"shown", _shown)
+	_puffs.set_instance_shader_parameter(&"shown", _shown * (1.0 - RAIN_WASHES * Weather.rain()))
 	if _shown == (1.0 if _wanted else 0.0):
 		set_process(false)
 

@@ -62,6 +62,13 @@ static var instinct := 100.0
 static var health := 10.0
 static var tool := &""
 
+const STAGES: Array[StringName] = [&"", &"open", &"hunt", &"closed"]
+
+## Where the car was left. An empty map is where the sheriff parked it.
+static var car_map := ""
+static var car_position := Vector3.ZERO
+static var car_turned := 0.0
+
 
 static func _static_init() -> void:
 	reset()
@@ -105,8 +112,8 @@ static func stage_of(case: StringName) -> StringName:
 
 
 static func set_case(case: StringName, stage: StringName) -> void:
-	if stage_of(case) == stage:
-		return
+	if STAGES.find(stage) <= STAGES.find(stage_of(case)):
+		return  # a case never goes back to an earlier stage
 	cases[case] = stage
 	news.case_changed.emit(case, stage)
 	news.changed.emit()
@@ -162,6 +169,7 @@ static func to_dictionary() -> Dictionary:
 		"infection": infection, "control": control, "humanity": humanity, "standing": _plain(standing),
 		"minutes": minutes, "map": map, "position": [position.x, position.y, position.z], "turned": turned,
 		"form": form, "instinct": instinct, "health": health, "tool": String(tool),
+		"car_map": car_map, "car_position": [car_position.x, car_position.y, car_position.z], "car_turned": car_turned,
 	}
 
 
@@ -188,6 +196,10 @@ static func from_dictionary(data: Dictionary) -> void:
 	instinct = float(data.get("instinct", Instinct.FULL))
 	health = float(data.get("health", Health.FULL))
 	tool = StringName(String(data.get("tool", "")))
+	car_map = String(data.get("car_map", ""))
+	at = data.get("car_position", [0, 0, 0])
+	car_position = Vector3(at[0], at[1], at[2])
+	car_turned = float(data.get("car_turned", 0.0))
 	news.changed.emit()
 
 

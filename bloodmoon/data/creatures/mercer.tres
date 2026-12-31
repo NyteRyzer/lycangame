@@ -1,0 +1,96 @@
+[gd_resource type="Resource" script_class="CreatureConfig" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_config.gd" id="1_inp24"]
+[ext_resource type="PackedScene" path="res://assets/characters/hybrid/mercer.tscn" id="2_6m2gt"]
+[ext_resource type="Script" path="res://scripts/forms/form_config.gd" id="3_5107a"]
+[ext_resource type="Script" path="res://scripts/ai/creature_config.gd" id="4_qe3an"]
+
+[sub_resource type="Resource" id="Resource_dilk8"]
+script = ExtResource("1_inp24")
+clip = &"Claw_R"
+time = 0.74
+hit_from = 0.36
+hit_until = 0.52
+power = 2.9
+weight = 0.9
+reach = 1.2
+width = 0.7
+step = 1.3
+
+[sub_resource type="Resource" id="Resource_b7fvm"]
+script = ExtResource("1_inp24")
+clip = &"Claw_L"
+time = 0.74
+hit_from = 0.34
+hit_until = 0.5
+power = 2.9
+weight = 0.9
+reach = 1.2
+width = 0.7
+step = 1.3
+
+[sub_resource type="Resource" id="Resource_lfnin"]
+script = ExtResource("1_inp24")
+clip = &"Slam"
+time = 1.15
+hit_from = 0.5
+hit_until = 1.1
+power = 3.8
+weight = 1.2
+reach = 1.1
+height = 0.9
+width = 0.85
+leap = Vector2(11.5, 5)
+leap_at = 0.5
+
+[sub_resource type="Resource" id="Resource_lu6tf"]
+script = ExtResource("3_5107a")
+display_name = "Elias Mercer"
+model = ExtResource("2_6m2gt")
+hands = 1
+walk_speed = 2.1
+sprint_speed = 6.8
+acceleration = 15.0
+deceleration = 17.0
+turn_speed = 7.0
+step_height = 0.45
+radius = 0.45
+stand_height = 2.25
+clips = Dictionary[StringName, StringName]({
+&"fall": &"Fall",
+&"hurt": &"Hurt",
+&"idle": &"Idle",
+&"land": &"Jump_Land",
+&"roar": &"Roar",
+&"sprint": &"Sprint",
+&"walk": &"Walk"
+})
+walk_clip_speed = 1.85
+sprint_clip_speed = 4.5
+attacks = Array[ExtResource("1_inp24")]([SubResource("Resource_dilk8"), SubResource("Resource_b7fvm")])
+running_attack = SubResource("Resource_lfnin")
+softness = 0.55
+footing = 6.5
+healing = 0.35
+
+[resource]
+script = ExtResource("4_qe3an")
+display_name = "Elias Mercer"
+body = SubResource("Resource_lu6tf")
+health = 26.0
+takes = Dictionary[StringName, float]({
+&"iron": 1.0,
+&"lead": 0.75,
+&"silver": 1.5,
+&"wolfsbane": 1.6
+})
+sight = 34.0
+sight_angle = 110.0
+notice_time = 0.3
+hearing = 1.4
+rest = Vector2(1.1, 2.1)
+combo = 3
+circles_at = 4.2
+leaps_from = Vector2(3, 9)
+leap_rest = 4.5
+rages_below = 0.5

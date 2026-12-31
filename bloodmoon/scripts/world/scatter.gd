@@ -5,6 +5,8 @@ extends MultiMeshInstance3D
 @export var mesh: Mesh
 ## One copy each: X, Z, turn in radians, size.
 @export var spots: PackedVector4Array = []
+## Height of the ground under each. Empty where it is level.
+@export var heights: PackedFloat32Array = []
 
 
 func _ready() -> void:
@@ -15,4 +17,4 @@ func _ready() -> void:
 	for i in spots.size():
 		var spot := spots[i]
 		var turned := Basis(Vector3.UP, spot.z).scaled(Vector3.ONE * spot.w)
-		multimesh.set_instance_transform(i, Transform3D(turned, Vector3(spot.x, 0.0, spot.y)))
+		multimesh.set_instance_transform(i, Transform3D(turned, Vector3(spot.x, heights[i] if heights else 0.0, spot.y)))

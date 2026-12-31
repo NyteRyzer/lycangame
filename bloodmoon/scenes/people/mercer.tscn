@@ -1,0 +1,68 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/people/resident.gd" id="1_yxxda"]
+[ext_resource type="PackedScene" path="res://assets/characters/people/mercer.tscn" id="2_uxfjl"]
+[ext_resource type="Script" path="res://scripts/ai/costume.gd" id="3_5qtbg"]
+[ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="4_7xvl8"]
+[ext_resource type="Script" path="res://scripts/interaction/talker.gd" id="5_d212a"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_g31yp"]
+height = 1.75
+radius = 0.28
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_45o2m"]
+size = Vector3(0.7, 1.4, 0.7)
+
+[node name="Mercer" type="CharacterBody3D"]
+collision_layer = 16
+collision_mask = 17
+floor_max_angle = 0.8
+floor_snap_length = 0.36
+script = ExtResource("1_yxxda")
+full_name = "Elias Mercer"
+poses = Dictionary[String, StringName]({
+"mercer_beaten": &"Kneel"
+})
+lingers = false
+fears_beasts = false
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = SubResource("CylinderShape3D_g31yp")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Mercer" type="Node3D" parent="Model" instance=ExtResource("2_uxfjl")]
+script = ExtResource("3_5qtbg")
+tints = Dictionary[StringName, Color]({
+&"Beard": Color(0.75, 0.7, 0.66, 1),
+&"Belt": Color(0.16, 0.11, 0.08, 1),
+&"Body": Color(0.92, 0.88, 0.86, 1),
+&"Boots": Color(0.2, 0.15, 0.12, 1),
+&"CoatTail": Color(0.16, 0.14, 0.13, 1),
+&"Eyebrows": Color(0.5, 0.45, 0.42, 1),
+&"Hem": Color(0.16, 0.14, 0.13, 1),
+&"Jacket": Color(0.16, 0.14, 0.13, 1),
+&"Legs": Color(0.92, 0.88, 0.86, 1),
+&"Pants": Color(0.2, 0.2, 0.2, 1),
+&"Parted": Color(0.75, 0.7, 0.66, 1),
+&"Shirt": Color(0.45, 0.42, 0.38, 1)
+})
+wears = Array[StringName]([&"Shirt", &"Jacket", &"CoatTail", &"Pants", &"Boots", &"Beard", &"Parted", &"Hem"])
+
+[node name="Interactable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_7xvl8")
+prompt = "Talk to Elias Mercer"
+reach = 2.0
+needs = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable"]
+shape = SubResource("BoxShape3D_45o2m")
+
+[node name="Talker" type="Node" parent="."]
+script = ExtResource("5_d212a")
+talk = "mercer"

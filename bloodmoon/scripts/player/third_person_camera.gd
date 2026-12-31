@@ -25,6 +25,8 @@ var strain := 0.0
 ## Close over the shoulder, for the revolver and the camera.
 var aiming := false
 var _aim := 0.0
+## Metres farther back, for driving.
+var farther := 0.0
 
 ## Added to the distance, and dying away: the view thrown back by a roar.
 var _thrown := 0.0
@@ -72,7 +74,7 @@ func _process(delta: float) -> void:
 func _follow(delta: float) -> void:
 	var form := _player.form
 	_pivot_height = lerpf(_pivot_height, form.camera_low_height if _player.is_low() else form.camera_height, 1.0 - exp(-8.0 * delta))
-	_distance = lerpf(_distance, form.camera_distance, 1.0 - exp(-4.0 * delta))
+	_distance = lerpf(_distance, form.camera_distance + farther, 1.0 - exp(-4.0 * delta))
 	var feet := _player.get_global_transform_interpolated().origin + Vector3.UP * _player.model_drop()
 	_closeness = lerpf(_closeness, strain, 1.0 - exp(-5.0 * delta))
 	if strain == 0.0 and _closeness < 0.001:

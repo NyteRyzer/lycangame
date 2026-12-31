@@ -1,0 +1,16 @@
+# Where Mercer sleeps, under the mill.
+[start]
+if case:north_ridge=closed -> after
+if full_moon -> tonight
+> A cot, made up square, the way they teach you. A tin with a razor in it. He's shaving.
+> The roof is open over the water. He's waiting for the moon to be over it, the same as you.
+> Sunday. You could sleep until then.
+-> end
+
+[tonight]
+> The lamp's lit. The cot's still warm.
+-> end
+
+[after]
+> The cot's been stripped, and the blanket folded.
+-> end
