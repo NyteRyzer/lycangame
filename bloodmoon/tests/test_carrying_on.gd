@@ -181,3 +181,22 @@ func test_leaving_at_the_wheel_comes_back_at_the_wheel() -> void:
 	check(car.visible and car.global_position.distance_to(spot) < 0.6, "the car should be at %s, is at %s" % [spot, car.global_position])
 	near(angle_difference(car.heading(), 1.2), 0.0, 0.1, "should point the same way")
 	_leave()
+
+
+func test_the_controls_are_listed_once_a_sitting() -> void:
+	get_tree().change_scene_to_file(MENU)
+	await _wait_for(MENU)
+	((get_tree().current_scene as MainMenu).get_node("%Play") as Button).pressed.emit()
+	await _wait_for(ASHFORD)
+	var player := get_tree().get_first_node_in_group(Player.GROUP) as Player
+	Hud.of(player).interrupt()
+	await seconds(1.0)
+	check((Hud.of(player).get_node("%Hints") as Label).modulate.a > 0.9, "should be there at the start")
+	await seconds(17.0)
+	check((Hud.of(player).get_node("%Hints") as Label).modulate.a < 0.1, "should have gone")
+	Travel.go(player, "res://scenes/locations/store.tscn", &"")
+	await _wait_for("res://scenes/locations/store.tscn")
+	await seconds(1.0)
+	player = get_tree().get_first_node_in_group(Player.GROUP) as Player
+	check((Hud.of(player).get_node("%Hints") as Label).modulate.a < 0.1, "should not come back at every door")
+	_leave()

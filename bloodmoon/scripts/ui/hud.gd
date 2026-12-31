@@ -7,7 +7,7 @@ extends CanvasLayer
 
 signal closed
 
-## Seconds the control hints stay up when a level starts.
+## Seconds the control hints stay up when a game starts.
 @export var hint_time := 16.0
 
 ## Why a change of form did not happen.
@@ -32,7 +32,8 @@ const WHEEL_MOUSE := 0.6
 var _lines: Array[SpokenLine] = []
 var _line := 0
 var _on_pad := false
-var _hint_left := 0.0
+## Counts on from map to map, so the list is only there once a sitting.
+static var _hint_left := INF
 var _watched: Interactable
 var _player: Player
 var _note_left := 0.0
@@ -96,7 +97,7 @@ func _ready() -> void:
 	Sounds.on_buttons(_pause)
 	get_viewport().size_changed.connect(_refresh_graphics)
 	_refresh_graphics()
-	_hint_left = hint_time
+	_hint_left = minf(_hint_left, hint_time)
 	Chronicle.news.changed.connect(_refresh_goal)
 	Chronicle.news.told.connect(_on_told)
 	_refresh_goal()
@@ -104,6 +105,11 @@ func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if get_parent() is Node3D:
 		GameLog.seen(get_parent().name)
+
+
+## Lists the controls again in the next map.
+static func list_controls() -> void:
+	_hint_left = INF
 
 
 func _exit_tree() -> void:

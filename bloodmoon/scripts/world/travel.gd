@@ -50,6 +50,7 @@ static func _bring_car(player: Player) -> void:
 static func begin(tree: SceneTree, map: String) -> void:
 	Chronicle.reset()
 	Radio.forget()
+	Hud.list_controls()
 	_arrive_at = &""
 	_came_by = &""
 	_driving = false
@@ -60,6 +61,7 @@ static func begin(tree: SceneTree, map: String) -> void:
 static func carry_on(tree: SceneTree) -> bool:
 	if not SaveFile.read() or not ResourceLoader.exists(Chronicle.map):
 		return false
+	Hud.list_controls()
 	_arrive_at = REMEMBERED
 	_driving = Chronicle.driving
 	_form = 0

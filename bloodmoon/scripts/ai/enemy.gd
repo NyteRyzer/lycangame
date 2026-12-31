@@ -21,6 +21,7 @@ signal calmed
 const GROUP := &"enemies"
 const SIDE := &"foe"
 const CREATURES := 16
+const WORLD := 1
 const FALL_LIMIT := -12.0
 
 const CALM := &"calm"
@@ -73,6 +74,8 @@ var _hurt_time := HURT_TIME
 var _attack: AttackConfig
 var _direction := Vector3.BACK
 var _leapt := false
+## What it bumps into while it is up.
+var _stopped_by := 0
 var _struck: Array[Hittable] = []
 var _wanted := Vector3.ZERO
 var _look := Vector3.INF
@@ -95,6 +98,7 @@ var _calmed_ago := INF
 
 
 func _ready() -> void:
+	_stopped_by = collision_mask
 	add_to_group(GROUP)
 	form = creature.body
 	home = global_position
@@ -411,6 +415,7 @@ func _on_spent(blow: Blow) -> void:
 	facing = atan2(-blow.direction.x, -blow.direction.z)
 	animator.play(&"fall", 0.1)
 	collision_layer = 0
+	collision_mask = WORLD  # or it could come to rest on somebody's head
 	($Hittable/Shape as CollisionShape3D).set_deferred(&"disabled", true)
 	if _closer_look:
 		_closer_look.enabled = true
@@ -449,6 +454,7 @@ func _rise() -> void:
 	_hurt_time = 1.4
 	animator.play_back(&"fall", 1.4)
 	collision_layer = CREATURES
+	collision_mask = _stopped_by
 	($Hittable/Shape as CollisionShape3D).set_deferred(&"disabled", false)
 	if _closer_look:
 		_closer_look.enabled = false

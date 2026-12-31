@@ -141,3 +141,16 @@ func test_does_not_fight_someone_who_is_down() -> void:
 	player.health.take(Blow.new(99.0, Vector3.BACK, enemy))
 	await seconds(2.0)
 	check(not enemy.is_striking() and not enemy.is_hunting(), "should stop, is %s" % enemy.mood)
+
+
+## Struck down in the middle of a leap, it must not come to rest on the hunter's head.
+func test_the_beaten_do_not_land_on_anyone() -> void:
+	var two := await _face_off(WEREWOLF, 6.0)
+	var player := two[0] as Player
+	var enemy := two[1] as Enemy
+	enemy.global_position = player.global_position + Vector3(0, 2.6, 0.0)
+	enemy.velocity = Vector3.ZERO
+	enemy.health.take(Blow.new(99.0, Vector3.ZERO, player))
+	await seconds(1.5)
+	check(enemy.is_down(), "should be beaten")
+	near(enemy.global_position.y, 0.0, 0.1, "should lie on the ground")
