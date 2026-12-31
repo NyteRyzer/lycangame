@@ -105,10 +105,12 @@ func _first_case(bot: Bot, what_becomes_of_her: String) -> void:
 	await bot.talk_to("BedTalk", ["Sleep until evening"])
 	await bot.leave_by("WayOut", "AshfordBlock")
 	await bot.leave_by("Interactables/WayOut", "BlackwoodYard")
+	bot.climb_back = _over_the_ravine.bind(bot)
 	while not bot.lost and not Chronicle.has_flag(&"joanna_beaten"):
 		await _over_the_ravine(bot)
 		await bot.go_to(Vector3(-13, 0, -22), 3.0)
 		await bot.fight(150.0, func() -> bool: return Chronicle.has_flag(&"joanna_beaten"))
+	bot.climb_back = Callable()
 	await bot.wait(3.0)
 	await bot.talk_to("Story/Joanna", ["What other one?", what_becomes_of_her])
 	_has("joanna_down")

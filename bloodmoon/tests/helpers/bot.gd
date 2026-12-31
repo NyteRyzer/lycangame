@@ -11,10 +11,13 @@ var lost := false
 var deaths := 0
 ## How many of the blows it sees coming it gets out of the way of.
 var care := 0.6
+## How to get up again after falling somewhere in a fight where the enemy will not follow.
+var climb_back := Callable()
 ## With BOT_SAYS=1 it says what it is doing.
 var talks := OS.has_environment("BOT_SAYS")
 
 var _began := 0.0
+var _climbing := false
 var _ways: RID
 var _region: RID
 
@@ -186,7 +189,7 @@ func go_to(to: Vector3, within := 0.5, limit := 150.0) -> bool:
 			here = map()
 			best = INF
 			continue
-		if p.is_hunted() and not hud().is_open():
+		if p.is_hunted() and not hud().is_open() and not _climbing:
 			let_go()
 			await fight()
 			look_again = 0.0
@@ -491,6 +494,15 @@ func fight(limit := 180.0, done := Callable()) -> bool:
 		quiet = 0.0
 		if hud().is_open():
 			await press(&"interact")
+			continue
+		if climb_back.is_valid() and p.is_on_floor() and foe.global_position.y - p.global_position.y > 2.5:
+			note("fell, and climbs back")
+			let_go()
+			_climbing = true
+			await climb_back.call()
+			_climbing = false
+			if lost:
+				return false
 			continue
 		var gap := foe.gap_to(p)
 		# Every swing is seen coming, or not. A leap is dodged as it leaves the ground.
