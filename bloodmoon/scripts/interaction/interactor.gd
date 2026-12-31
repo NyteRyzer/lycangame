@@ -11,6 +11,8 @@ const CHEST := Vector3.UP * 1.2
 var current: Interactable
 
 var _probe := SphereShape3D.new()
+## Tells a target that was deleted apart from no target. Godot treats both as null.
+var _current_id := 0
 
 @onready var _player: Player = owner
 
@@ -21,13 +23,15 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	var best := _best() if _player.is_free() and _player.is_on_floor() else null
-	if best != current:
+	var id := best.get_instance_id() if best else 0
+	if id != _current_id:
+		_current_id = id
 		current = best
 		current_changed.emit(current)
 
 
 func use_current() -> bool:
-	if current == null:
+	if not is_instance_valid(current):
 		return false
 	current.interact(_player)
 	return true
