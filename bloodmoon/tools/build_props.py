@@ -445,7 +445,7 @@ def barrel():
 
 def dumpster():
     p = Prop()
-    w, d, h = 1.9, 1.25, 1.12
+    w, d = 1.9, 1.25
     p.box("green_paint", (0, 0.62, 0), (w, 0.94, d), 0.02)
     for x in (-0.8, -0.4, 0, 0.4, 0.8):
         for s in (-1, 1):

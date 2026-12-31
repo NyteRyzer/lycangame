@@ -1,0 +1,72 @@
+# Technical architecture
+
+Godot 4.5, Forward+ renderer, Jolt physics, statically typed GDScript, no plugins, no autoloads.
+
+## Where things are
+
+| Folder | What is in it |
+| --- | --- |
+| `scenes/locations/` | Maps. `ashford_block.tscn` is the main scene |
+| `scenes/world/` | Props with collision, ready to drag into any map |
+| `scenes/interactables/` | Door, payphone, notice board |
+| `scenes/player/`, `scenes/ui/` | The hunter; everything drawn on screen |
+| `scripts/` | Code, in folders that match the bible's plan |
+| `data/forms/`, `data/dialogue/` | Settings and words. No code needed to change them |
+| `assets/materials/` | Shared materials. Change `brick.tres` and every brick wall changes |
+| `tools/` | Python scripts that made the models. Only needed to remake them |
+| `tests/` | Automatic tests |
+
+## The hunter
+
+```
+Player (player.gd)          what every state shares: moving, curbs, standing up, returning after a fall
+  Input (player_input.gd)       turns keys and sticks into a PlayerIntent
+  Animator                      plays clips by role ("walk"), not by file name
+  LedgeDetector                 finds something ahead that can be climbed
+  Interactor                    finds the one thing the Use button would use
+  CameraRig                     follow camera; owns the direction of view
+```
+
+Each physics step the player asks `Input` for an intent and hands it to the current state. The states are in `scripts/player/states/`: `ground`, `air`, `slide`, `climb` and `busy`. A state never reads the keyboard, so tests can play by supplying their own intents.
+
+`busy` is for anything that takes over the hunter. Call `begin_busy(role, face_toward)`, and later `end_busy()`. The press that ends an activity is ignored for a moment so it can't start another.
+
+### Forms
+
+`FormConfig` (`scripts/forms/form_config.gd`) holds the model, body size, speeds, jump height, climbing range and a table from role to clip name. `data/forms/human.tres` is the only one so far. `Player.apply_form(form)` swaps everything at run time.
+
+**To add a form:** duplicate `human.tres`, set its model, numbers and clips, and call `apply_form`. A test checks that every role has a clip.
+
+**To replace the stand-in walk:** import a model with the new clips and change the names in `human.tres`. Then set `walk_clip_speed` and `sprint_clip_speed` to how fast each clip covers ground, so feet don't slide.
+
+## Usable things
+
+Put an `Interactable` (an Area3D with a shape) in a scene, set its prompt and reach, and connect `used`. `door.gd` is the shortest example. `Hud.of(node)` finds the screen: `show_lines()` for speech, `show_document()` for a page, then `await hud.closed`.
+
+Conversations are `Conversation` resources in `data/dialogue/`.
+
+## Collision layers
+
+| Layer | Used by |
+| --- | --- |
+| 1 World | Ground, walls, props. The camera and the hunter are stopped by it |
+| 2 Player | The hunter. Doors look here before they move |
+| 3 Interactable | Usable things |
+
+## The night
+
+The first DirectionalLight3D is the moon: `night_sky.gdshader` draws the disc where that light comes from. `wet_ground.gdshader` makes the puddles; `water` in `asphalt.tres` sets how much of the road they cover. Lamps stop casting shadows beyond 26 m and go out beyond 62 m to save drawing.
+
+## Remaking the models
+
+Python 3 with NumPy and Pillow, and the Quaternius packs unzipped:
+
+| Script | Makes |
+| --- | --- |
+| `build_hunter.py` | The hunter: clothes, retargeted clips, idle, walk and sprint |
+| `import_environment.py` | City pieces. Add a name to `PIECES` for another one |
+| `build_props.py` | Street furniture, the diner's interior, printed pages |
+
+## Tests
+
+`tests/run_tests.gd` runs every `test_*.gd` and fails a test on any engine or script error as well as on a failed check. `test_ashford_block.gd` plays the real map: it walks the route, climbs to the roof, uses everything, and runs at every edge from 18 starting points.

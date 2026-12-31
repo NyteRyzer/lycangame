@@ -63,7 +63,7 @@ func _process(delta: float) -> void:
 
 ## Called by the player's interactor whenever its target changes.
 func watch(target: Interactable) -> void:
-	if _watched and _watched.prompt_changed.is_connected(_refresh_prompt):
+	if is_instance_valid(_watched) and _watched.prompt_changed.is_connected(_refresh_prompt):
 		_watched.prompt_changed.disconnect(_refresh_prompt)
 	_watched = target
 	if _watched:
@@ -77,8 +77,8 @@ func prompt_text() -> String:
 
 
 func _refresh_prompt() -> void:
-	_prompt.visible = _watched != null and not is_open() and not is_paused()
-	if _watched:
+	_prompt.visible = is_instance_valid(_watched) and not is_open() and not is_paused()
+	if is_instance_valid(_watched):
 		_prompt_key.text = InputPrompt.label_for(&"interact", _on_pad)
 		_prompt_text.text = _watched.prompt
 

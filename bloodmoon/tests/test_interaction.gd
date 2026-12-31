@@ -64,6 +64,19 @@ func test_prompt_shows_the_bound_key_and_follows_the_device() -> void:
 		InputMap.action_add_event(&"interact", event)
 
 
+func test_prompt_goes_when_the_thing_disappears() -> void:
+	add_floor()
+	var hud := add_hud()
+	var player := await add_player()
+	var notice := add_scene(NOTICE, Vector3(0, 0, -1.3))
+	await seconds(0.3)
+	check(hud.prompt_text() != "", "should prompt first")
+	notice.free()
+	await seconds(0.2)
+	check(hud.prompt_text() == "", "should not offer something that is gone")
+	check(not player.interactor.use_current(), "nothing left to use")
+
+
 func test_door_opens_away_and_closes() -> void:
 	add_floor()
 	add_hud()

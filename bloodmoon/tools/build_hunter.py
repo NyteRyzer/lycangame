@@ -23,7 +23,6 @@ from gltf_io import GlbWriter, Gltf  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "characters", "hunter")
 FPS = 30
-LEGS = ("thigh", "calf", "foot", "ball", "ball_leaf")
 
 # game clip: (library clip, first second, last second, playback rate).
 # Godot loops clips that end in _Loop and drops the ending, so Walk_Loop is "Walk" in game.
