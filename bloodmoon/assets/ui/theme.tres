@@ -1,0 +1,33 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="FontFile" path="res://assets/fonts/barlow_condensed_500.woff2" id="2"]
+[ext_resource type="FontFile" path="res://assets/fonts/barlow_condensed_600.woff2" id="3"]
+
+[sub_resource type="StyleBoxFlat" id="button"]
+content_margin_left = 26.0
+content_margin_top = 9.0
+content_margin_right = 26.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 1, 1, 0.06)
+
+[sub_resource type="StyleBoxFlat" id="button_on"]
+content_margin_left = 26.0
+content_margin_top = 9.0
+content_margin_right = 26.0
+content_margin_bottom = 10.0
+bg_color = Color(0.93, 0.9, 0.83, 1)
+
+[resource]
+default_font = ExtResource("2")
+default_font_size = 25
+Button/colors/font_color = Color(0.93, 0.9, 0.83, 1)
+Button/colors/font_focus_color = Color(0.05, 0.05, 0.07, 1)
+Button/colors/font_hover_color = Color(0.05, 0.05, 0.07, 1)
+Button/colors/font_hover_pressed_color = Color(0.05, 0.05, 0.07, 1)
+Button/colors/font_pressed_color = Color(0.05, 0.05, 0.07, 1)
+Button/fonts/font = ExtResource("3")
+Button/styles/focus = SubResource("button_on")
+Button/styles/hover = SubResource("button_on")
+Button/styles/normal = SubResource("button")
+Button/styles/pressed = SubResource("button_on")
+Label/colors/font_color = Color(0.93, 0.9, 0.83, 1)

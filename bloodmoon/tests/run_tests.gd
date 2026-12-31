@@ -17,6 +17,8 @@ var _errors := ErrorCounter.new()
 
 
 func _initialize() -> void:
+	# Tests must not change the settings of whoever runs them.
+	Graphics.file = "user://test_settings_%d.cfg" % OS.get_process_id()
 	OS.add_logger(_errors)
 	_run.call_deferred()
 
@@ -38,6 +40,7 @@ func _run() -> void:
 			if not test_name.begins_with("test_") or (filter and not (file + test_name).contains(filter)):
 				continue
 			_errors.errors.clear()
+			DirAccess.remove_absolute(Graphics.file)
 			var test: TestCase = script.new()
 			root.add_child(test)
 			await physics_frame
@@ -55,5 +58,6 @@ func _run() -> void:
 					print("        - " + failure)
 			test.queue_free()
 			await process_frame
+	DirAccess.remove_absolute(Graphics.file)
 	print("%d passed, %d failed" % [passed, failed])
 	quit(1 if failed or not passed else 0)

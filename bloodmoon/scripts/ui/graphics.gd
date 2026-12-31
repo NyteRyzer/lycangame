@@ -9,10 +9,31 @@ const LINES_LOW := 720.0
 const DEAR: Array[StringName] = [&"volumetric_fog_enabled", &"ssr_enabled", &"ssao_enabled"]
 
 static var low := false
+## Where the choice is kept between games.
+static var file := "user://settings.cfg"
 
 
 static func scale_for(screen_lines: float) -> float:
 	return clampf((LINES_LOW if low else LINES_HIGH) / screen_lines, 0.4, 1.0)
+
+
+## Changes between high and low, and remembers it.
+static func switch() -> void:
+	low = not low
+	var settings := ConfigFile.new()
+	settings.set_value("graphics", "low", low)
+	settings.save(file)
+
+
+static func recall() -> void:
+	var settings := ConfigFile.new()
+	settings.load(file)  # nothing saved yet is fine
+	low = settings.get_value("graphics", "low", false)
+
+
+## What the button that switches it says.
+static func label() -> String:
+	return "Graphics: low" if low else "Graphics: high"
 
 
 ## Call when a map appears, the window changes size or `low` changes.

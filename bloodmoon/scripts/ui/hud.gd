@@ -17,6 +17,7 @@ const REFUSALS: Dictionary[StringName, String] = {
 }
 const NOTE_TIME := 2.2
 const FADE_TIME := 0.7
+const MENU := "res://scenes/ui/main_menu.tscn"
 ## Mouse pixels to selector units.
 const WHEEL_MOUSE := 0.6
 
@@ -50,6 +51,7 @@ var _note_left := 0.0
 @onready var _resume: Button = %Resume
 @onready var _quit: Button = %Quit
 @onready var _graphics: Button = %Graphics
+@onready var _menu: Button = %Menu
 @onready var _speed: Label = %Speed
 
 
@@ -61,6 +63,7 @@ func _ready() -> void:
 	_resume.pressed.connect(set_paused.bind(false))
 	_quit.pressed.connect(get_tree().quit)
 	_graphics.pressed.connect(_switch_graphics)
+	_menu.pressed.connect(_leave_for_menu)
 	get_viewport().size_changed.connect(_refresh_graphics)
 	_refresh_graphics()
 	_hint_left = hint_time
@@ -285,22 +288,14 @@ func _note_device(event: InputEvent) -> void:
 
 func _refresh_labels() -> void:
 	var name_of := func(action: StringName) -> String: return InputPrompt.label_for(action, _on_pad)
-	var move := "Left stick" if _on_pad else "%s %s %s %s" % [name_of.call(&"move_forward"),
-			name_of.call(&"move_left"), name_of.call(&"move_back"), name_of.call(&"move_right")]
-	var rows: Array[String] = [
-		"%s   Move" % move,
-		"%s   Look" % ("Right stick" if _on_pad else "Mouse"),
-		"%s   Sprint" % name_of.call(&"sprint"),
-		"%s   Jump or climb" % name_of.call(&"jump"),
-		"%s   Slide" % name_of.call(&"dodge"),
-		"%s   Use" % name_of.call(&"interact"),
-		"%s   Attack" % name_of.call(&"attack"),
-		"%s   Change form" % name_of.call(&"form_wheel"),
-	]
+	var sense := ""
 	if is_instance_valid(_player):
-		if _player.sense() and _player.sense().label != "":
-			rows.insert(rows.size() - 1, "%s   %s" % [name_of.call(&"sense"), _player.sense().label])
+		if _player.sense():
+			sense = _player.sense().label
 		_refresh_status()
+	var rows: Array[String] = []
+	for row in InputPrompt.controls(_on_pad, sense):
+		rows.append("%s   %s" % [row[0], row[1]])
 	_hints.text = "\n".join(rows)
 	_pause_hints.text = _hints.text
 	_more.text = "[%s]" % name_of.call(&"interact")
@@ -314,14 +309,19 @@ func is_paused() -> bool:
 	return _pause.visible
 
 
+func _leave_for_menu() -> void:
+	set_paused(false)
+	get_tree().change_scene_to_file(MENU)
+
+
 func _switch_graphics() -> void:
-	Graphics.low = not Graphics.low
+	Graphics.switch()
 	_refresh_graphics()
 
 
 func _refresh_graphics() -> void:
 	Graphics.apply(get_viewport())
-	_graphics.text = "Graphics: low" if Graphics.low else "Graphics: high"
+	_graphics.text = Graphics.label()
 
 
 func set_paused(paused: bool) -> void:

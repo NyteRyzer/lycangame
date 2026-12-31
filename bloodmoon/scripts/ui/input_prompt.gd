@@ -44,3 +44,20 @@ static func label_for(action: StringName, on_pad: bool) -> String:
 			var button := (event as InputEventMouseButton).button_index
 			return MOUSE_NAMES.get(button, "Mouse %d" % button)
 	return only
+
+
+## Every control as [button, what it does]. Leave `sense` empty to leave that row out.
+static func controls(on_pad: bool, sense: String) -> Array[PackedStringArray]:
+	var keys := " ".join([&"move_forward", &"move_left", &"move_back", &"move_right"].map(label_for.bind(on_pad)))
+	var rows: Array[PackedStringArray] = [
+		["Left stick" if on_pad else keys, "Move"],
+		["Right stick" if on_pad else "Mouse", "Look"],
+	]
+	var names: Dictionary[StringName, String] = {
+		&"sprint": "Sprint", &"jump": "Jump or climb", &"dodge": "Slide", &"interact": "Use",
+		&"attack": "Attack", &"sense": sense, &"form_wheel": "Change form",
+	}
+	for action in names:
+		if names[action] != "":
+			rows.append(PackedStringArray([label_for(action, on_pad), names[action]]))
+	return rows

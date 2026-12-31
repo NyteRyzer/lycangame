@@ -53,8 +53,7 @@ func _climb(direction: Vector3) -> void:
 	await seconds(1.3)
 
 
-func test_is_the_main_scene_and_starts_on_the_street() -> void:
-	check(ProjectSettings.get_setting("application/run/main_scene") == BLOCK, "should be the main scene")
+func test_starts_on_the_street() -> void:
 	await _open_block()
 	check(_player.is_on_floor(), "should be standing")
 	near(_player.global_position.y, -0.15, 0.02, "should start on the road")
