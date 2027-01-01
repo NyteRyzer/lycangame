@@ -153,6 +153,69 @@ func test_the_wolf_shakes_what_it_holds() -> void:
 	check(blows[0] >= 3 or foe.is_down(), "should be hurt again and again, was %d times" % blows[0])
 
 
+func _thrown_at_a_wall(as_form: int, gap: float) -> void:
+	var player := await _hunter(as_form)
+	var foe := _foe(WATCHMAN, Vector3(0, 0, -1.1))
+	var wall := StaticBody3D.new()
+	var shape := CollisionShape3D.new()
+	shape.shape = BoxShape3D.new()
+	(shape.shape as BoxShape3D).size = Vector3(8, 4, 0.1)
+	wall.add_child(shape)
+	add_child(wall)
+	wall.global_position = Vector3(0, 2, -1.1 - gap)
+	await frames(3)
+	player.input_source.next_tool = true
+	await frames(12)
+	check(player.state_name() == &"grab", "should have hold of him, is in " + player.state_name())
+	var farthest := 0.0
+	for i in 150:
+		await frames(1)
+		farthest = minf(farthest, foe.global_position.z)
+	check(farthest > wall.global_position.z, "%.2f from the wall: should stay on this side, got to %.2f of %.2f" % [gap, farthest, wall.global_position.z])
+
+
+func test_nobody_is_thrown_through_a_wall_close_behind() -> void:
+	await _thrown_at_a_wall(HYBRID, 0.45)
+
+
+func test_nobody_is_thrown_through_a_wall_farther_behind() -> void:
+	await _thrown_at_a_wall(HYBRID, 0.8)
+
+
+func test_nobody_is_shaken_through_a_wall() -> void:
+	await _thrown_at_a_wall(WOLF, 0.45)
+
+
+func test_nobody_is_swung_through_a_wall() -> void:
+	await _swung_at_a_wall(HYBRID)
+
+
+func test_nobody_is_dragged_through_a_wall() -> void:
+	await _swung_at_a_wall(WOLF)
+
+
+func _swung_at_a_wall(as_form: int) -> void:
+	var player := await _hunter(as_form)
+	var foe := _foe(WATCHMAN, Vector3(0, 0, -1.1))
+	var wall := StaticBody3D.new()
+	var shape := CollisionShape3D.new()
+	shape.shape = BoxShape3D.new()
+	(shape.shape as BoxShape3D).size = Vector3(0.1, 4, 8)
+	wall.add_child(shape)
+	add_child(wall)
+	wall.global_position = Vector3(0.6, 2, 0)
+	await frames(3)
+	player.input_source.next_tool = true
+	await frames(12)
+	check(player.state_name() == &"grab", "should have hold of him, is in " + player.state_name())
+	player.input_source.move = Vector2(1, 0)
+	var farthest := 0.0
+	for i in 150:
+		await frames(1)
+		farthest = maxf(farthest, foe.global_position.x)
+	check(farthest < 0.6, "should stay on this side, got to %.2f of 0.6" % farthest)
+
+
 func test_something_strong_has_to_be_worn_down_first() -> void:
 	var player := await _hunter(HYBRID)
 	var foe := _foe(WEREWOLF, Vector3(0, 0, -1.4))

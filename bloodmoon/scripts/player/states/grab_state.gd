@@ -58,7 +58,7 @@ func update(delta: float) -> void:
 	elif _time > 0.5:
 		player.change_state(&"ground")
 	if _held:
-		_held.be_carried(_grip(), player.facing + PI, delta)
+		_held.be_carried(_this_side(_grip()), player.facing + PI, delta)
 
 
 func _reach() -> void:
@@ -125,3 +125,18 @@ func _grip() -> Vector3:
 	var jaw := player.animator.hand().global_position
 	var feet := jaw + player.facing_direction() * 0.3
 	return Vector3(feet.x, maxf(jaw.y - _held.form.stand_height * 0.62, player.global_position.y + 0.02), feet.z)
+
+
+## No farther out than the next wall, or whoever is held would be swung through it.
+func _this_side(feet: Vector3) -> Vector3:
+	var from := player.global_position + Vector3.UP * player.form.stand_height * 0.5
+	var out := Vector3(feet.x - from.x, 0.0, feet.z - from.z)
+	if out.length() < 0.01:
+		return feet
+	var room := _held.form.radius + 0.03
+	var query := PhysicsRayQueryParameters3D.create(from, from + out + out.normalized() * room, Sweep.WORLD, [player.get_rid(), _held.get_rid()])
+	var hit := player.get_world_3d().direct_space_state.intersect_ray(query)
+	if hit.is_empty():
+		return feet
+	var far := maxf(from.distance_to(hit.position) - room, 0.0)
+	return Vector3(from.x, feet.y, from.z) + out.normalized() * far
