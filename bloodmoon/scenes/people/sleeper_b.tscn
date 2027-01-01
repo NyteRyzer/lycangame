@@ -1,0 +1,62 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/people/resident.gd" id="1_v82uy"]
+[ext_resource type="PackedScene" path="res://assets/characters/people/sleeper_b.tscn" id="2_arlys"]
+[ext_resource type="Script" path="res://scripts/ai/costume.gd" id="3_jv4hd"]
+[ext_resource type="Texture2D" path="res://assets/characters/people/woman_skin_dark.png" id="4_7e4u6"]
+[ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="5_d174f"]
+[ext_resource type="Script" path="res://scripts/interaction/talker.gd" id="6_jmamm"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_umua8"]
+height = 1.75
+radius = 0.28
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ulr0h"]
+size = Vector3(0.7, 1.4, 0.7)
+
+[node name="SleeperB" type="CharacterBody3D"]
+collision_layer = 16
+collision_mask = 17
+floor_max_angle = 0.8
+floor_snap_length = 0.36
+script = ExtResource("1_v82uy")
+full_name = "Peter Lowe"
+town = &"hollow_creek"
+pose = &"Lie"
+fears_beasts = false
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = SubResource("CylinderShape3D_umua8")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="SleeperB" type="Node3D" parent="Model" instance=ExtResource("2_arlys")]
+script = ExtResource("3_jv4hd")
+tints = Dictionary[StringName, Color]({
+&"Belt": Color(0.16, 0.11, 0.08, 1),
+&"Eyebrows": Color(0.2, 0.16, 0.14, 1),
+&"Long": Color(0.2, 0.16, 0.14, 1),
+&"Pants": Color(0.5, 0.5, 0.6, 1),
+&"Shirt": Color(0.85, 0.7, 0.75, 1)
+})
+wears = Array[StringName]([&"Shirt", &"Pants", &"Long", &"Belt", &"Legs"])
+skin = ExtResource("4_7e4u6")
+
+[node name="Interactable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("5_d174f")
+prompt = "Talk to Peter Lowe"
+reach = 2.0
+needs = 2
+refused = "not like this"
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable"]
+shape = SubResource("BoxShape3D_ulr0h")
+
+[node name="Talker" type="Node" parent="."]
+script = ExtResource("6_jmamm")
+talk = "sleeper"

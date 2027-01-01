@@ -358,6 +358,62 @@ func test_the_night_shift_with_stakes() -> void:
 	await _finish()
 
 
+## The three on the cots, the wool, the register, and who bought it. Ends at the hatch.
+func _the_long_sleep(bot: Bot) -> void:
+	await bot.leave_by("Village/Doors/DoorToChurch", "Church")
+	await bot.talk_to("Moss", ["Who are they", "Good night"])
+	if await bot.use("More/Sleepers"):
+		await bot.talk()
+	await bot.leave_by("WayOut", "County")
+	if await bot.use("More/School/SchoolRegister"):
+		await bot.talk()
+	await bot.leave_by("Village/Doors/DoorToStore", "Store")
+	await bot.talk_to("Mabel", ["Sold any red wool?", "Nothing"])
+	await bot.leave_by("WayOut", "County")
+	for clue: String in ["NineKnots", "WitchBottle"]:
+		if await bot.use("More/School/" + clue):
+			await bot.talk()
+	_has("clue:sleepers clue:school_register clue:red_wool clue:nine_knots clue:witch_bottle")
+	await bot.decide(&"long_sleep", "Witch")
+	await bot.leave_by("More/School/DoorToCellar", "RootCellar")
+
+
+func test_the_long_sleep_undone() -> void:
+	seed(50)
+	var bot := Bot.new(self)
+	await bot.carry_on_with(AFTER_THE_FIRST, COUNTY, Vector3(72, 6, 12), 0.0, 24 * 60.0 + 10 * 60)
+	await _the_long_sleep(bot)
+	await bot.talk_to("Edith", ["What's the wool for?", "They aren't waking up", "Look at my shoulder", "I could have come through", "Then let's undo them"])
+	_has("sleepers_awake red_thread")
+	await bot.leave_and_carry_on()
+	await bot.leave_by("WayOut", "County")
+	await bot.leave_by("Village/Doors/DoorToChurch", "Church")
+	await bot.talk_to("Moss", ["Good night"])
+	_has("case:long_sleep=closed")
+	bot.done()
+	await _finish()
+
+
+func test_the_long_sleep_by_force() -> void:
+	seed(51)
+	var bot := Bot.new(self)
+	await bot.carry_on_with(AFTER_THE_FIRST + " met_moss case:long_sleep=open case:long_sleep=hunt point item:bandage+4", "res://scenes/locations/root_cellar.tscn", Vector3(0, 0.1, -2), 0.0, 24 * 60.0 + 14 * 60)
+	await bot.in_journal("Self", "Thick hide")
+	for i in 4:
+		if bot.lost or Chronicle.has_flag(&"edith_beaten"):
+			break
+		await bot.recover()
+		await bot.talk_to("Edith", ["I'm going to cut the wool"])
+		for bottle: Breakable in get_tree().get_nodes_in_group(Breakable.WARDS):
+			if is_instance_valid(bottle) and not bottle.is_broken():
+				await bot.break_open(String(get_tree().current_scene.get_path_to(bottle)))
+		await bot.fight(90.0, func() -> bool: return Chronicle.has_flag(&"edith_beaten"))
+	_has("edith_beaten sleepers_awake")
+	await bot.talk_to("Edith")
+	bot.done()
+	await _finish()
+
+
 ## Everything up to the night under the mill.
 const BEFORE_THE_END := AFTER_THE_FIRST + " met_wade has_files heard_plan item:wolfsbane item:trap item:bandage+2"
 const FULL_MOON := 3 * 24 * 60.0 + 20.5 * 60

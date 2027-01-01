@@ -11,6 +11,7 @@ MABEL: Film, feed, bait.
 
 [ask]
 ? Heard anything about the Pruitt farm? -> pruitt {!clue:two_places}
+? Sold any red wool? -> wool {case:long_sleep=open !clue:red_wool}
 ? I need supplies -> supplies {!mabel_supplies}
 ? I need more supplies -> trade {mabel_supplies item:silver>2}
 ? What do you hear at night? -> night
@@ -20,6 +21,12 @@ MABEL: Film, feed, bait.
 MABEL: Carl Pruitt was in here Tuesday, three o'clock, buying rope. I had Nell on the telephone at the time. She says, hold on, Carl's just come in from the yard.
 MABEL: I looked at him. He looked at me. He paid in exact change, and Carl Pruitt has never in his life.
 do clue:two_places case:lodger=open
+-> ask
+
+[wool]
+MABEL: All of it. August, the day after Hal Dorsey. Eleven balls, and she wanted to know was it all the one dye.
+MABEL: Edith Crane. She taught me to read, and she taught my boys, and I've never in my life seen her knit.
+do clue:red_wool
 -> ask
 
 [supplies]

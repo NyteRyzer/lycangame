@@ -1,0 +1,106 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/breakable.gd" id="1_2lojm"]
+[ext_resource type="PackedScene" path="res://assets/environments/props/witch_bottle.glb" id="2_vfr63"]
+[ext_resource type="Script" path="res://scripts/combat/hittable.gd" id="3_ojg7b"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_okj7t"]
+transparency = 1
+albedo_color = Color(0.16, 0.24, 0.16, 0.75)
+roughness = 0.1
+
+[sub_resource type="BoxMesh" id="BoxMesh_0mj3q"]
+material = SubResource("StandardMaterial3D_okj7t")
+size = Vector3(0.06600708, 0.008, 0.044167083)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3ars1"]
+material = SubResource("StandardMaterial3D_okj7t")
+size = Vector3(0.053530887, 0.008, 0.04281339)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ych5l"]
+material = SubResource("StandardMaterial3D_okj7t")
+size = Vector3(0.05900491, 0.008, 0.078384496)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5dhx7"]
+material = SubResource("StandardMaterial3D_okj7t")
+size = Vector3(0.06480723, 0.008, 0.033437833)
+
+[sub_resource type="BoxMesh" id="BoxMesh_o5q5x"]
+material = SubResource("StandardMaterial3D_okj7t")
+size = Vector3(0.0698356, 0.008, 0.07110436)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dvt0o"]
+material = SubResource("StandardMaterial3D_okj7t")
+size = Vector3(0.043544617, 0.008, 0.05722618)
+
+[sub_resource type="BoxMesh" id="BoxMesh_riig6"]
+material = SubResource("StandardMaterial3D_okj7t")
+size = Vector3(0.046714038, 0.008, 0.057031274)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jfftd"]
+material = SubResource("StandardMaterial3D_okj7t")
+size = Vector3(0.06476056, 0.008, 0.07314497)
+
+[sub_resource type="BoxMesh" id="BoxMesh_t7kcw"]
+material = SubResource("StandardMaterial3D_okj7t")
+size = Vector3(0.053323016, 0.008, 0.057139985)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ykle3"]
+radius = 0.24
+
+[node name="HungBottle" type="StaticBody3D" groups=["wards"]]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_2lojm")
+health = 0.5
+breaks_like = &"break_glass"
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("2_vfr63")]
+
+[node name="Pieces" type="Node3D" parent="."]
+
+[node name="Shard" type="MeshInstance3D" parent="Pieces"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03235291, -0.8820453, -0.0010478497)
+mesh = SubResource("BoxMesh_0mj3q")
+
+[node name="Shard2" type="MeshInstance3D" parent="Pieces"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.006093882, -0.79244554, 0.04456538)
+mesh = SubResource("BoxMesh_3ars1")
+
+[node name="Shard3" type="MeshInstance3D" parent="Pieces"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.055490937, -0.7380587, 0.05894857)
+mesh = SubResource("BoxMesh_ych5l")
+
+[node name="Shard4" type="MeshInstance3D" parent="Pieces"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.045853384, -0.8372219, 0.0392361)
+mesh = SubResource("BoxMesh_5dhx7")
+
+[node name="Shard5" type="MeshInstance3D" parent="Pieces"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.023836039, -0.83031565, -0.046230502)
+mesh = SubResource("BoxMesh_o5q5x")
+
+[node name="Shard6" type="MeshInstance3D" parent="Pieces"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.044978634, -0.823333, -0.05669858)
+mesh = SubResource("BoxMesh_dvt0o")
+
+[node name="Shard7" type="MeshInstance3D" parent="Pieces"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0018609464, -0.87892896, -0.05379989)
+mesh = SubResource("BoxMesh_riig6")
+
+[node name="Shard8" type="MeshInstance3D" parent="Pieces"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.051856376, -0.77780527, -0.04907553)
+mesh = SubResource("BoxMesh_jfftd")
+
+[node name="Shard9" type="MeshInstance3D" parent="Pieces"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.021353334, -0.8207832, 0.024497315)
+mesh = SubResource("BoxMesh_t7kcw")
+
+[node name="Hittable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.82, 0)
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_ojg7b")
+
+[node name="Shape" type="CollisionShape3D" parent="Hittable"]
+shape = SubResource("SphereShape3D_ykle3")

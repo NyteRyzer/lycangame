@@ -27,6 +27,9 @@
 {!carl_home shifter_dead} They never found Carl Pruitt. Nell still sets his place, and doesn't look at the pasture.
 {!carl_home !shifter_dead} The Pruitts seem very happy. Everybody says so. He's got the laugh exactly right.
 
+{edith_untied} Hollow Creek has a school again, three mornings a week, in the church hall. Edith Crane calls the register. So far everybody has been present.
+{edith_beaten} Edith Crane went to her sister's on the coast. She left the village a box of lesson books, and a note about locking up.
+{!sleepers_awake} There are seven cots at St. Brendan's now. Father Moss has started to leave the candles lit, so that it won't be dark for them if they wake.
 {case:night_shift=closed !ash_dead} The ice house on Mill Row still runs nights. There's a card in the rack with a line ruled under it, and nobody has taken down the name.
 {ash_dead} The ice house closed in November. It took the town a while to work out what was missing, which was the whistle.
 

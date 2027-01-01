@@ -1,5 +1,6 @@
 # Father Moss at St. Brendan's.
 [start]
+if sleepers_awake !case:long_sleep=closed -> awake
 if met_moss -> again
 MOSS: Supper's in the hall if you're hungry. We say come before dark, and people do, these days. They used to straggle.
 do met_moss
@@ -9,7 +10,33 @@ do met_moss
 MOSS: The door's never locked. I've thought about it lately, but it isn't.
 -> ask
 
+[awake]
+> The cots are folded against the wall. There's a smell of toast.
+MOSS: All three, inside a minute. Agnes Finch sat up and asked who'd moved the window.
+MOSS: I've been saying the same prayer over them for a fortnight, and I don't believe it was that. Was it you?
+if edith_untied -> awake_told
+MOSS: They brought Edith Crane up from under the school with her hair down. She asked me if everyone was present. I said yes. I've never been so careful to be telling the truth.
+-> reward
+
+[awake_told]
+MOSS: Edith Crane was at the seven o'clock this morning. Back pew. She hasn't been inside since the fire.
+MOSS: She had a good look at the lot of us, and I could see her lips move. I think she was counting.
+-> reward
+
+[reward]
+do met_moss case:long_sleep=closed point item:silver+3 item:salt+3 standing.hollow_creek+6
+MOSS: The other half of the christening cup, and the salt I had by for the steps. Take it. I'd rather it was doing something.
+-> ask
+
+[sleepers]
+MOSS: Ruth Barlow. Peter Lowe. Agnes Finch. They went to bed on the twentieth, three houses, and nobody's been able to wake them since.
+MOSS: Dr. Hale drove up and took their blood and drove away again.
+MOSS: They breathe. I turn them, and I talk to them, and I can't get more than a spoonful of water in. I've buried people who looked better.
+do heard_sleepers case:long_sleep=open
+-> ask
+
 [ask]
+? Who are they, on the cots? -> sleepers {!heard_sleepers !sleepers_awake}
 ? Do you have the old newspapers? -> papers {heard_ledger|case:dead_air=open !clue:ledger_1957}
 ? Who's in the churchyard? -> yard
 ? Do you believe in it? -> believe

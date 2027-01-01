@@ -1,0 +1,4 @@
+# The cellar hatch under the old school, before anybody knows who's in it.
+[start]
+> It's barred on the inside, and there's a light under it. Somebody down there is counting, or calling names. Every so often they wait, as if for an answer.
+-> end

@@ -12,12 +12,15 @@ signal broken
 const DEBRIS_MASK := 1
 const DEBRIS_TIME := 6.0
 const FADE_TIME := 1.2
+## Those that keep a `warded` creature from harm for as long as they are whole.
+const WARDS := &"wards"
 
 ## Power needed before a blow does anything.
 @export var toughness := 0.0
 @export var health := 1.8
 ## Said when a blow is too weak.
 @export var too_tough := "It needs something stronger"
+@export var breaks_like := &"break_wood"
 
 var _left: float
 var _rattle := 0.0
@@ -70,7 +73,8 @@ func _on_struck(blow: Blow) -> void:
 
 func _break(blow: Blow) -> void:
 	collision_layer = 0
-	Sounds.at(self, &"break_wood", -2.0, 60.0)
+	Sounds.at(self, breaks_like, -2.0, 60.0)
+	remove_from_group(WARDS)
 	_hittable.queue_free()
 	if _model:
 		_model.queue_free()

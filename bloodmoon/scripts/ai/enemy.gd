@@ -424,6 +424,11 @@ func _on_struck(blow: Blow) -> void:
 	var share: float = creature.takes.get(blow.kind, 0.0 if blow.kind in ONLY_FOR_SOME else 1.0)
 	if is_down() or share <= 0.0:
 		return
+	if creature.warded and get_tree().get_first_node_in_group(Breakable.WARDS):
+		Sounds.here(get_tree(), &"bottle", -6.0, 0.7)
+		if blow.from is Player and Hud.of(self):
+			Hud.of(self).say("Something hanging up rings, and it doesn't touch her")
+		return
 	struck_ago = 0.0
 	if blow.from:
 		awareness.alert(blow.from.global_position)

@@ -1,0 +1,65 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/people/resident.gd" id="1_kdf2i"]
+[ext_resource type="PackedScene" path="res://assets/characters/people/edith.tscn" id="2_bubyq"]
+[ext_resource type="Script" path="res://scripts/ai/costume.gd" id="3_7hyj4"]
+[ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="4_3cylk"]
+[ext_resource type="Script" path="res://scripts/interaction/talker.gd" id="5_eeojh"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_6pqfn"]
+height = 1.75
+radius = 0.28
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nbmlf"]
+size = Vector3(0.7, 1.4, 0.7)
+
+[node name="Edith" type="CharacterBody3D"]
+collision_layer = 16
+collision_mask = 17
+floor_max_angle = 0.8
+floor_snap_length = 0.36
+script = ExtResource("1_kdf2i")
+full_name = "Edith Crane"
+town = &"hollow_creek"
+fears_beasts = false
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = SubResource("CylinderShape3D_6pqfn")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Edith" type="Node3D" parent="Model" instance=ExtResource("2_bubyq")]
+script = ExtResource("3_7hyj4")
+tints = Dictionary[StringName, Color]({
+&"Belt": Color(0.16, 0.11, 0.08, 1),
+&"Boots": Color(0.26, 0.19, 0.15, 1),
+&"Buns": Color(1.5, 1.5, 1.52, 1),
+&"Eyebrows": Color(1.2, 1.2, 1.2, 1),
+&"Hem": Color(0.27, 0.3, 0.22, 1),
+&"Jacket": Color(0.27, 0.3, 0.22, 1),
+&"LongSkirt": Color(0.22, 0.2, 0.19, 1),
+&"Shirt": Color(0.62, 0.16, 0.16, 1)
+})
+wears = Array[StringName]([&"Shirt", &"Jacket", &"LongSkirt", &"Boots", &"Buns", &"Hem", &"Legs"])
+worn = Dictionary[StringName, StringName]({
+&"Glasses": &"Head"
+})
+
+[node name="Interactable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_3cylk")
+prompt = "Talk to Edith Crane"
+reach = 2.0
+needs = 2
+refused = "not like this"
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable"]
+shape = SubResource("BoxShape3D_nbmlf")
+
+[node name="Talker" type="Node" parent="."]
+script = ExtResource("5_eeojh")
+talk = "edith"

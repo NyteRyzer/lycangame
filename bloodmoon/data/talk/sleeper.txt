@@ -1,0 +1,4 @@
+# One of the three who won't wake.
+[start]
+> They don't wake.
+-> end

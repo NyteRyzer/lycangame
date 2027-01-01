@@ -1,0 +1,75 @@
+[case long_sleep]
+order: 8
+title: The Long Sleep
+creature: witch
+needs: 3
+Three people in Hollow Creek went to bed on October 20 and haven't woken. Father Moss has them on cots in the church. They breathe. They're getting thinner.
+
+[clue sleepers]
+title: The three on the cots
+points: witch ghost
+Three houses, one night, one hour. They lie with their hands folded, and nobody folded them. Every so often all three of them breathe in together.
+
+[clue nine_knots]
+title: Red wool on a door
+points: witch
+Tied across the outside of the door in nine knots. Nobody inside could have done it, and nobody inside could undo it. The same wool is on the other two doors.
+
+[clue witch_bottle]
+title: A bottle under the eaves
+points: witch vampire
+Nails, hair, and something brown, stoppered and hung where it can be heard. It's old work, and it's meant to keep something out.
+
+[clue school_register]
+title: The school register
+points: witch
+Edith Crane's register, forty years of it, in the one corner of the school that didn't burn. On the last page, in the same neat hand: nine knots to a door. Say the name of the house.
+
+[clue red_wool]
+title: Who bought the wool
+points: witch shapeshifter
+All the red wool Mabel had, in August, after the first one went missing. Edith Crane, who taught everybody in the village to read, and doesn't knit.
+
+[goal]
+when: case:long_sleep=open
+done: clue:sleepers
+map: county
+Look at the three on the cots in St. Brendan's.
+
+[goal]
+when: case:long_sleep=open
+done: clue:nine_knots
+map: county
+They were carried out of three houses in the village. Look at the doors.
+
+[goal]
+when: case:long_sleep=open
+done: clue:school_register
+map: county
+The old school burned in 2001. A corner of it is still up, behind the church.
+
+[goal]
+when: case:long_sleep=open
+done: named_long_sleep
+map: county
+Ask at the store about wool, and listen for a bottle. Then decide what this is.
+
+[goal]
+when: case:long_sleep=hunt
+done: sleepers_awake
+map: county
+There's a cellar under the old school, and a light in it. Go down and talk to Edith Crane.
+
+[goal]
+when: case:long_sleep=hunt sleepers_awake
+done: case:long_sleep=closed
+map: county
+Go back to Father Moss.
+
+[answer witch]
+do: named_long_sleep lore:witch
+A witch, though she'd say teacher. The knots are to keep something out. What nobody told her is that they have to be paid for from the inside of the house. Iron hurts her. Nothing else will, as long as her bottles hang. But it's the wolf she tied those doors against, and you could save her a good deal of trouble by introducing yourself.
+
+[answer other]
+do: named_long_sleep
+It might be. But somebody tied that wool, and somebody hung that bottle, and both were done by a person who was frightened and very neat. Look for a light under the old school.

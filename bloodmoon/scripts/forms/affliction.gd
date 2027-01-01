@@ -11,6 +11,8 @@ signal lost
 signal regained
 
 const PER_BLOW_TAKEN := 5.0
+## What is thrown by somebody who knows the words goes for the grip, not for the body.
+const PER_HEX := 16.0
 const PER_BLOW_THROWN := 1.6
 const PER_SECOND_CHANGED := 0.22
 const REST := 1.6
@@ -31,7 +33,7 @@ const FULL_MOON_REST := 0.25
 
 func _ready() -> void:
 	var health := owner.get_node("Health") as Health
-	health.struck.connect(func(blow: Blow, _staggered: bool) -> void: wear(PER_BLOW_TAKEN * minf(blow.power, 3.0) * 0.6))
+	health.struck.connect(func(blow: Blow, _staggered: bool) -> void: wear(PER_HEX if blow.kind == &"hex" else PER_BLOW_TAKEN * minf(blow.power, 3.0) * 0.6))
 
 
 ## Loses some of it. More when the infection is further along.

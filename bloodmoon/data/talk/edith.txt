@@ -1,0 +1,85 @@
+# Edith Crane, under the old school. She taught the village for forty years.
+[start]
+if edith_untied -> after
+if edith_beaten -> beaten
+if met_edith -> again
+> The wheel doesn't stop. She doesn't look up until the end of the row, and then she looks at your boots.
+EDITH: Wipe your feet. I don't care that it's a cellar.
+do met_edith
+-> ask
+
+[again]
+EDITH: You again. Sit, or stand still.
+-> ask
+
+[ask]
+? What's the wool for? -> wool {!heard_wool}
+? They aren't waking up -> sleeping {!heard_price}
+? Look at my shoulder -> shoulder
+? I'm going to cut the wool -> cut
+? Good night, Miss Crane -> end
+
+[wool]
+EDITH: Harold Dorsey couldn't spell and he couldn't sit still. He was nine. I suppose he was fifty-eight, but he was nine. And it ate him.
+EDITH: I had forty years of them, and I lost two in the fire, and I said I wouldn't lose another. My grandmother's knots. Nine to a door. Nothing with teeth gets past that.
+do heard_wool
+-> ask
+
+[sleeping]
+EDITH: They're tired. Everybody's been up nights.
+> Her hands have stopped.
+EDITH: It has to be held shut by somebody. I thought it would be me. I did think it would be me.
+do heard_price
+-> ask
+
+[shoulder]
+> You put your collar back and hold the lamp to it. The wheel runs down by itself.
+EDITH: Oh. You've been in my class as well, have you. One way and another.
+EDITH: That's what I tied them against. It's in here. It wiped its feet.
+? I could have come through any of them -> any
+? Then you know what I can do -> threat
+
+[any]
+if humanity>-10 -> believes
+EDITH: I dare say you could. I've heard about you. I've heard what you leave behind you, and who you don't stop for.
+-> refuse
+
+[believes]
+> She looks at the door at the top of the steps, which is a plank, and then back at you, sitting still.
+EDITH: No. You didn't, did you. All those nights.
+EDITH: I've tied up half a village against one that wipes its feet.
+? Then let's undo them -> undo
+? I'm going to cut the wool -> cut
+
+[threat]
+EDITH: I know what boys can do.
+-> refuse
+
+[refuse]
+? Then I'll cut them -> cut
+? Good night, Miss Crane -> end
+
+[undo]
+EDITH: It wants two. One to hold and one to draw. And it wants the one it was tied against, I should think, if there's any justice in it.
+> It takes most of an hour. She says the name of each house, and you pull, and each time something you hadn't known you were hearing stops.
+do edith_untied sleepers_awake red_thread humanity+8 standing.hollow_creek+8 hours+1
+EDITH: Keep this bit. Round the wrist. It won't hold it in, nothing holds it in. It'll only remind it that somebody's expecting you.
+> Nine knots of red wool. They sit very lightly.
+-> end
+
+[cut]
+EDITH: Then you'll have to get past me, and I've been got past by experts.
+do tell:edith_turns
+-> end
+
+[beaten]
+> She's sitting against the jars with her hair down. There's glass everywhere. The wheel's turning a little, and there's nothing on it.
+EDITH: They'll be waking up. They'll want water. Somebody ought to tell them not to drink it too fast.
+EDITH: And what's going to keep it out now? Did you think of that?
+> You say that you'll see to it. She looks at you the way she'd have looked at any of them who said so.
+-> end
+
+[after]
+EDITH: Ruth Barlow came by with a pie. She doesn't know what for. She said she'd had a dream I was calling the register.
+EDITH: Show me the wrist. Good. Don't pick at it.
+-> end
