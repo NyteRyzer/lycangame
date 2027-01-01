@@ -46,6 +46,7 @@ MERCER: There it is. Vein's right there. Six of six, isn't it?
 ? Leave it. I can carry this -> both {in_control}
 ? I can't carry this. Not alone -> cannot {!in_control}
 ? Get up, Elias. We'll go together -> pack
+? Get up. From now on they follow me -> lead {in_control standing.pack>5}
 
 [hurt]
 MERCER: Less than the box did.
@@ -58,7 +59,7 @@ do asked_hurt
 
 [cured]
 > He holds his arm out for you, and he holds it steady, the way he used to hold the light.
-MERCER: Somebody ought to go up there with the page, afterward. Read it out loud. Would you do that?
+MERCER: Somebody ought to go up there, afterward, and say what it says to them out loud. I think I'd like it to be me.
 do cured ending_cured case:north_ridge=closed tell:ending
 -> end
 
@@ -71,6 +72,19 @@ do ending_both case:north_ridge=closed humanity+4 tell:ending
 
 [pack]
 > He gets up a good deal faster than a beaten man should. He's laughing. It's the same laugh.
-MERCER: Bring the page. I want them to hear it before they hear us.
+MERCER: Remember what it said. I want them to hear it before they hear us.
 do ending_pack case:north_ridge=closed humanity-20 standing.pack+30 tell:ending
+-> end
+
+[lead]
+> He looks up. It isn't a thing that had crossed his mind, and you can watch it cross.
+MERCER: They don't come because you ask nicely. There's four of them. They come to whoever's loudest.
+> You aren't loud. You look at him, and the other one looks at him too, out of the same eyes, and neither of you wants anything from him. After a while he puts his head down.
+MERCER: All right. All right. What do we do?
+? We go home. All of us -> home
+? We start by counting heads -> home
+
+[home]
+> You tell him. Nobody goes out alone. Nobody goes out hungry. Nobody sleeps with the door unlocked. He says it back, and he only gets one of them wrong.
+do ending_lead case:north_ridge=closed humanity+2 standing.pack+30 tell:ending
 -> end

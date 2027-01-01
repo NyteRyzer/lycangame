@@ -16,7 +16,7 @@ var _moving := false
 
 func _ready() -> void:
 	_pages = pages()
-	Score.want(get_tree(), &"music_menu" if Chronicle.has_flag(&"ending_pack") else &"music_morning", -8.0, 4.0)
+	Score.want(get_tree(), &"music_menu" if Conditions.met("ending_pack|ending_lead") else &"music_morning", -8.0, 4.0)
 	_text.modulate.a = 0.0
 	_more.text = "[%s]" % InputPrompt.label_for(&"interact", false)
 	_next()

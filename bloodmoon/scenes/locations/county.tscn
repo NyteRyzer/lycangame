@@ -17275,13 +17275,17 @@ unseen_beyond = 24.0
 transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -98, 8.717397, -135)
 beat = PackedVector3Array(0, 0, 0, -14, 0, 1.5, -28, 0, 1, -14, 0, 1.5)
 
+[node name="OnlyWhen" type="Node" parent="Story/GateGuard"]
+script = ExtResource("130_6imnl")
+condition = "!stroud_page !stroud_turned"
+
 [node name="RoadGuard" parent="Story" instance=ExtResource("126_2jnkt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100, 4.3773446, -109)
 beat = PackedVector3Array(0, 0, 0, -14, 0, 2.5, 8, 0, -3)
 
 [node name="OnlyWhen" type="Node" parent="Story/RoadGuard"]
 script = ExtResource("130_6imnl")
-condition = "met_wade"
+condition = "met_wade !stroud_page !stroud_turned"
 unseen_beyond = 60.0
 
 [node name="WolfWest" parent="Story" instance=ExtResource("131_32sqq")]

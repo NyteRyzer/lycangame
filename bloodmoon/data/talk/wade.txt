@@ -62,7 +62,15 @@ do wade_shotgun item:shotgun item:shells+6 item:iron+2
 [plan]
 if heard_plan -> ready
 WADE: You found it. Go on, then. Read it to me.
+if stroud_page -> plan_by_heart
 > You read it to him. He sits down on the step.
+-> plan_on
+
+[plan_by_heart]
+> You haven't got it any more. You say it to him, all five points. You don't get any of it wrong. He sits down on the step.
+-> plan_on
+
+[plan_on]
 WADE: Six years. I put down eleven people. I told every one of them it couldn't be undone.
 > He doesn't say anything for a while, and you let him not say it.
 WADE: Blood of the one that scratched you. Alive, and under a full moon. That's Mercer, and that's Sunday.

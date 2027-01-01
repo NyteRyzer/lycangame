@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/costume.gd" id="1_ktrdr"]
+[ext_resource type="PackedScene" path="res://assets/characters/people/woman.glb" id="2_k4h42"]
+[ext_resource type="PackedScene" path="res://assets/environments/props/revolver.glb" id="3_1naox"]
+
+[node name="StroudArmed" type="Node3D"]
+script = ExtResource("1_ktrdr")
+tints = Dictionary[StringName, Color]({
+&"Belt": Color(0.16, 0.11, 0.08, 1),
+&"Boots": Color(0.1, 0.09, 0.09, 1),
+&"Eyebrows": Color(1, 1, 1, 1),
+&"Hem": Color(0.15, 0.155, 0.18, 1),
+&"Jacket": Color(0.15, 0.155, 0.18, 1),
+&"Shirt": Color(1.4, 1.4, 1.38, 1),
+&"Short": Color(1.7, 1.7, 1.72, 1),
+&"Skirt": Color(0.15, 0.155, 0.18, 1)
+})
+wears = Array[StringName]([&"Shirt", &"Jacket", &"Skirt", &"Boots", &"Short", &"Hem", &"Legs"])
+worn = Dictionary[StringName, StringName]({
+&"Revolver": &"hand_r"
+})
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("2_k4h42")]
+transform = Transform3D(1.01, 0, 0, 0, 1.01, 0, 0, 0, 1.01, 0, 0, 0)
+
+[node name="Revolver" type="Node3D" parent="." instance=ExtResource("3_1naox")]
+transform = Transform3D(0.3000445, 0.8063794, -0.48991987, 0.4873138, 0.30778277, 0.8050409, 0.80795676, -0.48509598, -0.30361745, -0.041643202, 0.06842849, -0.0258075)

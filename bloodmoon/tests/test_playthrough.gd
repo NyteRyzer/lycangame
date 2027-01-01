@@ -234,7 +234,7 @@ func test_the_lodger() -> void:
 
 
 ## Wade Tully first, then the station, by its door or by its roof, and back to Wade.
-func _north_ridge(bot: Bot, with_a_card: bool) -> void:
+func _north_ridge(bot: Bot, with_a_card: bool, says: Array[String] = ["I read Elias's file as well", "Then stop counting for them"]) -> void:
 	await bot.leave_by("Cabin/DoorToCabin", "Cabin")
 	await bot.talk_to("Wade", ["You can see what I am", "What did you read?", "Who's Elias?", "How do I get into North Ridge?", "Got anything to trade?", "Later"])
 	_has("met_wade item:suppressant")
@@ -258,8 +258,23 @@ func _north_ridge(bot: Bot, with_a_card: bool) -> void:
 			if not bot.lost and bot.map().has_node(file) and await bot.use(file):
 				await bot.talk()
 	_has("has_files lore:cure lore:mercer")
+	await _north_ridge_home(bot, says)
+
+
+## Out past the Order's director, one way or another, and back to Wade.
+func _north_ridge_home(bot: Bot, says: Array[String]) -> void:
 	while not bot.lost and bot.map().name != &"Cabin":
 		if bot.map().name == &"Station":
+			if says.is_empty():  # by the vent, past her back
+				await bot.leave_by("Vent", "County")
+				continue
+			if not Chronicle.has_flag(&"stroud_done"):
+				await bot.talk_to("More/Stroud", says.duplicate())
+				if says[-1] == "Get out of my way":
+					await bot.fight(90.0, func() -> bool: return Chronicle.has_flag(&"stroud_beaten"))
+				if bot.map() == null or not Chronicle.has_flag(&"stroud_done"):
+					await bot.recover()
+					continue
 			await bot.leave_by("WayOut", "County")
 		await bot.leave_by("Cabin/DoorToCabin", "Cabin")
 	await bot.talk_to("Wade", ["What would you do?"])
@@ -271,6 +286,26 @@ func test_north_ridge_with_a_card() -> void:
 	var bot := Bot.new(self)
 	await bot.carry_on_with(AFTER_THE_FIRST + " item:station_key", COUNTY, Vector3(-154, 6, 3), 0.0, 24 * 60.0 + 14 * 60)
 	await _north_ridge(bot, true)
+	bot.done()
+	await _finish()
+
+
+func test_north_ridge_past_the_director_by_force() -> void:
+	seed(9)
+	var bot := Bot.new(self)
+	await bot.carry_on_with(AFTER_THE_FIRST + " met_wade has_files files_done read_mercer read_tracker item:bandage+3", "res://scenes/locations/station.tscn", Vector3(2.6, 0.1, -9), 0.0, 24 * 60.0 + 14 * 60)
+	await _north_ridge_home(bot, ["Get out of my way"])
+	_has("stroud_beaten heard_plan")
+	bot.done()
+	await _finish()
+
+
+func test_north_ridge_past_the_director_by_the_vent() -> void:
+	seed(10)
+	var bot := Bot.new(self)
+	await bot.carry_on_with(AFTER_THE_FIRST + " met_wade has_files files_done", "res://scenes/locations/station.tscn", Vector3(-3, 0.1, -11), 0.0, 24 * 60.0 + 14 * 60)
+	await _north_ridge_home(bot, [])
+	_has("!met_stroud heard_plan")
 	bot.done()
 	await _finish()
 
@@ -553,6 +588,16 @@ func test_ending_in_control() -> void:
 	await bot.carry_on_with(BEFORE_THE_END + " humanity+25", "res://scenes/locations/ashford_block.tscn", Vector3(-20, 0, 4), 0.0, FULL_MOON)
 	await _under_the_mill(bot, "Leave it. I can carry this")
 	await _the_end(bot, "You left the needle")
+	bot.done()
+	await _finish()
+
+
+func test_ending_leading_them() -> void:
+	seed(12)
+	var bot := Bot.new(self)
+	await bot.carry_on_with(BEFORE_THE_END + " humanity+25 standing.pack+10", "res://scenes/locations/ashford_block.tscn", Vector3(-20, 0, 4), 0.0, FULL_MOON)
+	await _under_the_mill(bot, "Get up. From now on they follow me")
+	await _the_end(bot, "You didn't put your hand out")
 	bot.done()
 	await _finish()
 

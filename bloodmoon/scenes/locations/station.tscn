@@ -1,4 +1,4 @@
-[gd_scene load_steps=131 format=3]
+[gd_scene load_steps=138 format=3]
 
 [ext_resource type="Material" path="res://assets/materials/lino.tres" id="1_o8psa"]
 [ext_resource type="Material" path="res://assets/materials/concrete_cold.tres" id="2_chk1i"]
@@ -7,6 +7,7 @@
 [ext_resource type="Material" path="res://assets/materials/metal_trim_dark.tres" id="5_v4eg3"]
 [ext_resource type="Script" path="res://scripts/world/map_exit.gd" id="6_lytra"]
 [ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="7_esg8j"]
+[ext_resource type="Script" path="res://scripts/world/only_when.gd" id="8_7aml5"]
 [ext_resource type="PackedScene" path="res://assets/environments/props/monitor_wall.glb" id="8_p507n"]
 [ext_resource type="PackedScene" path="res://assets/environments/props/console.glb" id="9_aqa3t"]
 [ext_resource type="PackedScene" path="res://assets/environments/props/chair.glb" id="10_sqr8q"]
@@ -36,6 +37,11 @@
 [ext_resource type="PackedScene" path="res://scenes/world/paper.tscn" id="36_c05ym"]
 [ext_resource type="Script" path="res://scripts/quests/paper_spot.gd" id="37_16etv"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="37_kyv6a"]
+[ext_resource type="Script" path="res://scripts/interaction/talker.gd" id="39_7u0rt"]
+[ext_resource type="PackedScene" path="res://scenes/people/stroud.tscn" id="40_ij7kj"]
+[ext_resource type="Script" path="res://scripts/people/resident.gd" id="41_o8psa"]
+[ext_resource type="Script" path="res://scripts/quests/encounter.gd" id="42_chk1i"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/stroud.tscn" id="43_jlkgy"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="45_25eg7"]
 
 [sub_resource type="Environment" id="Environment_jnhp6"]
@@ -367,6 +373,9 @@ size = Vector3(1.2, 1.4, 0.6)
 material = ExtResource("35_nyxi4")
 size = Vector3(0.9, 0.8, 0.05)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_7aml5"]
+size = Vector3(1, 1.6, 0.4)
+
 [node name="Station" type="Node3D"]
 
 [node name="Environment" type="Node3D" parent="."]
@@ -649,6 +658,10 @@ needs = 0
 
 [node name="Shape" type="CollisionShape3D" parent="WayOut/Interactable"]
 shape = SubResource("BoxShape3D_fw3kl")
+
+[node name="OnlyWhen" type="Node" parent="WayOut"]
+script = ExtResource("8_7aml5")
+condition = "!has_files|stroud_done"
 
 [node name="Cells" type="Node3D" parent="."]
 
@@ -1108,6 +1121,10 @@ shape = SubResource("BoxShape3D_sdg0k")
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.6, 0, -13.6)
 beat = PackedVector3Array(0, 0, 0, 0, 0, 4.4, -0.6, 0, 9.8, 0, 0, 4.4)
 
+[node name="OnlyWhen" type="Node" parent="Guard"]
+script = ExtResource("8_7aml5")
+condition = "!stroud_page !stroud_turned"
+
 [node name="FromVent" type="Marker3D" parent="." groups=["arrivals"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 0.05, -9.8)
 
@@ -1152,3 +1169,51 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -0.9)
 transform = Transform3D(-0.08715577, 0, -0.9961947, 0, 1, 0, 0.9961947, 0, -0.08715577, 4.3, 0.78, -0.95)
 script = ExtResource("37_16etv")
 paper = &"stroud_memo"
+
+[node name="HeldDoor" type="Node3D" parent="More"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -0.15)
+
+[node name="Interactable" type="Area3D" parent="More/HeldDoor"]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("7_esg8j")
+prompt = "Go outside"
+reach = 1.9
+needs = 0
+
+[node name="Shape" type="CollisionShape3D" parent="More/HeldDoor/Interactable"]
+shape = SubResource("BoxShape3D_7aml5")
+
+[node name="Talker" type="Node" parent="More/HeldDoor"]
+script = ExtResource("39_7u0rt")
+talk = "held_door"
+
+[node name="OnlyWhen" type="Node" parent="More/HeldDoor"]
+script = ExtResource("8_7aml5")
+condition = "has_files !stroud_done"
+
+[node name="Stroud" type="CharacterBody3D" parent="More" instance=ExtResource("40_ij7kj")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -1.25)
+collision_layer = 16
+collision_mask = 17
+floor_max_angle = 0.8
+floor_snap_length = 0.36
+script = ExtResource("41_o8psa")
+full_name = "Director Stroud"
+town = &"order"
+pose = &"Arms_Folded"
+condition = "has_files !stroud_gone"
+lingers = false
+fears_beasts = false
+
+[node name="StroudFight" type="Node3D" parent="More"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.4, 0.05, -2.2)
+script = ExtResource("42_chk1i")
+enemy = ExtResource("43_jlkgy")
+condition = "has_files !stroud_done"
+starts_on = &"stroud_turns"
+stands_for = NodePath("../Stroud")
+then = "stroud_beaten stroud_done humanity-2 standing.order-20"
+brings = NodePath("../Stroud")
+beat = PackedVector3Array()

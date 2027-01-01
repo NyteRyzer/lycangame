@@ -1,0 +1,81 @@
+# Marian Stroud, who runs North Ridge, in front of its door.
+[start]
+if stroud_beaten -> beaten
+if stroud_done -> after
+if met_stroud -> again
+> There's a woman in front of the door in a good gray suit. She has one hand in the other. She's looked at the page in your hand, and then at yours.
+STROUD: Marian Stroud. We've spoken on the telephone. I sent the two men who were out there for coffee, and I'd like it noted that they didn't want to go.
+do met_stroud
+-> ask
+
+[again]
+STROUD: I have until about the end of this cup.
+-> ask
+
+[ask]
+? You had the cure in a drawer -> cure {!heard_drawer}
+? I read Elias's file as well -> elias {read_mercer read_tracker}
+? What do you want? -> want
+? Get out of my way -> fight
+
+[cure]
+STROUD: Six of six. I cried, if you want to know. Then I went and counted, because somebody had to.
+STROUD: In 1987 a page like that one got loose in Duluth. Sixty people who'd been coming to us stopped. They sat down in their cellars to wait for a needle.
+STROUD: By spring there were forty-one dead who had never been scratched. I knew nine of them.
+STROUD: So it's in a drawer, and I've known where that drawer is every single day.
+do heard_drawer
+-> ask
+
+[want]
+STROUD: The page. You know what it says, and I can't help that. But it's got a letterhead, and people believe a letterhead.
+STROUD: Give it to me, and you walk out of here, and nobody follows you. You were good at this. I'd rather not.
+? Take it -> page
+? I read Elias's file as well -> elias {read_mercer read_tracker}
+? No -> no
+
+[page]
+> She folds it in four and puts it inside her jacket. She looks a good deal older than she did when she was asking.
+STROUD: Thank you. I'm told there's a moon on Sunday. I'm not told anything else.
+do stroud_page stroud_done standing.order+12
+-> end
+
+[no]
+STROUD: No. I don't know that I would.
+-> ask
+
+[elias]
+> She doesn't say anything. She's looking at the cells.
+STROUD: He asked four times. I have all four letters.
+STROUD: He finds them, and the field staff put them down, and the number on the board stays low. That's what I've done with six of six.
+? Then stop counting for them -> stop
+? You could have let him go -> let
+
+[let]
+STROUD: Yes.
+> It seems to be the whole of the answer.
+? Then stop counting for them -> stop
+? Get out of my way -> fight
+
+[stop]
+> Somewhere behind you a telephone rings in an empty room, nine times, and stops.
+STROUD: If it comes out all at once, it's Duluth again. It would have to be done by name. One at a time, at the door, with the needle already in your hand.
+STROUD: I have the names. God knows I have the names.
+> She steps to one side, and holds the door for you as if you were leaving a dinner.
+STROUD: Print it anyway. In the new year. Just so I can't change my mind.
+do stroud_turned stroud_done humanity+5 standing.order+15
+-> end
+
+[fight]
+STROUD: They always tell me you were the polite one.
+> She puts the cup down first.
+do tell:stroud_turns
+-> end
+
+[beaten]
+> She's sitting against the console with her hair come down. She's found the cup.
+STROUD: Go on, then. Print it on both sides.
+-> end
+
+[after]
+STROUD: Go home. Well. Go wherever it is.
+-> end

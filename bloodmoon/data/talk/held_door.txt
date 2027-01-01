@@ -1,0 +1,4 @@
+# The way out of North Ridge while the director is standing in it.
+[start]
+> She's between you and the handle, and she isn't moving. There's still the way the air goes.
+-> end
