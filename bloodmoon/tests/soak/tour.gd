@@ -5,7 +5,7 @@ extends SceneTree
 ##   godot --path . -s res://tests/soak/tour.gd
 ## With SOAK_SHOTS=1 it prints small pictures too, for a machine whose files can't be fetched.
 
-const MAPS: Array[String] = ["blackwood_yard", "county", "store", "farmhouse", "barn", "radio_booth", "church", "cave", "cabin", "station", "hotel_room", "flume_tunnels", "ashford_block"]
+const MAPS: Array[String] = ["blackwood_yard", "county", "store", "farmhouse", "barn", "radio_booth", "church", "cave", "cabin", "station", "hotel_room", "flume_tunnels", "mill_row", "ice_house", "root_cellar", "bank", "ashford_block"]
 const STORY := "heard_opening met_dale met_ruby hotel_open joanna_beaten joanna_down joanna_spared bridge_open case:hollow_creek=closed case:north_ridge=open item:car_keys item:revolver item:rounds+24 item:salt+4 item:wolfsbane+2 infection=3 heard_plan"
 
 var _shots := OS.get_environment("SOAK_SHOTS") == "1" and DisplayServer.get_name() != "headless"
