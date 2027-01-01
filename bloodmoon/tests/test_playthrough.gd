@@ -284,6 +284,7 @@ func test_north_ridge_through_the_roof() -> void:
 	await _finish()
 
 
+const BANK := "res://scenes/locations/bank.tscn"
 const ASHFORD := "res://scenes/locations/ashford_block.tscn"
 
 
@@ -410,6 +411,73 @@ func test_the_long_sleep_by_force() -> void:
 		await bot.fight(90.0, func() -> bool: return Chronicle.has_flag(&"edith_beaten"))
 	_has("edith_beaten sleepers_awake")
 	await bot.talk_to("Edith")
+	bot.done()
+	await _finish()
+
+
+## Four people who can't sign, a door, a diary and a deed. Ends at Mr. Vane's desk.
+func _easy_terms(bot: Bot, vault: bool) -> void:
+	await bot.talk_to("Story/Ruby", ["What's the matter with Walt?", "Just the coffee"])
+	await bot.leave_by("More/DoorToBank", "Bank")
+	for clue: String in ["PriceDiary", "HotDoor"]:
+		if await bot.use(clue):
+			await bot.talk()
+	if vault:
+		await bot.use("VaultKey")
+		if await bot.use("Grille/VaultGate"):
+			await bot.talk()
+		if await bot.use("Loan1946"):
+			await bot.talk()
+		_has("clue:loan_1946")
+	_has("clue:lost_names clue:hot_door clue:price_diary")
+	await bot.decide(&"easy_terms", "Demon")
+
+
+func test_easy_terms_by_name() -> void:
+	seed(60)
+	var bot := Bot.new(self)
+	await bot.carry_on_with(AFTER_THE_FIRST + " met_ruby point item:salt+6 item:bandage+4", ASHFORD, Vector3(22, 0.1, -3), 0.0, 24 * 60.0 + 10 * 60)
+	await _easy_terms(bot, true)
+	await bot.in_journal("Self", "Thick hide")
+	for i in 4:
+		if bot.lost or Chronicle.has_flag(&"sallow_gone"):
+			break
+		await bot.recover()
+		await bot.talk_to("Vane", ["Your name is Orrin Sallow"])
+		await bot.fight(90.0, func() -> bool: return Chronicle.has_flag(&"sallow_gone"))
+	_has("sallow_gone whitcomb_saved")
+	await bot.recover()
+	await bot.talk_to("Whitcomb", ["Open them"])
+	await bot.leave_by("WayOut", "AshfordBlock")
+	await bot.talk_to("Story/Ruby", ["Just the coffee"])
+	_has("case:easy_terms=closed names_read")
+	bot.done()
+	await _finish()
+
+
+func test_easy_terms_unnamed() -> void:
+	seed(61)
+	var bot := Bot.new(self)
+	await bot.carry_on_with(AFTER_THE_FIRST + " met_vane case:easy_terms=open case:easy_terms=hunt point point item:bandage+4", BANK, Vector3(3.6, 0.1, -11), 0.0, 24 * 60.0 + 14 * 60)
+	await bot.in_journal("Self", "Thick hide")
+	for i in 4:
+		if bot.lost or Chronicle.has_flag(&"sallow_gone"):
+			break
+		await bot.recover()
+		await bot.talk_to("Vane", ["I'm closing your account"])
+		await bot.fight(100.0, func() -> bool: return Chronicle.has_flag(&"sallow_gone"))
+	_has("sallow_gone whitcomb_dead")
+	bot.done()
+	await _finish()
+
+
+func test_ending_paid_in_full() -> void:
+	seed(62)
+	var bot := Bot.new(self)
+	await bot.carry_on_with(AFTER_THE_FIRST + " met_vane case:easy_terms=open", BANK, Vector3(3.6, 0.1, -11), 0.0, 24 * 60.0 + 14 * 60)
+	await bot.talk_to("Vane", ["What would you give me for mine?", "Sign it", "Write your name"])
+	await _the_end(bot, "You slept till ten")
+	_has("ending_paid")
 	bot.done()
 	await _finish()
 

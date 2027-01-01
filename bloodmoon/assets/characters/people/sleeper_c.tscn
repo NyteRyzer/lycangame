@@ -1,20 +1,20 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=3 format=3]
 
-[ext_resource type="Script" path="res://scripts/ai/costume.gd" id="1_cpmpp"]
-[ext_resource type="Texture2D" path="res://assets/characters/people/man_skin_dark.png" id="2_du1gy"]
-[ext_resource type="PackedScene" path="res://assets/characters/people/man.glb" id="3_blrbd"]
+[ext_resource type="Script" path="res://scripts/ai/costume.gd" id="1_0gi15"]
+[ext_resource type="PackedScene" path="res://assets/characters/people/woman.glb" id="2_cpmpp"]
 
 [node name="SleeperC" type="Node3D"]
-script = ExtResource("1_cpmpp")
+script = ExtResource("1_0gi15")
 tints = Dictionary[StringName, Color]({
 &"Belt": Color(0.16, 0.11, 0.08, 1),
-&"Buzzed": Color(0.2, 0.17, 0.15, 1),
-&"Eyebrows": Color(0.2, 0.17, 0.15, 1),
+&"Body": Color(0.96, 0.93, 0.9, 1),
+&"Eyebrows": Color(1.2, 1.2, 1.15, 1),
+&"Legs": Color(0.96, 0.93, 0.9, 1),
 &"Pants": Color(0.35, 0.34, 0.33, 1),
-&"Shirt": Color(0.4, 0.5, 0.45, 1)
+&"Shirt": Color(0.4, 0.5, 0.45, 1),
+&"Short": Color(1.6, 1.58, 1.5, 1)
 })
-wears = Array[StringName]([&"Shirt", &"Pants", &"Buzzed", &"Belt", &"Legs"])
-skin = ExtResource("2_du1gy")
+wears = Array[StringName]([&"Shirt", &"Pants", &"Short", &"Belt", &"Legs"])
 
-[node name="Model" type="Node3D" parent="." instance=ExtResource("3_blrbd")]
+[node name="Model" type="Node3D" parent="." instance=ExtResource("2_cpmpp")]
 transform = Transform3D(0.94, 0, 0, 0, 0.94, 0, 0, 0, 0.94, 0, 0, 0)

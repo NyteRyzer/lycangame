@@ -1,0 +1,69 @@
+# Mr. Vane, who is wearing the manager of the Savings & Loan.
+[start]
+if met_vane -> again
+> The blinds are down, and it's as warm as a bakery. It says Whitcomb on the door and on the blotter. He doesn't get up. He's wearing gloves.
+VANE: Vane. People will say Whitcomb. It's only something I'm carrying for the moment.
+VANE: Sit, if the chair will have you. You've come about the animal.
+do met_vane
+-> ask
+
+[again]
+VANE: Still open. I'm always open. People want things at such odd times.
+-> ask
+
+[ask]
+? I didn't say anything about an animal -> animal {!heard_animal}
+? What do you do with the names? -> names {!heard_names}
+? What would you give me for mine? -> offer {!cured !case:north_ridge=closed}
+? Your name is Orrin Sallow -> named {case:easy_terms=hunt clue:loan_1946}
+? I'm closing your account -> fight {case:easy_terms=hunt}
+? Not today -> bye
+
+[animal]
+VANE: You have it by the scruff, and you're smiling. It's quite all right. Half my clients come in like that.
+VANE: We've met, you know, in another town. You were quicker, and you'd read the paper first. You went away with nothing, and very pleased with yourself.
+do heard_animal
+-> ask
+
+[names]
+VANE: I keep them. Every one. I'm not a beast.
+> He straightens the blotter. Where his cuff rides up the skin's the wrong color, and the paper has started to brown under his hand.
+VANE: What were they doing with them? Signing for eggs. Being shouted at up a staircase. It's so little, for a roof.
+do heard_names
+-> ask
+
+[offer]
+VANE: All of it. Tonight. No counting the days, no waking up in a field with your hands in that condition. It comes to me, and it stays with me.
+VANE: And I have the one word off you. You've hardly been using it.
+> He turns the paper round. It's been filled in already, all but the line.
+? Sign it -> sure
+? No -> ask
+
+[sure]
+> The pen's warm. If you sign, that's the end of this: there'll be nothing more that you have to do. You can still put it down.
+? Write your name -> signed
+? Put the pen down -> ask
+
+[signed]
+> You write it out with care. It's a good name. You look at it for a moment longer, and it's a word.
+VANE: There. That didn't hurt. That's what they all say. Some of them come back and say it again.
+do ending_paid tell:ending
+-> end
+
+[named]
+> Whitcomb's face goes on smiling. It's the only part of him that does.
+VANE: That's on a piece of paper, in a locked
+VANE: room.
+> The man in the chair falls forward. What stands up out of him had been folded a good deal smaller than it is.
+do sallow_named tell:sallow_out
+-> end
+
+[fight]
+> He takes off the gloves, a finger at a time, and lays them side by side on the blotter.
+VANE: I don't close, you see. That's rather the whole of it.
+do tell:vane_turns
+-> end
+
+[bye]
+VANE: No. They never do, the first time. Mind the handle.
+-> end

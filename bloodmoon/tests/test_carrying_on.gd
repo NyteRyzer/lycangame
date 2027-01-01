@@ -79,7 +79,7 @@ func test_sleep_heals() -> void:
 
 
 func test_every_ending_has_its_pages() -> void:
-	for how: String in ["ending_cured", "ending_both", "ending_pack"]:
+	for how: String in ["ending_cured", "ending_both", "ending_pack", "ending_paid"]:
 		for joanna: String in ["joanna_spared", "joanna_order", "joanna_killed"]:
 			Chronicle.reset()
 			Effects.apply(how + " " + joanna + " told_dale shifter_dead carl_home ada_burned")

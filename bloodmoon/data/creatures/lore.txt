@@ -56,7 +56,7 @@ Elias Mercer, the hunter's partner for five years. Not killed in 2004. Scratched
 
 [creature demon]
 title: Demon
-signs: Sulfur. Burned iron. Somebody who isn't themself, and knows things.
+signs: Heat where there's no fire. Blistered paint, browned paper. Somebody who isn't themself, and knows things.
 The hunter has met one. Once was enough.
 
 [page vampire]
@@ -66,3 +66,7 @@ Lead will put one on the floor and so will a fist. They rise again in less time 
 [page witch]
 title: Knots and bottles
 Every ward is paid for by somebody, and it's seldom the one who ties it. While the bottles hang nothing will touch her, so it's the bottles first. Old iron hurts her worst. What she throws does less to the body than to whatever grip one has on oneself. Two can untie what one has tied.
+
+[page demon]
+title: Read it aloud
+It can take a great deal more than the man it's wearing can, and it lets him pay for it. Salt burns it. So does its name, which it has always had to write down somewhere, because that's the one thing it ever owned outright. Called by it, it has to get out and stand on its own feet.

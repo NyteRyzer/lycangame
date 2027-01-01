@@ -1,0 +1,64 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/people/resident.gd" id="1_nh4l5"]
+[ext_resource type="PackedScene" path="res://assets/characters/people/vane.tscn" id="2_vxxqh"]
+[ext_resource type="Script" path="res://scripts/ai/costume.gd" id="3_pqkml"]
+[ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="4_6yag4"]
+[ext_resource type="Script" path="res://scripts/interaction/talker.gd" id="5_y7j8q"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_k4h15"]
+height = 1.75
+radius = 0.28
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_krcko"]
+size = Vector3(0.7, 1.4, 0.7)
+
+[node name="Vane" type="CharacterBody3D"]
+collision_layer = 16
+collision_mask = 17
+floor_max_angle = 0.8
+floor_snap_length = 0.36
+script = ExtResource("1_nh4l5")
+full_name = "Mr. Vane"
+pose = &"Sit"
+fears_beasts = false
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = SubResource("CylinderShape3D_k4h15")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Vane" type="Node3D" parent="Model" instance=ExtResource("2_vxxqh")]
+script = ExtResource("3_pqkml")
+tints = Dictionary[StringName, Color]({
+&"Belt": Color(0.16, 0.11, 0.08, 1),
+&"Body": Color(1.06, 0.95, 0.9, 1),
+&"Boots": Color(0.2, 0.12, 0.09, 1),
+&"Eyebrows": Color(0.3, 0.2, 0.16, 1),
+&"Hem": Color(0.3, 0.21, 0.17, 1),
+&"Jacket": Color(0.3, 0.21, 0.17, 1),
+&"Legs": Color(1.06, 0.95, 0.9, 1),
+&"Pants": Color(0.28, 0.2, 0.17, 1),
+&"Parted": Color(0.85, 0.7, 0.55, 1),
+&"Shirt": Color(1.4, 1.38, 1.3, 1)
+})
+wears = Array[StringName]([&"Shirt", &"Jacket", &"Pants", &"Boots", &"Parted", &"Hem"])
+
+[node name="Interactable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_6yag4")
+prompt = "Talk to Mr. Vane"
+reach = 2.0
+needs = 2
+refused = "not like this"
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable"]
+shape = SubResource("BoxShape3D_krcko")
+
+[node name="Talker" type="Node" parent="."]
+script = ExtResource("5_y7j8q")
+talk = "vane"

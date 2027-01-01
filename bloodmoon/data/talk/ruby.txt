@@ -1,5 +1,6 @@
 # Ruby Lindqvist, who owns the diner.
 [start]
+if sallow_gone !case:easy_terms=closed -> terms_done
 if met_ruby -> again
 RUBY: Kitchen's closed. Coffee isn't. Sit down before you fall down.
 > She looks at your hands a second too long. They've stopped shaking. They shouldn't have.
@@ -13,6 +14,7 @@ RUBY: Back again. You look worse, honey, and you didn't start out well.
 [ask]
 ? Did you know Joanna Price? -> joanna
 ? The scratches behind your place? -> scratches {!asked_scratches}
+? What's the matter with Walt? -> walt {case:hollow_creek=closed !heard_terms !sallow_gone}
 ? Anything strange lately? -> strange
 ? Could I get some food? -> food {!ruby_fed}
 ? Just the coffee -> bye
@@ -38,6 +40,31 @@ if case:hollow_creek=closed -> strange_more
 RUBY: One of them left this under his plate. I guess I'm supposed to call it in if anybody orders their steak like Joanna did.
 > A card with a number and no name. On the back, in small type: North Ridge.
 do heard_north_ridge
+-> ask
+
+[walt]
+RUBY: End stool. Walt Haskell, nineteen years. Tuesday he signed for his eggs, and he looked at it, and he asked me whose name that was.
+RUBY: That's four this month. They're not sick. They're not even upset. They just sit there like they came in for something.
+RUBY: They all went to see about a loan. Well, so did I, in September. Harold Whitcomb had gloves on. I said I'd think about it, and I came back here and put my hands in hot water.
+do heard_terms case:easy_terms=open clue:lost_names
+-> ask
+
+[terms_done]
+> Every stool's taken. She puts a plate down in front of you before you've sat.
+RUBY: Walt Haskell came in and signed for his eggs. Then he signed the napkin. Then he signed my arm.
+do met_ruby
+if whitcomb_dead -> terms_dark
+RUBY: And Harold Whitcomb sat there by the window with Dot, and they said each other's names the whole way through lunch, like it was the good china.
+-> terms_reward
+
+[terms_dark]
+RUBY: They found Harold Whitcomb in his office. Dot came in after. She ordered for two. I took it off the bill, and I didn't say anything.
+-> terms_reward
+
+[terms_reward]
+do case:easy_terms=closed point item:bandage+2 item:salt+2 item:silver+1 standing.ashford+6
+RUBY: There's a bag for you, with what I had. All this time, and I never asked. What do they call you, honey?
+> You tell her, and she says it back. It's a thing you'd forgotten you liked.
 -> ask
 
 [food]

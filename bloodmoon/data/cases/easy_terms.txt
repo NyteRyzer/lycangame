@@ -1,0 +1,70 @@
+[case easy_terms]
+order: 9
+title: Easy Terms
+creature: demon
+needs: 3
+Four people in Ashford have forgotten their own names. They're quite well otherwise. They all bank at the same place, which is the only place there is.
+
+[clue lost_names]
+title: People who can't sign
+points: demon witch
+Walt Haskell signed for his eggs and asked Ruby whose name it was. He's the fourth this month. None of them is upset about it. They only feel there's something they came in for.
+
+[clue hot_door]
+title: The manager's door
+points: demon ghost
+The paint has come up in blisters as big as coins, and the brass is too hot to hold. There isn't a stove on the other side. There's a desk, and a man behind it.
+
+[clue price_diary]
+title: Joanna Price's desk diary
+points: demon shapeshifter
+Mr. Whitcomb has started to wear gloves. The handle of his door is hot. And the new loan papers are in the same hand as a deed from 1946. She was offered terms on October 2. On the 6th she wrote: did not sign.
+
+[clue loan_1946]
+title: The deed of 1946
+points: demon vampire
+A house, lent against the name of a man's first son. The hand is the one on last week's papers, and that time the lender had to sign as well. Orrin Sallow.
+
+[goal]
+when: case:easy_terms=open
+done: clue:hot_door
+map: ashford_block
+Ashford Savings & Loan is across the street from the hotel, and it's open late. Look at the manager's door.
+
+[goal]
+when: case:easy_terms=open
+done: clue:price_diary
+map: ashford_block
+Joanna Price had a desk behind the counter there, and she noticed things.
+
+[goal]
+when: case:easy_terms=open
+done: named_easy_terms
+map: ashford_block
+There's a vault, and a key to it somewhere. Look, or don't, and then open the journal and decide what this is.
+
+[goal]
+when: case:easy_terms=hunt !sallow_gone
+done: clue:loan_1946
+map: ashford_block
+It calls itself Vane. If it ever signed anything with its own name, that will be the oldest paper in the vault.
+
+[goal]
+when: case:easy_terms=hunt !sallow_gone
+done: sallow_gone
+map: ashford_block
+See Mr. Vane in his office. By name, if you have it. Bring salt.
+
+[goal]
+when: case:easy_terms=hunt sallow_gone
+done: case:easy_terms=closed
+map: ashford_block
+Go and have something to eat at Ruby's.
+
+[answer demon]
+do: named_easy_terms lore:demon
+A demon, in a three-piece suit with somebody in it. Salt burns it. Nothing else does much, while it's wearing him. But it had to sign for that house with a name of its own, and if you call it that it has to get up and answer. Mr. Whitcomb might even live.
+
+[answer other]
+do: named_easy_terms
+It might be. But nobody's hurt, and nobody's afraid, and everybody signed. Somebody is buying. Look at the oldest paper in the vault, take all the salt you have, and go and ask him.

@@ -1,0 +1,4 @@
+# On the manager's wall.
+[start]
+> A man and a woman on a dock, squinting. Dot and Harold, Lake Perrin, 2003. The glass over his face has gone brown, and only there.
+-> end

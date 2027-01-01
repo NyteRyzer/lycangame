@@ -1,0 +1,31 @@
+# Harold Whitcomb, who managed the bank until June.
+[start]
+if !sallow_gone -> down
+if met_whitcomb -> again
+> He's on the carpet with his back against his own desk, turning his hands over. They're blistered, and he looks as though he'd like to kiss them.
+WHITCOMB: Harold. Harold James Whitcomb. I have a wife called Dot. I'm going to keep on saying it, if nobody minds.
+WHITCOMB: I signed for a new roof. In June. I only read the top.
+> He looks at the door of the vault for some time.
+WHITCOMB: They're in the boxes. Each one's got a slip in it, in my handwriting. I don't know if they have to be given back, or only read out.
+do met_whitcomb
+? Open them -> read
+? Leave them shut -> later
+
+[read]
+> There are forty-one. You read, and he says each of them after you, and somewhere outside a man shouts across the street to somebody, and somebody answers.
+WHITCOMB: That's everyone. That's everyone but the 1946 one. I don't think there's anybody left to want that.
+do names_read humanity+4
+-> end
+
+[later]
+WHITCOMB: I'll do it. I'll sit here and do it. It ought to be me.
+do names_read
+-> end
+
+[again]
+WHITCOMB: Harold James Whitcomb. Dot's on her way down. I told her over the telephone, and she said she knew perfectly well who it was.
+-> end
+
+[down]
+> He's breathing. There's steam coming off his jacket.
+-> end

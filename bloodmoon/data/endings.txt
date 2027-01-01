@@ -7,15 +7,20 @@
 {ending_both} It's still in you. It is there on the stairs, and in crowds, and every twenty-nine and a half days. You know its name now, which is yours.
 {ending_pack} You put your hand out, and he took it.
 {ending_pack} The lights went out on North Ridge at ten past eleven that night. The fence was open from the inside. Nobody who lived near it slept, and nobody called anyone.
+{ending_paid} You slept till ten, in a hotel, in a town you'd stopped in. There was nothing in you at all. It was wonderfully quiet.
+{ending_paid} There was a coat on the chair with a name inked in the collar. You read it twice. Then you left it at the desk, in case somebody came back for it.
 
 [page]
-{!ending_pack} Elias Mercer went up to North Ridge with a page in his pocket. The county paper printed all of it. The Order has not said that it exists, which is not the same as saying that it doesn't.
+{ending_paid} Nobody went up to North Ridge. The Order's trucks came down in the spring, and there were more of them.
+{ending_paid} Mr. Vane keeps a dog now. Nobody has seen it. People cross the road.
+{!ending_pack !ending_paid} Elias Mercer went up to North Ridge with a page in his pocket. The county paper printed all of it. The Order has not said that it exists, which is not the same as saying that it doesn't.
 {ending_pack} You run with him now. There are five of you. He still asks if you checked the stove.
 
 [page]
 {joanna_spared ending_cured} Joanna Price moved in with an aunt who has a root cellar. In December a vial came in the mail with no name on it. She went back to the bank in the new year.
 {joanna_spared ending_both} Joanna Price moved in with an aunt who has a root cellar. You go out there every fourth Sunday and sit on the steps, and tell her what's worked.
 {joanna_spared ending_pack} Joanna Price would not come. She closed the cellar door herself, and you heard the bar go down on the inside.
+{joanna_spared ending_paid} Joanna Price moved in with an aunt who has a root cellar. Somebody was going to come out on Sundays and sit on the steps. She can't think who.
 {joanna_order} Nobody has seen Joanna Price since the night you made the call. There is a file with her name on it. You've looked at the date it ends.
 {joanna_killed} They buried Joanna Price on a Tuesday. Sheriff Haskins paid for the stone, and never told anyone why.
 
@@ -30,6 +35,9 @@
 {edith_untied} Hollow Creek has a school again, three mornings a week, in the church hall. Edith Crane calls the register. So far everybody has been present.
 {edith_beaten} Edith Crane went to her sister's on the coast. She left the village a box of lesson books, and a note about locking up.
 {!sleepers_awake} There are seven cots at St. Brendan's now. Father Moss has started to leave the candles lit, so that it won't be dark for them if they wake.
+{whitcomb_saved} Harold Whitcomb put a new roof on the Savings & Loan, and paid cash. There's a card in the window, in very large type, and all it says is READ IT FIRST.
+{whitcomb_dead} The Savings & Loan is a shoe store now. It's always warm in there. The shoes don't sell.
+{!sallow_gone !ending_paid} By Christmas there were eleven people in Ashford who didn't look round when they were called. They all bank at the same place. It's open late.
 {case:night_shift=closed !ash_dead} The ice house on Mill Row still runs nights. There's a card in the rack with a line ruled under it, and nobody has taken down the name.
 {ash_dead} The ice house closed in November. It took the town a while to work out what was missing, which was the whistle.
 

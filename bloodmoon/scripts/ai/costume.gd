@@ -8,6 +8,9 @@ extends Node3D
 ## Of the clothes and hair a model comes with, only these. Empty for all of them.
 @export var wears: Array[StringName] = []
 @export var skin: Texture2D
+## Shines through everything they have on, where it is light.
+@export var embers: Texture2D
+@export var ember_strength := 2.4
 ## Seen whatever is worn.
 const ALWAYS: Array[StringName] = [&"Body", &"Eyes", &"Eyebrows"]
 
@@ -31,12 +34,24 @@ func _ready() -> void:
 			var material := part.get_active_material(0).duplicate() as BaseMaterial3D
 			material.albedo_color *= tints[part.name]
 			part.material_override = material
+		if embers and part.name != &"Eyebrows":
+			_kindle(part)
 	var skeleton := find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
 	for item in worn:
 		var bone := BoneAttachment3D.new()
 		bone.bone_name = worn[item]
 		skeleton.add_child(bone)
 		(get_node(NodePath(item)) as Node3D).reparent(bone, false)
+
+
+func _kindle(part: MeshInstance3D) -> void:
+	var material := (part.material_override if part.material_override else part.get_active_material(0)).duplicate() as BaseMaterial3D
+	material.emission_enabled = true
+	material.emission = Color.WHITE
+	material.emission_operator = BaseMaterial3D.EMISSION_OP_MULTIPLY
+	material.emission_texture = embers
+	material.emission_energy_multiplier = ember_strength
+	part.material_override = material
 
 
 func _is_worn(part: Node) -> bool:

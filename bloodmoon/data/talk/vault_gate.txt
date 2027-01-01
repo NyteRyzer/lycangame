@@ -1,0 +1,10 @@
+# The grille across the vault.
+[start]
+if vault_key -> open
+> The round door's standing open, and the grille behind it is locked. There are boxes on all three walls. It's warm in there.
+-> end
+
+[open]
+> Joanna's key turns as if somebody had oiled it for you.
+do vault_open
+-> end

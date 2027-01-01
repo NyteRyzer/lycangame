@@ -1,0 +1,63 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/people/resident.gd" id="1_ccofy"]
+[ext_resource type="PackedScene" path="res://assets/characters/people/stroud.tscn" id="2_pnvlw"]
+[ext_resource type="Script" path="res://scripts/ai/costume.gd" id="3_31rq2"]
+[ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="4_is0gx"]
+[ext_resource type="Script" path="res://scripts/interaction/talker.gd" id="5_5ph55"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_j3dtl"]
+height = 1.75
+radius = 0.28
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nhf66"]
+size = Vector3(0.7, 1.4, 0.7)
+
+[node name="Stroud" type="CharacterBody3D"]
+collision_layer = 16
+collision_mask = 17
+floor_max_angle = 0.8
+floor_snap_length = 0.36
+script = ExtResource("1_ccofy")
+full_name = "Director Stroud"
+town = &"order"
+pose = &"Arms_Folded"
+fears_beasts = false
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = SubResource("CylinderShape3D_j3dtl")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Stroud" type="Node3D" parent="Model" instance=ExtResource("2_pnvlw")]
+script = ExtResource("3_31rq2")
+tints = Dictionary[StringName, Color]({
+&"Belt": Color(0.16, 0.11, 0.08, 1),
+&"Boots": Color(0.1, 0.09, 0.09, 1),
+&"Eyebrows": Color(1, 1, 1, 1),
+&"Hem": Color(0.15, 0.155, 0.18, 1),
+&"Jacket": Color(0.15, 0.155, 0.18, 1),
+&"Shirt": Color(1.4, 1.4, 1.38, 1),
+&"Short": Color(1.7, 1.7, 1.72, 1),
+&"Skirt": Color(0.15, 0.155, 0.18, 1)
+})
+wears = Array[StringName]([&"Shirt", &"Jacket", &"Skirt", &"Boots", &"Short", &"Hem", &"Legs"])
+
+[node name="Interactable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_is0gx")
+prompt = "Talk to Director Stroud"
+reach = 2.0
+needs = 2
+refused = "not like this"
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable"]
+shape = SubResource("BoxShape3D_nhf66")
+
+[node name="Talker" type="Node" parent="."]
+script = ExtResource("5_5ph55")
+talk = "stroud"

@@ -120,3 +120,10 @@ room: 0.3 0.09
 always: indoors -24, drips -30, clock -32
 rain: rain -30
 music: drone
+
+[map Bank]
+ground: stone
+room: 0.5 0.12
+always: machines -26, clock -22
+rain: rain -28
+music: drone
