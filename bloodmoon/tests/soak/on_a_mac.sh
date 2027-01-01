@@ -21,7 +21,7 @@ key() { osascript -e "tell application \"System Events\" to key code $1" || echo
 hold() { osascript -e "tell application \"System Events\"" -e "key down \"$1\"" -e "delay $2" -e "key up \"$1\"" -e "end tell"; }
 if until_seen Menu 200; then
   sleep 1; picture menu
-  if [ "$LOW_GRAPHICS" = true ]; then key 125; key 36; sleep 1; picture menu_low; key 126; fi
+  if [ "$LOW_GRAPHICS" = true ]; then key 125; key 36; sleep 1; key 36; sleep 1; picture menu_low; key 53; sleep 1; key 126; fi  # Settings, Graphics, back
   echo "starting at $(now) s"; key 36; sleep 10; picture loading
   if until_seen AshfordBlock 420; then
     sleep 1; picture ashford
