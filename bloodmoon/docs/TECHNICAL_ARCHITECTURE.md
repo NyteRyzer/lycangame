@@ -28,7 +28,7 @@ Player (player.gd)          what every state shares: moving, curbs, standing up,
   CameraRig                     follow camera; owns the direction of view
 ```
 
-Each physics step the player asks `Input` for an intent and hands it to the current state. The states are in `scripts/player/states/`: `ground`, `air`, `slide`, `climb`, `change`, `attack`, `aim`, `drive`, `hurt`, `down` and `busy`. A state never reads the keyboard, so tests can play by supplying their own intents.
+Each physics step the player asks `Input` for an intent and hands it to the current state. The states are in `scripts/player/states/`: `ground`, `air`, `slide`, `climb`, `change`, `attack`, `aim`, `drive`, `guard`, `pound`, `grab`, `stake`, `hurt`, `down` and `busy`. A state never reads the keyboard, so tests can play by supplying their own intents.
 
 `busy` is for anything that takes over the hunter. Call `begin_busy(role, face_toward)`, and later `end_busy()`. The press that ends an activity is ignored for a moment so it can't start another.
 
@@ -83,6 +83,18 @@ Two small languages connect it to the rest. Both are explained at the top of the
 ## Enemies
 
 `Enemy` is a body, `EnemyMind` decides, `Awareness` sees and hears. `CreatureConfig` files in `data/creatures/` hold everything that differs between them. `Encounter` puts one in a map when a condition holds, never in view.
+
+- **Guard, grab, slam and howl** are the states `guard`, `grab` and `pound`. What a form can do is in its `FormConfig`, under "Close fighting"; what can be taken hold of is `held_below` in the creature's file.
+- **A blow has a kind** (`silver`, `iron`, `hex` and so on). A creature's `ended_by` says which kinds it can't get up from.
+- **Wards.** While a `Breakable` in the group `wards` is whole, nothing hurts a creature marked `warded`.
+- **Ways out of a fight** are on the `Encounter`: `settles`, `drops_when`, `gives_up_after` and `brings`.
+
+## What changes from night to night
+
+- `Roadside` picks what is on the county roads, from the number of the night. `Conditions.met("road:driver")` asks.
+- `Weather` can storm, and `Lightning` lights the sky and sends the thunder after it.
+- `Bounties` reads `data/bounties.txt` and `Papers` reads `data/papers.txt`.
+- `Goods` says how much of a thing can be carried. The rest goes in `Chronicle.trunk`.
 
 ## Sound
 

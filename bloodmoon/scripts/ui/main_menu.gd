@@ -32,7 +32,7 @@ func _ready() -> void:
 		_volumes[bus].pressed.connect(_turn_volume.bind(bus))
 		_volumes[bus].text = Volume.label(bus)
 	_graphics.text = Graphics.label()
-	%Version.text = "Playtest %s" % ProjectSettings.get_setting("application/config/version")
+	%Version.text = "Version %s" % ProjectSettings.get_setting("application/config/version")
 	_play.pressed.connect(_start)
 	_carry_on.pressed.connect(_continue)
 	_carry_on.visible = SaveFile.exists()

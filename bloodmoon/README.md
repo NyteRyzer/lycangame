@@ -100,7 +100,7 @@ From the start, go to the barricades behind you and take the trail beside the si
 
 ## Automatic tests
 
-They play the game without a window and take about ten minutes, because one file plays the whole story from the menu to each ending. On Windows, run this in the `bloodmoon` folder with your own path to Godot:
+They play the game without a window. That takes a while, because one file plays the whole story from the menu to each ending. On Windows, run this in the `bloodmoon` folder with your own path to Godot:
 
 ```bash
 Godot_v4.5-stable_win64_console.exe --headless --path . --fixed-fps 60 -s res://tests/run_tests.gd
