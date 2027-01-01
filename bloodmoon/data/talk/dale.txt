@@ -129,8 +129,61 @@ do case:hollow_creek=closed bridge_open infection=2 point point standing.ashford
 
 [closed]
 DALE: Your car's by the bridge road. Payphone's been ringing off the hook, too. It isn't for me.
--> end
+-> desk
 
 [after]
 DALE: Quiet night. I'd forgotten what those were like.
+-> desk
+
+[desk]
+if bounties_done -> desk_quiet
+? About your list -> list {bounties_read}
+? What's that on the board? -> board {!bounties_read}
+? Good night, Sheriff -> end
+
+[desk_quiet]
+? Good night, Sheriff -> end
+
+[board]
+DALE: My list. Things people ring me about that I can't send a deputy to, on account of I've got one and he's got kids. Read it if you like. I pay out of the evidence room.
+-> end
+
+[list]
+if bounty_sheep !paid_sheep -> pay_sheep
+if bounty_log_piles !paid_log_piles -> pay_log_piles
+if bounty_road_men !paid_road_men -> pay_road_men
+if bounty_caller !paid_caller -> pay_caller
+DALE: Still on it, all of it that isn't crossed off. I check.
+-> end
+
+[pay_sheep]
+DALE: Carl rang. Well, Nell rang. Eleven sheep, and all eleven there this morning. Here. It was somebody's moonshine money.
+do paid_sheep item:silver+3 item:springs+2 standing.hollow_creek+4
+-> thanks
+
+[pay_log_piles]
+DALE: I sent the boy up there at noon and he came back whistling. That's how I know. Take these, they're county rounds.
+do paid_log_piles item:rounds+12 item:iron+2 standing.ashford+4
+-> thanks
+
+[pay_road_men]
+DALE: Two fellows in my cells who say they're surveyors. They had nine people's watches. And this. I don't know what it is. It was in with the watches.
+do paid_road_men item:suppressant+2 item:silver_rounds+3 standing.ashford+4
+-> thanks
+
+[pay_caller]
+DALE: My own mother rang about that one. She'd heard my father. He's been dead since '91, and she went to the door anyway.
+DALE: Thank you. I mean it. Here's what I've got.
+do paid_caller item:bandage+2 item:salt+4 item:vial+2 standing.ashford+6
+-> thanks
+
+[thanks]
+if paid_sheep paid_log_piles paid_road_men paid_caller -> all_done
+DALE: I'll cross it off.
+-> end
+
+[all_done]
+DALE: That's the list. I've never had one of those come to an end.
+> He takes the paper down off the board, folds it in four, and doesn't seem to know where to put it.
+do bounties_done point humanity+4
 -> end

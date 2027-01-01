@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/costume.gd" id="1_3ywuv"]
+[ext_resource type="PackedScene" path="res://assets/characters/people/woman.glb" id="2_vc2t6"]
+
+[node name="Nurse" type="Node3D"]
+script = ExtResource("1_3ywuv")
+tints = Dictionary[StringName, Color]({
+&"Belt": Color(0.16, 0.11, 0.08, 1),
+&"Boots": Color(1.3, 1.3, 1.3, 1),
+&"Eyebrows": Color(0.36, 0.22, 0.14, 1),
+&"Hem": Color(0.2, 0.3, 0.42, 1),
+&"Jacket": Color(0.2, 0.3, 0.42, 1),
+&"Long": Color(0.42, 0.24, 0.14, 1),
+&"Shirt": Color(1.5, 1.5, 1.5, 1),
+&"Skirt": Color(1.5, 1.5, 1.5, 1)
+})
+wears = Array[StringName]([&"Shirt", &"Jacket", &"Skirt", &"Boots", &"Long", &"Hem", &"Legs"])
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("2_vc2t6")]

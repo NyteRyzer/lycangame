@@ -1,4 +1,4 @@
-[gd_scene load_steps=220 format=3]
+[gd_scene load_steps=224 format=3]
 
 [ext_resource type="Shader" path="res://assets/environments/night_sky.gdshader" id="1_3fdg7"]
 [ext_resource type="PackedScene" path="res://assets/environments/city/street_2lane.glb" id="2_7dyps"]
@@ -96,6 +96,9 @@
 [ext_resource type="Script" path="res://scripts/quests/paper_spot.gd" id="96_7t374"]
 [ext_resource type="Script" path="res://scripts/quests/opens_case.gd" id="96_njpfe"]
 [ext_resource type="NavigationMesh" path="res://data/paths/ashford_block.res" id="97_7t374"]
+[ext_resource type="Script" path="res://scripts/interaction/notice.gd" id="97_2365e"]
+[ext_resource type="Texture2D" path="res://assets/environments/print/bounties.png" id="98_mseqt"]
+[ext_resource type="PackedScene" path="res://assets/environments/props/bounty_board.glb" id="99_nweil"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_frh6g"]
 frequency = 0.008
@@ -693,6 +696,9 @@ size = Vector3(0.8, 0.8, 0.8)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jli68"]
 size = Vector3(0.6, 0.5, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_as8qc"]
+size = Vector3(0.5, 0.4, 0.5)
 
 [node name="AshfordBlock" type="Node3D"]
 
@@ -2902,3 +2908,28 @@ navigation_mesh = ExtResource("97_7t374")
 transform = Transform3D(0.9781476, 0, 0.2079117, 0, 1, 0, -0.2079117, 0, 0.9781476, 4.2, 0.48, -5.35)
 script = ExtResource("96_7t374")
 paper = &"editorial"
+
+[node name="BountyBoard" type="Node3D" parent="More"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.4, 0, -4.9)
+script = ExtResource("97_2365e")
+page = ExtResource("98_mseqt")
+also = "bounties_read"
+
+[node name="Look" type="Node3D" parent="More/BountyBoard" instance=ExtResource("99_nweil")]
+
+[node name="Interactable" type="Area3D" parent="More/BountyBoard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0.1)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("77_rncyl")
+prompt = "Read the sheriff's list"
+reach = 1.6
+needs = 2
+
+[node name="Shape" type="CollisionShape3D" parent="More/BountyBoard/Interactable"]
+shape = SubResource("BoxShape3D_as8qc")
+
+[node name="OnlyWhen" type="Node" parent="More/BountyBoard"]
+script = ExtResource("88_hgw8t")
+condition = "case:hollow_creek=closed"

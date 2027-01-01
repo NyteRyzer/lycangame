@@ -4,6 +4,10 @@ extends SceneTree
 ##   godot --headless --path . -s tools/bake_paths.gd -- res://scenes/locations/blackwood_yard.tscn
 
 
+## Solid things that come and go, and so are not worked round.
+const PASSING := &"passing"
+
+
 func _initialize() -> void:
 	_bake.call_deferred()
 
@@ -35,7 +39,13 @@ static func ways_through(map: Node, room := 0.5) -> NavigationMesh:
 		ways.cell_size = 0.5
 		ways.agent_max_climb = 0.5
 	var ground := NavigationMeshSourceGeometryData3D.new()
+	var layers := {}
+	for body: CollisionObject3D in map.get_tree().get_nodes_in_group(PASSING):  # only there some nights
+		layers[body] = body.collision_layer
+		body.collision_layer = 0
 	NavigationServer3D.parse_source_geometry_data(ways, ground, map)
+	for body: CollisionObject3D in layers:
+		body.collision_layer = layers[body]
 	NavigationServer3D.bake_from_source_geometry_data(ways, ground)
 	_drop_slivers(ways)
 	return ways

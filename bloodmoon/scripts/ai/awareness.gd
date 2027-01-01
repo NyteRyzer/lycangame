@@ -54,7 +54,7 @@ func update(delta: float) -> void:
 	if _in_view(away, reach):
 		seen = true
 		level += delta / lerpf(0.2, creature.notice_time * 2.0, clampf(away / reach, 0.0, 1.0))
-	var heard := away < prey.loudness() * creature.hearing * (1.0 - 0.3 * Weather.rain())
+	var heard := away < prey.loudness() * creature.hearing * (1.0 - 0.3 * Weather.rain() - 0.2 * Weather.storm())
 	if heard and level < HEARSAY:
 		level = minf(level + delta * 1.4, HEARSAY)
 	level = clampf(level, 0.0, 1.0)

@@ -53,5 +53,5 @@ func test_weather_is_the_same_every_time_and_there_is_some_of_each() -> void:
 		var kind := Weather.kind_at(hour * 60.0)
 		check(kind == Weather.kind_at(hour * 60.0), "should not change its mind")
 		seen[kind] = seen.get(kind, 0) + 1
-	check(seen.size() == 3, "two weeks should have clear skies, fog and rain, had %s" % seen)
+	check(seen.size() == 4, "two weeks should have clear skies, fog, rain and storms, had %s" % seen)
 	check(Weather.kind_at(Clock.START) == Weather.Kind.CLEAR, "the first night is clear")

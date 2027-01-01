@@ -1,0 +1,10 @@
+# A car with nobody in it.
+[start]
+> Lights on, door open, key in. The engine's still ticking. There's a coffee in the cup holder you could drink.
+if nurse_safe -> safe
+> There are five long scratches in the roof, and they start from the back. There's one white shoe on the road, pointing at the trees.
+-> end
+
+[safe]
+> Five long scratches in the roof. It'll drive.
+-> end

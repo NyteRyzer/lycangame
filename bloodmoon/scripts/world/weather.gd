@@ -8,7 +8,7 @@ const SPELL := 3.0
 ## Share of an hour it takes to turn.
 const TURNS_IN := 0.7
 
-enum Kind { CLEAR, FOG, RAIN }
+enum Kind { CLEAR, FOG, RAIN, STORM }
 
 ## Set by tests and by nothing else.
 static var forced := -1
@@ -20,12 +20,17 @@ static func kind_at(minutes: float) -> Kind:
 	if minutes < Clock.at(1, 1.0):
 		return Kind.CLEAR  # the first night is as it was found
 	var roll := absi(hash(int(minutes / (SPELL * 60.0)) * 7919 + 17)) % 100
-	return Kind.CLEAR if roll < 52 else Kind.RAIN if roll < 80 else Kind.FOG
+	return Kind.CLEAR if roll < 50 else Kind.RAIN if roll < 68 else Kind.STORM if roll < 82 else Kind.FOG
 
 
 ## 0 to 1.
 static func rain() -> float:
-	return _much(Kind.RAIN)
+	return minf(_much(Kind.RAIN) + _much(Kind.STORM), 1.0)
+
+
+## Rain with lightning in it.
+static func storm() -> float:
+	return _much(Kind.STORM)
 
 
 static func fog() -> float:
@@ -42,4 +47,4 @@ static func _much(kind: Kind) -> float:
 
 
 static func in_words() -> String:
-	return "Rain" if rain() > 0.5 else "Fog" if fog() > 0.5 else "Clear"
+	return "Storm" if storm() > 0.5 else "Rain" if rain() > 0.5 else "Fog" if fog() > 0.5 else "Clear"

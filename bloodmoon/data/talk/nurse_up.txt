@@ -1,0 +1,5 @@
+# Somebody up a tree, with something walking round it.
+[start]
+> There's somebody up there. A long way up, for white stockings.
+NURSE: Is it gone? It isn't gone. I can see it. It's looking at you.
+-> end

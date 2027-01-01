@@ -1,0 +1,46 @@
+# Somebody whose car gave out on the county road.
+[start]
+if driver_gone -> gone
+if met_driver -> again
+DRIVER: Oh, thank God. You're a person. Are you a person? Say something.
+> Steam is coming off the engine, and most of what was in the radiator is on the road.
+do met_driver
+DRIVER: Something ran next to me. For a mile. I was doing forty, and it wasn't trying. Then the hose went.
+-> ask
+
+[again]
+DRIVER: Is it still out there? I keep hearing it not be there.
+-> ask
+
+[ask]
+? I can fix that hose (cloth 1, springs 1) -> fix
+? Lock the doors and wait for daylight -> wait
+? Come with me -> come
+? I have to go -> end
+
+[fix]
+if item:cloth item:springs -> fixed
+> You'd need some cloth, and something with a spring in it to hold it on.
+-> ask
+
+[fixed]
+do item:cloth-1 item:springs-1 driver_gone humanity+4 standing.hollow_creek+2
+> A hotel towel, and a spring off a trap. It'll get them as far as the county line.
+DRIVER: What do I owe you? Here. My dad made me keep it in the glove box. I thought he was being my dad.
+do item:bandage+2 item:salt+2
+DRIVER: Which way is out?
+> You point. It's been a while since you knew.
+-> end
+
+[wait]
+DRIVER: That's the advice?
+> It's good advice. You both hate it.
+-> ask
+
+[come]
+DRIVER: Out there? No. I like you fine, but I'm staying where there's glass.
+-> ask
+
+[gone]
+DRIVER: It's running! It's running. I'm going. I'm not even going to ask what you were doing out here.
+-> end

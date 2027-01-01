@@ -37,7 +37,7 @@ if item:wolfsbane_flower item:cloth -> box_made
 -> ask
 
 [box_made]
-do item:wolfsbane_flower-1 item:cloth-1 room_box window_flowers
+do item:wolfsbane_flower-1 item:cloth-1 room_box today:window_flowers
 > It'll take a day or two to come back. Your eyes water when you stand near it. That's how you know it's good.
 -> ask
 

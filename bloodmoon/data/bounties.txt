@@ -1,0 +1,17 @@
+# The sheriff's list. Each is a fight somewhere, settled by setting bounty_<id>.
+
+[bounty sheep]
+title: What's been at the sheep
+Pruitt's pasture, past the barn, after dark.
+
+[bounty log_piles]
+title: The two by the log piles
+Blackwood yard, after dark. They hunt together.
+
+[bounty road_men]
+title: The men stopping cars
+On the creek road, by the bridge, after dark. They wear the Order's jackets, and the Order says they don't.
+
+[bounty caller]
+title: What answers on Mill Row
+Call a name there at night and something comes. It isn't who you called.

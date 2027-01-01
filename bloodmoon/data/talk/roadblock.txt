@@ -1,0 +1,42 @@
+# The Order, pretending to be the gas company.
+[start]
+if tonight:waved_through -> again
+AGENT: Evening. Road's closed. Gas leak. Where are you headed?
+> There isn't any gas. His hand's inside his jacket, and it isn't for warmth.
+-> ask
+
+[again]
+AGENT: Go on round. I didn't see you. I'd like to keep not seeing you.
+-> end
+
+[ask]
+? North Ridge. Ask them who I am -> name {heard_north_ridge}
+? Home -> home
+? I don't think it's gas -> fight
+? I'll go round -> end
+
+[name]
+> He says a word into his collar, and listens, and takes his hand out of his jacket very slowly.
+AGENT: There's a picture of you in the truck. I didn't tell you that. Nine years, they said. They said don't.
+do tonight:waved_through
+-> again
+
+[home]
+AGENT: Nobody lives up here. Then you won't mind if I see your arm.
+? Show him -> arm
+? I'd mind -> fight
+
+[arm]
+if infection>1 -> scar
+AGENT: That's a nasty one. Get it looked at. Go on round.
+do tonight:waved_through
+-> end
+
+[scar]
+> He looks at it for a second too long.
+AGENT: Stay right there for me. Just stay right there.
+-> fight
+
+[fight]
+do tell:roadblock standing.order-3
+-> end

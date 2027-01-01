@@ -265,6 +265,8 @@ func _cases() -> Array[Entry]:
 		out.append(entry)
 		for clue in case.found():
 			out.append(Entry.new(clue.title, "", clue.text, true))
+	if Chronicle.has_flag(Bounties.READ):
+		out.append(Entry.new("The sheriff's list", "", Bounties.in_words()))
 	return out
 
 

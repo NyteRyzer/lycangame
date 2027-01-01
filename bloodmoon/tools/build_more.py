@@ -10,6 +10,12 @@ import build_county
 from build_props import MATERIALS, Prop, rot
 
 MATERIALS.update({
+    "car_tan": dict(c=(0.34, 0.27, 0.18), r=0.3, m=0.2),
+    "car_teal": dict(c=(0.03, 0.14, 0.15), r=0.22, m=0.3),
+    "hide": dict(c=(0.24, 0.15, 0.085), r=0.95, tex="grime.png"),
+    "bone_old": dict(c=(0.58, 0.52, 0.40), r=0.7),
+    "meat": dict(c=(0.20, 0.018, 0.015), r=0.35),
+    "blood_wet": dict(c=(0.07, 0.004, 0.005), r=0.12),
     "ice": dict(c=(0.50, 0.66, 0.74), r=0.12, a=0.72),
     "blood_glass": dict(c=(0.16, 0.006, 0.008), r=0.15),
     "wool": dict(c=(0.42, 0.012, 0.02), r=0.95),
@@ -355,6 +361,71 @@ def gas_lamp():
     return p
 
 
+# ------------------------------------------------------------------- the roads
+
+def carcass():
+    """What is left of a deer, lying on its side with its back to -Z."""
+    p, rng = Prop(), np.random.default_rng(5)
+    body = [(-0.62, 0.17, 0), (-0.35, 0.20, 0.02), (0.0, 0.20, 0.03), (0.36, 0.19, 0), (0.58, 0.16, -0.02)]
+    p.tube("hide", body, [0.10, 0.19, 0.21, 0.19, 0.10], 12)
+    p.tube("hide", [(0.55, 0.17, 0), (0.80, 0.11, 0.10), (0.96, 0.07, 0.20)], [0.10, 0.065, 0.055], 9)
+    p.tube("hide", [(0.95, 0.07, 0.19), (1.08, 0.07, 0.27), (1.20, 0.055, 0.36)], [0.065, 0.06, 0.028], 9)
+    for x, z in ((1.00, 0.10), (1.10, 0.14)):
+        p.tube("hide", [(x, 0.10, z), (x - 0.02, 0.15, z - 0.12)], [0.025, 0.006], 6)
+    for s in (0, 1):
+        a = np.array([1.02, 0.12, 0.17 + s * 0.06])
+        tips = [a, a + [-0.03, 0.16, -0.10], a + [0.06, 0.30, -0.20 + s * 0.1], a + [0.16, 0.38, -0.20 + s * 0.14]]
+        p.tube("bone_old", tips, [0.014, 0.012, 0.010, 0.003], 6)
+        p.tube("bone_old", [tips[1], tips[1] + [0.10, 0.10, 0.02]], [0.010, 0.003], 5)
+        p.tube("bone_old", [tips[2], tips[2] + [-0.04, 0.12, 0.02]], [0.009, 0.003], 5)
+    for x, k in ((-0.50, -1), (-0.44, -1), (0.42, 1), (0.50, 1)):
+        knee = np.array([x + k * rng.uniform(0.05, 0.22), 0.07 + rng.uniform(0, 0.05), 0.42])
+        p.tube("hide", [(x, 0.16, 0.10), knee, knee + [k * rng.uniform(-0.25, 0.1), -0.03, 0.34]], [0.075, 0.032, 0.020], 7)
+        p.tube("black", [knee + [0, -0.03, 0.34], knee + [0.0, -0.03, 0.40]], 0.022, 6)
+    for i in range(6):  # opened along the ribs
+        x = -0.16 + i * 0.085
+        p.tube("bone_old", [(x, 0.34, -0.02), (x + 0.01, 0.38, 0.10), (x, 0.28, 0.22)], [0.010, 0.011, 0.006], 6)
+    p.tube("meat", [(-0.24, 0.27, 0.10), (0.0, 0.29, 0.12), (0.30, 0.26, 0.10)], [0.05, 0.13, 0.05], 10)
+    for i in range(9):
+        t = rng.uniform(0, 6.28)
+        r = rng.uniform(0.1, 0.5)
+        c = np.array([0.1 + r * np.cos(t), 0.006 + i * 0.0008, 0.30 + r * np.sin(t)])
+        size = rng.uniform(0.08, 0.30)
+        ring = [c + [size * np.cos(a) * rng.uniform(0.7, 1.2), 0, size * np.sin(a) * rng.uniform(0.7, 1.2)] for a in np.linspace(0, 2 * np.pi, 11)[:-1]]
+        for k in range(10):
+            p.tri("blood_wet", [c, ring[(k + 1) % 10], ring[k]])
+    return p
+
+
+def _opened(p, paint, hood=False, side=False):
+    """Stands a car's hood up, or its driver's door open."""
+    if hood:
+        tilt = rot("x", -62)
+        p.box("black", (0, 0.93, 1.72), (1.45, 0.06, 1.15), 0.01)
+        p.box("gunmetal", (0, 0.985, 1.70), (0.62, 0.10, 0.62), 0.03)
+        p.tube("gunmetal", [(-0.3, 1.0, 1.5), (-0.1, 1.05, 1.9), (0.3, 1.0, 2.1)], 0.03, 7)
+        p.box(paint, np.array([0, 1.00, 1.05]) + tilt @ np.array([0, 0, 0.62]), (1.60, 0.045, 1.24), 0.015, tilt)
+        p.tube("steel", [(0.6, 0.98, 2.1), (0.62, 1.66, 1.55)], 0.008, 5)
+    if side:
+        turn = rot("y", -62)
+        hinge = np.array([0.91, 0, 0.92])
+        at = lambda v: hinge + turn @ np.asarray(v, float)
+        p.box(paint, at((0, 0.64, -0.56)), (0.07, 0.66, 1.12), 0.02, turn)
+        p.tube(paint, [at((0, 0.96, -0.02)), at((-0.10, 1.42, -0.42)), at((-0.10, 1.42, -1.00)), at((0, 0.96, -1.10))], 0.022, 6)
+        p.box("vinyl", at((-0.045, 0.66, -0.56)), (0.03, 0.46, 0.96), 0.01, turn)
+        p.box("black", (0.896, 0.66, 0.34), (0.03, 0.62, 1.06), 0.01)
+        p.box("warm_glow", (0, 1.38, -0.3), (0.16, 0.02, 0.10), 0.004)
+    return p
+
+
+def car_stranded():
+    return _opened(build_county.car("car_tan"), "car_tan", hood=True)
+
+
+def car_empty():
+    return _opened(build_county.car("car_teal"), "car_teal", side=True)
+
+
 # -------------------------------------------------------------- the long sleep
 
 def knots():
@@ -542,7 +613,7 @@ def bounty_board():
 
 PROPS = {f.__name__: f for f in (
     hatchet, stake, sawn_off, hawthorn, scrap_iron, workbench, window_box, bolts, scanner, punch_clock, lockers, ice_block, ice_rail, blood_crate,
-    rail_track, boxcar, water_tower, gas_lamp, knots, witch_bottle, spinning_wheel, cellar_hatch, jar_shelf, school_wall,
+    rail_track, boxcar, water_tower, gas_lamp, carcass, car_stranded, car_empty, knots, witch_bottle, spinning_wheel, cellar_hatch, jar_shelf, school_wall,
     teller_counter, vault_door, deposit_boxes, bank_sign, mill_sign, bounty_board)}
 PROPS["lockers_open"] = lambda: lockers(True)
 PROPS["mirror_painted"] = mirror

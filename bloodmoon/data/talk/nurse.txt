@@ -1,0 +1,27 @@
+# The night nurse, out of the tree.
+[start]
+if empty_car_over -> again
+NURSE: Eleven years on nights at the county hospital and I have never once been up a tree.
+> She's holding one shoe. She holds it the way other people hold a hammer.
+NURSE: I've sewn up four people since August who told me it was a dog. You tell me something. Was that a dog?
+? It was a dog -> dog
+? It wasn't a dog -> not_dog
+
+[dog]
+NURSE: No, it wasn't.
+-> give
+
+[not_dog]
+NURSE: Thank you. That's all I wanted. I can sleep on that.
+do humanity+1
+-> give
+
+[give]
+> She's got half a supply cupboard in the trunk, and she doesn't explain it.
+do empty_car_over humanity+3 item:bandage+3 item:vial+2
+NURSE: I'd see somebody about that shoulder. I'd see somebody who won't write it down.
+-> end
+
+[again]
+NURSE: Go on. I'm fine. I've got the other shoe.
+-> end

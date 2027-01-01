@@ -8,7 +8,7 @@ extends RefCounted
 ##   point                   a skill point            hours+2
 ##   sleep:7                 until that hour, rested  sleep:full_moon
 ##   tell:mercer_turns       for the map to act on    today:slept_sound    true until midnight
-##   paper:guest_book        one of the twelve papers
+##   paper:guest_book        one of the twelve papers    tonight:road_fed  true until noon
 
 
 static func apply(words: String) -> void:
@@ -34,6 +34,10 @@ static func _do(word: String) -> void:
 			return
 		"today":
 			Chronicle.flags[StringName(rest)] = maxi(Clock.day(), 0)
+			Chronicle.news.changed.emit()
+			return
+		"tonight":
+			Chronicle.flags[StringName(rest)] = maxi(Clock.night(), 0)
 			Chronicle.news.changed.emit()
 			return
 		"paper":

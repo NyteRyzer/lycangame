@@ -55,6 +55,8 @@ func _read_everything() -> void:
 	for line in FileAccess.get_file_as_string(Ending.WORDS).split("\n"):
 		if line.begins_with("{"):
 			_ask(line.get_slice("}", 0).substr(1), "endings")
+	for thing in Roadside.THINGS:
+		_done["road:" + thing] = "the roads"
 	for item: String in Chronicle.STARTING_ITEMS:
 		_done["item:" + item] = "the start"
 	for file in DirAccess.get_files_at("res://scenes/locations"):

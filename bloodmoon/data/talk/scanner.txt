@@ -1,4 +1,59 @@
-# What the county says about tonight. Work in progress.
+# What the county is saying to itself. Tells of tonight's road, and of what is on the list.
 [start]
 > Static, and then the county, talking to itself.
+if !bridge_open -> ashford
+if road:hitcher -> hitcher
+if road:driver -> driver
+if road:feeding -> feeding
+if road:empty_car -> empty_car
+if road:roadblock -> roadblock
+-> list
+
+[ashford]
+DISPATCH: Nothing past the barricades. Nothing past the barricades. Dale, are you there? Nothing past the barricades.
+-> end
+
+[hitcher]
+DISPATCH: Third call about a kid in a red jacket, thumbing, this side of the creek. Unit went out. Nobody there. Road was wet and it hasn't rained.
+-> list
+
+[driver]
+DISPATCH: Motorist with a dead car, north of the village. Tell them we're sending somebody. We're not, but tell them.
+-> list
+
+[feeding]
+DISPATCH: Deer on the south road. Caller says it's a deer and something. Caller didn't stop to see what the something was.
+-> list
+
+[empty_car]
+DISPATCH: Carol never came on shift. She's never late. She'd be coming by the west road.
+-> list
+
+[roadblock]
+DISPATCH: There's a crew on the north road says they're gas. We don't have gas up there, Dale.
+-> list
+
+[list]
+if !bounties_read -> end
+if !bounty_sheep -> sheep
+if !bounty_log_piles -> log_piles
+if !bounty_road_men -> road_men
+if !bounty_caller -> caller
+> Then somebody reads out the weather.
+-> end
+
+[sheep]
+DISPATCH: And Nell Pruitt again about the pasture. She says she's down to eleven.
+-> end
+
+[log_piles]
+DISPATCH: And nobody is to go up to Blackwood for firewood. I don't care how cold it is. There's two of them, by the log piles.
+-> end
+
+[road_men]
+DISPATCH: And if a man in a black jacket stops you at the creek bridge, don't stop. He isn't ours. I've asked everybody whose he is.
+-> end
+
+[caller]
+DISPATCH: And would whoever is calling my name from Mill Row kindly stop it. I can hear you through the window.
 -> end

@@ -1,12 +1,14 @@
 class_name LookSettings
 extends RefCounted
-## How the view turns, and whether the game fills the screen. Kept in the same file as the
+## How the view turns, whether lightning flashes, and whether the game fills the screen. Kept in the same file as the
 ## graphics.
 
 const STEPS: Array[float] = [1.0, 1.25, 1.5, 2.0, 0.5, 0.75]
 
 static var speed := 1.0
 static var inverted := false
+## Lightning lights up the sky. Off, it is only heard.
+static var flashes := true
 
 
 static func recall() -> void:
@@ -14,6 +16,7 @@ static func recall() -> void:
 	settings.load(Graphics.file)  # nothing saved yet is fine
 	speed = settings.get_value("look", "speed", 1.0)
 	inverted = settings.get_value("look", "inverted", false)
+	flashes = settings.get_value("look", "flashes", true)
 	if settings.has_section_key("look", "full_screen"):
 		_fill(settings.get_value("look", "full_screen"))
 
@@ -27,6 +30,11 @@ static func faster() -> void:
 static func turn_over() -> void:
 	inverted = not inverted
 	_keep("inverted", inverted)
+
+
+static func switch_flashes() -> void:
+	flashes = not flashes
+	_keep("flashes", flashes)
 
 
 static func fills_screen() -> bool:

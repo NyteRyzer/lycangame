@@ -1,0 +1,47 @@
+# Danny Lowe, on his way home since 1988.
+[start]
+if hitcher_gone -> end
+if met_hitcher -> again
+> A boy in a red letter jacket, thumb out. Nobody wears those this late in the year without a coat over it.
+HITCHER: Hey. You going by Hollow Creek? I'm late. My mom's going to kill me.
+do met_hitcher
+-> ask
+
+[again]
+HITCHER: Hey. You going by Hollow Creek?
+> He doesn't remember you. He says it exactly the same way.
+-> ask
+
+[ask]
+? Get in, I'll take you -> ride {item:car_keys}
+? What's your name? -> name
+? What year is it? -> year
+? You were nearly home, Danny -> told {hitcher_year|hitcher_pictured heard_danny}
+? Not tonight -> end
+
+[name]
+HITCHER: Danny. Danny Lowe. Second string. You wouldn't have heard of me.
+do heard_danny
+-> ask
+
+[year]
+HITCHER: What kind of a question is that? It's '88.
+> His watch says ten past one. It looks like it has said that for some time.
+do hitcher_year
+-> ask
+
+[ride]
+> He gets in the back, and holds his hands out to the heater, and it doesn't do anything about them.
+HITCHER: It's just up here, by the church. You can let me off at the corner.
+> You look over at the corner. When you look back there's nobody in the car. There's a letter jacket on the seat, folded, and it has been in the ground.
+do hitcher_gone hours+1 humanity+3 item:silver+2
+> In the pocket, a Saint Christopher on a chain. It's silver. He got as far as home.
+-> end
+
+[told]
+> He looks at his hands for a while.
+HITCHER: I thought that was it. I kept thinking somebody'd say.
+HITCHER: Tell my mom it was quick. Tell her I had my coat.
+do hitcher_gone hitcher_told humanity+3 item:silver+2
+> There's a Saint Christopher on the road where he was standing. It's silver, and it's warm.
+-> end

@@ -26,6 +26,11 @@ static func day() -> int:
 	return int(Chronicle.minutes / DAY)
 
 
+## Counts nights the way people do: one belongs to the day it began on, and lasts until noon.
+static func night() -> int:
+	return floori((Chronicle.minutes - 12.0 * 60.0) / DAY)
+
+
 ## 0.0 to 24.0.
 static func hours() -> float:
 	return fmod(Chronicle.minutes, DAY) / 60.0

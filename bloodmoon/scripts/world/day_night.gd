@@ -47,6 +47,11 @@ func _ready() -> void:
 			_lamps[lamp] = lamp.light_energy
 	_rain = _make_rain()
 	add_child(_rain)
+	var lightning := Lightning.new()
+	lightning.name = "Lightning"
+	lightning.air = air
+	add_child(lightning)
+	lightning.owner = owner
 	_light(true)
 
 

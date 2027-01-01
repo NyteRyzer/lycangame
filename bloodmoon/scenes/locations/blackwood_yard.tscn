@@ -1,4 +1,4 @@
-[gd_scene load_steps=151 format=4]
+[gd_scene load_steps=152 format=4]
 
 [ext_resource type="Shader" path="res://assets/environments/night_sky.gdshader" id="1_r3cyq"]
 [ext_resource type="Material" path="res://assets/materials/forest_floor.tres" id="2_a0ior"]
@@ -61,6 +61,7 @@
 [ext_resource type="NavigationMesh" path="res://data/paths/blackwood_yard.res" id="60_paths"]
 [ext_resource type="PackedScene" path="res://assets/environments/props/scrap_iron.glb" id="61_2i7d3"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/watchman.tscn" id="61_watch"]
+[ext_resource type="Script" path="res://scripts/quests/follows.gd" id="62_3rv4g"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_ll61h"]
 frequency = 0.008
@@ -2184,3 +2185,25 @@ reach = 1.7
 
 [node name="Shape" type="CollisionShape3D" parent="More/IronMill/Interactable"]
 shape = SubResource("BoxShape3D_rltpn")
+
+[node name="LogPileOne" type="Node3D" parent="More"]
+transform = Transform3D(-0.50000006, 0, 0.8660254, 0, 1, 0, -0.8660254, 0, -0.50000006, -16.5, 0.05, 11)
+script = ExtResource("53_2i7d3")
+enemy = ExtResource("61_watch")
+condition = "bounties_read night !log_pile_1"
+then = "log_pile_1"
+beat = PackedVector3Array(-16.5, 0.05, 11, -11.5, 0.05, 12, -10.5, 0.05, 17.5)
+
+[node name="LogPileTwo" type="Node3D" parent="More"]
+transform = Transform3D(0.49999997, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.49999997, -10.5, 0.05, 17.5)
+script = ExtResource("53_2i7d3")
+enemy = ExtResource("61_watch")
+condition = "bounties_read night !log_pile_2"
+then = "log_pile_2"
+beat = PackedVector3Array(-10.5, 0.05, 17.5, -16.5, 0.05, 11)
+
+[node name="LogPiles" type="Node" parent="More"]
+script = ExtResource("62_3rv4g")
+condition = "log_pile_1 log_pile_2"
+then = "bounty_log_piles"
+flag = &"log_piles_clear"

@@ -1,0 +1,64 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/people/resident.gd" id="1_bbrwc"]
+[ext_resource type="PackedScene" path="res://assets/characters/people/driver.tscn" id="2_jmu1h"]
+[ext_resource type="Script" path="res://scripts/ai/costume.gd" id="3_esv6w"]
+[ext_resource type="Texture2D" path="res://assets/characters/people/woman_skin_dark.png" id="4_wt0j0"]
+[ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="5_ov75w"]
+[ext_resource type="Script" path="res://scripts/interaction/talker.gd" id="6_84xxc"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_3rssx"]
+height = 1.75
+radius = 0.28
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oxows"]
+size = Vector3(0.7, 1.4, 0.7)
+
+[node name="Driver" type="CharacterBody3D"]
+collision_layer = 16
+collision_mask = 17
+floor_max_angle = 0.8
+floor_snap_length = 0.36
+script = ExtResource("1_bbrwc")
+full_name = "the driver"
+town = &"hollow_creek"
+pose = &"Arms_Folded"
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = SubResource("CylinderShape3D_3rssx")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Driver" type="Node3D" parent="Model" instance=ExtResource("2_jmu1h")]
+script = ExtResource("3_esv6w")
+tints = Dictionary[StringName, Color]({
+&"Belt": Color(0.16, 0.11, 0.08, 1),
+&"Boots": Color(0.5, 0.45, 0.4, 1),
+&"Buns": Color(0.2, 0.16, 0.14, 1),
+&"Eyebrows": Color(0.2, 0.15, 0.12, 1),
+&"Hem": Color(0.55, 0.16, 0.14, 1),
+&"Jacket": Color(0.55, 0.16, 0.14, 1),
+&"Pants": Color(0.24, 0.3, 0.44, 1),
+&"Shirt": Color(1, 0.95, 0.8, 1)
+})
+wears = Array[StringName]([&"Shirt", &"Jacket", &"Pants", &"Boots", &"Buns", &"Hem"])
+skin = ExtResource("4_wt0j0")
+
+[node name="Interactable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("5_ov75w")
+prompt = "Talk to the driver"
+reach = 2.0
+needs = 2
+refused = "not like this"
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable"]
+shape = SubResource("BoxShape3D_oxows")
+
+[node name="Talker" type="Node" parent="."]
+script = ExtResource("6_84xxc")
+talk = "driver"

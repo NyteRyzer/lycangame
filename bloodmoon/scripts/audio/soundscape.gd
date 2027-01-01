@@ -21,6 +21,7 @@ var _fight_for := 0.0
 var _watched_for := 0.0
 var _since := 0.0
 var _look_in := 0.0
+var _rumble_in := 8.0
 var _far_in := 0.0
 var _duck := 0.0
 var _heart_in := 0.0
@@ -105,6 +106,7 @@ func _process(delta: float) -> void:
 		_look_in = 0.2
 		_choose_music(0.2)
 		_call_from_far(0.2)
+		_rumble(0.2)
 
 
 func _share(when: StringName) -> float:
@@ -157,6 +159,16 @@ func _choose_music(delta: float) -> void:
 
 
 ## Every so often, something a long way away.
+## Thunder, heard from under a roof. Outdoors it comes with its Lightning.
+func _rumble(delta: float) -> void:
+	if Weather.storm() < 0.5 or get_tree().get_first_node_in_group(Lightning.GROUP):
+		return
+	_rumble_in -= delta
+	if _rumble_in <= 0.0:
+		_rumble_in = Sounds.between(12.0, 40.0)
+		Sounds.here(get_tree(), &"thunder_far", Sounds.between(-20.0, -12.0), 0.9, &"Ambience")
+
+
 func _call_from_far(delta: float) -> void:
 	_far_in -= delta
 	if _far_in > 0.0 or _map == null or _map.field(&"far") == "":
