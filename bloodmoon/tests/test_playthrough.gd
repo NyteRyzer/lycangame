@@ -336,11 +336,8 @@ func _the_night_shift(bot: Bot) -> void:
 	await bot.decide(&"night_shift", "Vampire")
 
 
-func test_the_night_shift_on_terms() -> void:
-	seed(40)
-	var bot := Bot.new(self)
-	await bot.carry_on_with(AFTER_THE_FIRST, ASHFORD, Vector3(20, 0, 1), 0.0, 24 * 60.0 + 14 * 60)
-	await _the_night_shift(bot)
+## What Conrad Ash asks for, and Gus Pike going home at six.
+func _on_terms(bot: Bot) -> void:
 	await bot.leave_by("WayOut", "MillRow")
 	await bot.leave_by("WayOut", "AshfordBlock")
 	await bot.leave_by("Story/HotelDoor", "HotelRoom")
@@ -362,6 +359,14 @@ func test_the_night_shift_on_terms() -> void:
 	await bot.talk_to("Ash")
 	_has("case:night_shift=closed !ash_dead")
 	await bot.leave_and_carry_on()
+
+
+func test_the_night_shift_on_terms() -> void:
+	seed(40)
+	var bot := Bot.new(self)
+	await bot.carry_on_with(AFTER_THE_FIRST, ASHFORD, Vector3(20, 0, 1), 0.0, 24 * 60.0 + 14 * 60)
+	await _the_night_shift(bot)
+	await _on_terms(bot)
 	bot.done()
 	await _finish()
 
@@ -414,11 +419,7 @@ func _the_long_sleep(bot: Bot) -> void:
 	await bot.leave_by("More/School/DoorToCellar", "RootCellar")
 
 
-func test_the_long_sleep_undone() -> void:
-	seed(50)
-	var bot := Bot.new(self)
-	await bot.carry_on_with(AFTER_THE_FIRST, COUNTY, Vector3(72, 6, 12), 0.0, 24 * 60.0 + 10 * 60)
-	await _the_long_sleep(bot)
+func _undone(bot: Bot) -> void:
 	await bot.talk_to("Edith", ["What's the wool for?", "They aren't waking up", "Look at my shoulder", "I could have come through", "Then let's undo them"])
 	_has("sleepers_awake red_thread")
 	await bot.leave_and_carry_on()
@@ -426,6 +427,14 @@ func test_the_long_sleep_undone() -> void:
 	await bot.leave_by("Village/Doors/DoorToChurch", "Church")
 	await bot.talk_to("Moss", ["Good night"])
 	_has("case:long_sleep=closed")
+
+
+func test_the_long_sleep_undone() -> void:
+	seed(50)
+	var bot := Bot.new(self)
+	await bot.carry_on_with(AFTER_THE_FIRST, COUNTY, Vector3(72, 6, 12), 0.0, 24 * 60.0 + 10 * 60)
+	await _the_long_sleep(bot)
+	await _undone(bot)
 	bot.done()
 	await _finish()
 
@@ -468,17 +477,13 @@ func _easy_terms(bot: Bot, vault: bool) -> void:
 	await bot.decide(&"easy_terms", "Demon")
 
 
-func test_easy_terms_by_name() -> void:
-	seed(60)
-	var bot := Bot.new(self)
-	await bot.carry_on_with(AFTER_THE_FIRST + " met_ruby point item:salt+6 item:bandage+4", ASHFORD, Vector3(22, 0.1, -3), 0.0, 24 * 60.0 + 10 * 60)
-	await _easy_terms(bot, true)
+func _by_name(bot: Bot) -> void:
 	await bot.in_journal("Self", "Thick hide")
 	for i in 4:
 		if bot.lost or Chronicle.has_flag(&"sallow_gone"):
 			break
 		await bot.recover()
-		await bot.talk_to("Vane", ["Your name is Orrin Sallow"])
+		await bot.talk_to("Vane", ["Your name is Orrin Sallow", "Get out of him"])
 		await bot.fight(90.0, func() -> bool: return Chronicle.has_flag(&"sallow_gone"))
 	_has("sallow_gone whitcomb_saved")
 	await bot.recover()
@@ -486,6 +491,29 @@ func test_easy_terms_by_name() -> void:
 	await bot.leave_by("WayOut", "AshfordBlock")
 	await bot.talk_to("Story/Ruby", ["Just the coffee"])
 	_has("case:easy_terms=closed names_read")
+
+
+func test_easy_terms_by_name() -> void:
+	seed(60)
+	var bot := Bot.new(self)
+	await bot.carry_on_with(AFTER_THE_FIRST + " met_ruby point item:salt+6 item:bandage+4", ASHFORD, Vector3(22, 0.1, -3), 0.0, 24 * 60.0 + 10 * 60)
+	await _easy_terms(bot, true)
+	await _by_name(bot)
+	bot.done()
+	await _finish()
+
+
+func test_easy_terms_called_in() -> void:
+	seed(63)
+	var bot := Bot.new(self)
+	await bot.carry_on_with(AFTER_THE_FIRST, ASHFORD, Vector3(22, 0.1, -3), 0.0, 24 * 60.0 + 10 * 60)
+	await _easy_terms(bot, true)
+	await bot.talk_to("Vane", ["What do you do with the names?", "Your name is Orrin Sallow", "You signed it too. It's due", "Paid in full"])
+	_has("sallow_gone sallow_paid whitcomb_saved")
+	await bot.talk_to("Whitcomb", ["Open them"])
+	await bot.leave_by("WayOut", "AshfordBlock")
+	await bot.talk_to("Story/Ruby", ["Just the coffee"])
+	_has("case:easy_terms=closed")
 	bot.done()
 	await _finish()
 
@@ -653,6 +681,31 @@ func test_the_whole_story() -> void:
 	await _under_the_mill(bot, "Leave it. I can carry this")
 	await _the_end(bot, "You left the needle")
 	_has("ending_both joanna_spared ada_rest_len carl_home case:north_ridge=closed case:dead_air=closed case:lodger=closed case:hollow_creek=closed")
+	bot.done()
+	await _finish()
+
+
+## The three cases of version 1.0 one after another, with everything between them walked,
+## slept and driven.
+func test_the_other_three_cases_in_one_go() -> void:
+	seed(21)
+	var bot := Bot.new(self)
+	await bot.carry_on_with(AFTER_THE_FIRST + " point point item:bandage+2", ASHFORD, Vector3(22, 0.1, -3), 0.0, 24 * 60.0 + 9 * 60)
+	await _easy_terms(bot, true)
+	await _by_name(bot)
+	await _the_night_shift(bot)
+	await _on_terms(bot)
+	await bot.leave_by("WayOut", "MillRow")
+	await bot.leave_by("WayOut", "AshfordBlock")
+	await bot.leave_by("Story/HotelDoor", "HotelRoom")
+	await bot.talk_to("BedTalk", ["Sleep until morning"])
+	await bot.leave_by("WayOut", "AshfordBlock")
+	await _into_the_county(bot)
+	await bot.drive(FROM_ASHFORD + TO_THE_VILLAGE)
+	await bot.get_out()
+	await _the_long_sleep(bot)
+	await _undone(bot)
+	_has("case:easy_terms=closed case:night_shift=closed case:long_sleep=closed whitcomb_saved pike_clocked_out red_thread")
 	bot.done()
 	await _finish()
 

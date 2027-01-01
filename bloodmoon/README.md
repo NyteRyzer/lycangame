@@ -2,7 +2,7 @@
 
 An open-world supernatural action RPG set in a backroad American county in 2006. You are a monster hunter, and something has scratched you. You play as a human, a hybrid and a full wolf: solve cases, find out what the Order you worked for has been keeping quiet, and decide what to be.
 
-It is a complete short game: three cases, a main story and three endings, about an hour and a half. The people and the beasts are stand-in models, and all the sound and music is made by a script.
+It is a complete game: six cases, a main story and five endings, two to three hours by our estimate. The people and the beasts are stand-in models, and all the sound and music is made by a script.
 
 ![The start of the game: a wet street in Ashford at night, with the moon over the far end](docs/images/ashford.jpg)
 
@@ -30,9 +30,9 @@ It needs a graphics card that supports Vulkan, Direct3D 12 or Metal, which cover
 | Sense: flashlight, listen or smell | F | Y |
 | Choose a form | Hold Tab, point, let go | Hold RB, right stick, let go |
 | Human, hybrid, full wolf | 1, 2, 3 | D-pad left, up, right |
-| Aim the revolver or the camera | Hold the right mouse button | Hold LT |
-| Use the tool at the lower right | Q | D-pad down |
-| Next tool | R | Right stick click |
+| Human: aim. Beast: guard | Hold the right mouse button | Hold LT |
+| Human: use the tool at the lower right. Hybrid: slam. Wolf: howl | Q | D-pad down |
+| Human: next tool. Beast: grab | R | Right stick click |
 | Journal: cases, map, creatures, bag, skills | J | Back |
 | Pause, sound, music, graphics | Esc | Start |
 
@@ -47,7 +47,8 @@ To change them: **Project > Project Settings > Input Map**. On-screen prompts fo
 | Good at | Doors, phones, notices, low gaps | Climbing, tearing through boards | Speed, long leaps |
 | Can't | Break boards | Use phones or notices | Use anything that needs hands |
 | Sense | Flashlight | Hears through walls | Sees scent trails |
-| Attack | Punches | Claws, slam | Bite, swipe, pounce |
+| Attack | Punches, hatchet, revolver, shotgun | Claws, slam, grab and throw | Bite, swipe, pounce, grab and shake |
+| Defend | Get out of the way | Guard | Guard |
 
 Changing costs **Instinct**, the three claw marks at the lower right. Staying changed uses it slowly, being human brings it back, and so does landing a blow. When it runs out you turn human again.
 
@@ -57,9 +58,12 @@ Changing costs **Instinct**, the three claw marks at the lower right. Staying ch
 
 - **If you are lost, press J.** The first page says what to do next, and the map page shows where.
 - A case needs evidence. Look, talk, and photograph things. With enough of it the journal lets you decide what you are hunting. You are allowed to be wrong.
-- Then prepare. Silver for werewolves and shapeshifters, salt and iron for ghosts, wolfsbane if you would rather not kill. The bag page is where things are made, and Self is where skills are learned.
+- Then prepare. Silver for werewolves and shapeshifters, salt and iron for ghosts, hawthorn for vampires, iron for witches, salt for demons, wolfsbane if you would rather not kill. Most things can also be talked to. The bag page is where things are made, and Self is where skills are learned.
 - Some things happen only at night. Beds let time pass. The full moon is on Sunday, November 5, and comes round again.
 - The game saves by itself: when you arrive somewhere, sleep, get out of the car, learn something from somebody, or leave. In the middle of a fight it does not. **Continue** in the main menu goes back there.
+- A blow from behind, unseen, counts four times. Something strong has to be worn down or off balance before you can grab it.
+- What you can't carry goes in the trunk of the car. Room 6 at the hotel can be made better at its workbench.
+- The sheriff's list hangs outside his office once the first case is closed.
 - People run from beasts, and tell others. Turn human before you knock.
 
 ## Try this in Blackwood

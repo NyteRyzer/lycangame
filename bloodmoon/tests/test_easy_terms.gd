@@ -81,7 +81,7 @@ func test_his_name_is_only_there_to_say_once_it_is_read() -> void:
 
 func test_named_he_has_to_stand_up_by_himself() -> void:
 	await _open(HUNT + " clue:loan_1946")
-	await _say("vane", ["Your name is Orrin Sallow"])
+	await _say("vane", ["Your name is Orrin Sallow", "Get out of him"])
 	await frames(40)
 	check(_foe() != null and _foe().creature.display_name == "Orrin Sallow", "should be himself")
 	check(_shown("Whitcomb") and not _shown("Vane"), "and the manager should be on the floor")
@@ -89,6 +89,15 @@ func test_named_he_has_to_stand_up_by_himself() -> void:
 	check(Conditions.met("sallow_gone whitcomb_saved !whitcomb_dead"), "the manager should live")
 	await _say("whitcomb", ["Open them"])
 	check(Conditions.met("names_read"), "and they should go back")
+
+
+func test_his_own_paper_can_be_called_in() -> void:
+	await _open(HUNT + " clue:loan_1946 clue:price_diary")
+	await _say("vane", ["What do you do with the names?", "Your name is Orrin Sallow", "You signed it too. It's due", "Paid in full"])
+	await frames(60)
+	check(_foe() == null, "should not be a fight")
+	check(Conditions.met("sallow_gone whitcomb_saved"), "should be settled")
+	check(_shown("Whitcomb") and not _shown("Vane"), "with the manager on the floor")
 
 
 func test_unnamed_he_takes_the_manager_with_him() -> void:

@@ -50,6 +50,13 @@ when: bridge_open
 at: 73 30
 A church, a store and more empty houses than full ones.
 
+[place old_school]
+title: The old school
+map: root_cellar
+when: clue:school_register
+at: 78 34
+Burned in 2001. A corner of it's still up, and there's a light under the ground.
+
 [place whcr]
 title: WHCR 88.7
 map: radio_booth

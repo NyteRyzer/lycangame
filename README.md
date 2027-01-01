@@ -14,9 +14,9 @@ BLOODMOON is a third-person supernatural action RPG for Windows, macOS and Linux
 
 | Your computer | File to download | To start it |
 | --- | --- | --- |
-| **Windows** 10 or 11, 64-bit | `BLOODMOON-0.7-Windows.zip` | Unzip it and open `BLOODMOON.exe`. If Windows says it protected your PC, choose **More info**, then **Run anyway** |
-| **macOS**, Apple silicon or Intel | `BLOODMOON-0.7-macOS.zip` | Unzip it and open `BLOODMOON`. macOS will refuse the first time. Go to **System Settings > Privacy & Security** and choose **Open Anyway** |
-| **Linux**, 64-bit Intel or AMD | `BLOODMOON-0.7-Linux.tar.gz` | Unpack it and run `BLOODMOON.x86_64` |
+| **Windows** 10 or 11, 64-bit | `BLOODMOON-1.0-Windows.zip` | Unzip it and open `BLOODMOON.exe`. If Windows says it protected your PC, choose **More info**, then **Run anyway** |
+| **macOS**, Apple silicon or Intel | `BLOODMOON-1.0-macOS.zip` | Unzip it and open `BLOODMOON`. macOS will refuse the first time. Go to **System Settings > Privacy & Security** and choose **Open Anyway** |
+| **Linux**, 64-bit Intel or AMD | `BLOODMOON-1.0-Linux.tar.gz` | Unpack it and run `BLOODMOON.x86_64` |
 
 Windows and macOS warn you because the game is not signed with a paid developer account.
 
@@ -40,20 +40,27 @@ Changing costs you. Being hurt, or being seen as a beast, wears down your contro
 - **The Hollow Creek Murders.** Joanna Price left work on a Friday and was last seen on Hollow Creek Road. The sheriff thinks it is a man.
 - **Dead Air.** Every night at 9:14 the local radio station loses its signal, and a young woman reads the weather for October 18, 1957.
 - **The Lodger.** Nell Pruitt has three men in her house, and she thinks one of them isn't.
+- **The Night Shift.** They buried Gus Pike on October 13. He has punched in for work every night since.
+- **The Long Sleep.** Three people went to bed in Hollow Creek and won't wake. Somebody has tied red wool across their doors.
+- **Easy Terms.** Four people in Ashford have forgotten their own names. They all bank at the same place.
 
-Look around, talk to people, photograph what you find, and name what you are hunting. You are allowed to be wrong. The main story runs through all of it, to one of three endings.
+Look around, talk to people, photograph what you find, and name what you are hunting. You are allowed to be wrong. Every case can end in more than one way, and not all of them are fights. The main story runs through all of it, to one of five endings.
 
 | | |
 | --- | --- |
 | ![The hybrid facing a watchman with an axe at the logging yard](bloodmoon/docs/images/fight.jpg) | ![Driving a forest road in the hunter's car](bloodmoon/docs/images/road.jpg) |
-| ![The Pruitts in the farmhouse kitchen](bloodmoon/docs/images/farmhouse.jpg) | ![The full wolf following a red scent trail toward the mill](bloodmoon/docs/images/scent.jpg) |
+| ![The manager of the Savings and Loan behind his desk, in a red room](bloodmoon/docs/images/bank.jpg) | ![Mill Row at night: dead warehouses, and an ice house that is still lit](bloodmoon/docs/images/mill_row.jpg) |
+| ![The cellar under the old school, with bottles hanging from the beams](bloodmoon/docs/images/cellar.jpg) | ![The full wolf following a red scent trail toward the mill](bloodmoon/docs/images/scent.jpg) |
 
 ## What is in it
 
-- A short, complete game: about an hour and a half by our estimate, with three cases, a main story and three endings
-- Two towns, a farm, a forest, a logging yard, a cave, and a weather station that has no weather
-- A car with a radio, day and night, weather, and people who keep their own hours, run from beasts and tell others
-- Twelve skills in three branches, and silver, salt, iron and wolfsbane to prepare with
+- A complete game: two to three hours by our estimate, with six cases, a main story and five endings
+- Two towns, a mill district, a farm, a forest, a logging yard, a cave, and a weather station that has no weather
+- Fighting that changes with your body: guard, grab and throw as a beast; revolver, sawn-off shotgun, hatchet and stakes as a human; and one quiet blow from behind for anyone
+- A car with a radio and a trunk, day and night, storms, and something different on the road each night
+- People who keep their own hours, run from beasts and tell others
+- Bounties from the sheriff's list, twelve papers to find, and a hotel room you can make into a workshop
+- Twelve skills in three branches, and silver, salt, iron, hawthorn and wolfsbane to prepare with
 - Keyboard and mouse or a controller, and saving that looks after itself
 
 ## Controls
@@ -63,6 +70,9 @@ Look around, talk to people, photograph what you find, and name what you are hun
 | Move, look | W A S D, mouse | Left stick, right stick |
 | Sprint, jump or climb, slide | Shift, Space, Ctrl or C (C on a Mac) | LB, A, B |
 | Use, attack, sense | E, left mouse button, F | X, RT, Y |
+| Aim as a human, guard as a beast | Hold the right mouse button | Hold LT |
+| Tool as a human, slam or howl as a beast | Q | D-pad down |
+| Next tool as a human, grab as a beast | R | Right stick click |
 | Human, hybrid, full wolf | 1, 2, 3 | D-pad left, up, right |
 | Journal, pause | J, Esc | Back, Start |
 
@@ -70,7 +80,7 @@ If you are lost, press **J**. The first page says what to do next. The full list
 
 ## Good to know
 
-This is version 0.7, a playtest.
+This is version 1.0.
 
 - People and beasts are stand-in models, and nobody speaks out loud. Scripts made all the sound and music.
 - A rare fault in the game engine's sound can close the game. It saves by itself as you go, so **Continue** should bring you back close to where you were.

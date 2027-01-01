@@ -661,7 +661,7 @@ shape = SubResource("BoxShape3D_fw3kl")
 
 [node name="OnlyWhen" type="Node" parent="WayOut"]
 script = ExtResource("8_7aml5")
-condition = "!has_files|stroud_done"
+condition = "!has_files|stroud_done|heard_plan"
 
 [node name="Cells" type="Node3D" parent="."]
 
@@ -1203,7 +1203,7 @@ script = ExtResource("41_o8psa")
 full_name = "Director Stroud"
 town = &"order"
 pose = &"Arms_Folded"
-condition = "has_files !stroud_gone"
+condition = "has_files !heard_plan"
 lingers = false
 fears_beasts = false
 
@@ -1211,7 +1211,7 @@ fears_beasts = false
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -1.4, 0.05, -2.2)
 script = ExtResource("42_chk1i")
 enemy = ExtResource("43_jlkgy")
-condition = "has_files !stroud_done"
+condition = "has_files !stroud_done !heard_plan"
 starts_on = &"stroud_turns"
 stands_for = NodePath("../Stroud")
 then = "stroud_beaten stroud_done humanity-2 standing.order-20"

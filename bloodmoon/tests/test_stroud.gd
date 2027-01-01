@@ -43,6 +43,9 @@ func test_she_is_only_there_once_the_files_are_read() -> void:
 	await _open(READ)
 	check(_shown("Stroud") and not _shown("WayOut") and _shown("HeldDoor"), "she should be in front of the door after")
 	check(_shown("Vent"), "and the vent should still be a way out")
+	_map.free()
+	await _open(READ + " heard_plan")
+	check(not _shown("Stroud") and _shown("WayOut"), "and she doesn't stand there for ever")
 
 
 func test_she_can_be_argued_round_by_someone_who_read_everything() -> void:

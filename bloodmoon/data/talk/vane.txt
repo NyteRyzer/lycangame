@@ -54,8 +54,24 @@ do ending_paid tell:ending
 > Whitcomb's face goes on smiling. It's the only part of him that does.
 VANE: That's on a piece of paper, in a locked
 VANE: room.
+? Get out of him -> out
+? You signed it too. It's due -> due {clue:price_diary heard_names}
+
+[out]
 > The man in the chair falls forward. What stands up out of him had been folded a good deal smaller than it is.
 do sallow_named tell:sallow_out
+-> end
+
+[due]
+> You put the deed on the blotter and turn it round, the way he does. There's a line at the bottom for the lender. He'd filled it in himself. He must have been so sure.
+VANE: That's only a formality. Nobody reads as far as
+> He reads it. It takes him some time. He's the only one in this building who ever read the small type, and there's nothing in it about what happens to him.
+? Paid in full -> paid
+
+[paid]
+VANE: I had it a moment ago. What was it? What was it that you called me?
+> Nobody tells him. There's a smell like a match put out, and the blinds go up by themselves, and it's only Harold Whitcomb, sliding off his chair.
+do sallow_named sallow_gone sallow_paid whitcomb_saved humanity+6
 -> end
 
 [fight]

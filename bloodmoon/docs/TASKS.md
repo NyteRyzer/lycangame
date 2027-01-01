@@ -63,11 +63,19 @@ The roadmap is in the [game bible](GAME_BIBLE.md), section 12.
 - [x] Sound, music, and a car radio that keeps up with the story
 - [ ] Owner plays it through
 
+## Version 1.0: the rest of the bible (done)
+
+- [x] Three cases with new creatures: The Night Shift, The Long Sleep, Easy Terms. Each has a way that isn't a fight
+- [x] Mill Row, the ice house, the root cellar under the old school, and the Savings & Loan
+- [x] Marian Stroud, who runs the Order, and two more endings: leading the pack, and signing it all away
+- [x] Guard, grab, slam and howl; shotgun, hatchet, stakes; a blow from behind
+- [x] The car's trunk, a room to improve, things to build that last, and twelve papers
+- [x] Storms, things on the road at night, and the sheriff's list
+
 ### Known gaps
 
 - **Models of people and beasts are stand-ins**, and so are the idle, walk and sprint.
 - **Nobody has listened to the sound.** It was made and measured by scripts: levels, tuning and loops. How it feels is for ears to say.
 - **Nobody speaks.** Every line is written out; the radio murmurs under its text.
 - **Frame rate on a real Mac is unmeasured.** Low graphics is there if it is needed.
-- **From the bible, not in the game:** vampires, witches and demons; the car as a store for supplies; improving a safe house; grabbing in a fight.
 - The county is one compact map, not the seamless county of the bible's long-term plan.

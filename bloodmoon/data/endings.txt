@@ -45,6 +45,7 @@
 {edith_beaten} Edith Crane went to her sister's on the coast. She left the village a box of lesson books, and a note about locking up.
 {!sleepers_awake} There are seven cots at St. Brendan's now. Father Moss has started to leave the candles lit, so that it won't be dark for them if they wake.
 {whitcomb_saved} Harold Whitcomb put a new roof on the Savings & Loan, and paid cash. There's a card in the window, in very large type, and all it says is READ IT FIRST.
+{sallow_paid} There's a man at the Ashford bus station most evenings, in a good dark suit, who asks people very politely whether they happen to know what he's called.
 {whitcomb_dead} The Savings & Loan is a shoe store now. It's always warm in there. The shoes don't sell.
 {!sallow_gone !ending_paid} By Christmas there were eleven people in Ashford who didn't look round when they were called. They all bank at the same place. It's open late.
 {case:night_shift=closed !ash_dead} The ice house on Mill Row still runs nights. There's a card in the rack with a line ruled under it, and nobody has taken down the name.

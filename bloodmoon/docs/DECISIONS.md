@@ -10,6 +10,7 @@
 | 2026-12-31 | Make a macOS build for playtesting |
 | 2026-12-31 | A main menu, and a better transformation |
 | 2026-12-31 | Finish every milestone, then play the whole game for bugs, then make the macOS build |
+| 2027-01-01 | Finish the rest of the game: everything in the bible that version 0.7 did not have |
 
 ## Proposals, not canon
 
@@ -32,7 +33,14 @@ The prototype needed names, words and rules in places the bible leaves open. Eac
 | The Order has always known that the change can be undone, and uses the infected as trackers | `data/talk/files_done.txt`, the station |
 | The cure: blood of the wolf that did the scratching, alive, under a full moon | `data/talk/wade.txt` |
 | That wolf is Elias Mercer, the hunter's old partner, thought dead for two years | `data/talk/mercer.txt` |
-| Three endings: cured, living with it, or going with Mercer | `data/endings.txt` |
+| Five endings: cured, living with it, going with Mercer, leading the pack in his place, or signing the wolf and one's own name away | `data/endings.txt` |
+| Conrad Ash has run the night shift at the ice house since 1911 on cattle blood, and turned Gus Pike out of pity. He can be left to go on | `data/talk/ash.txt` |
+| A vampire gets up again unless it is staked with hawthorn, and what it made doesn't outlast it | `data/cases/night_shift.txt` |
+| Edith Crane, retired teacher, tied every door in Hollow Creek shut against the wolf, and the sleepers are what it costs | `data/talk/edith.txt` |
+| A witch can't be hurt while her bottles hang. Her hexes wear down control more than health | `data/creatures/edith.tres`, `affliction.gd` |
+| A demon called Orrin Sallow lends money against names, and wears the manager of the Savings & Loan. Called by its name it has to get out of him | `data/talk/vane.txt` |
+| Marian Stroud runs the Order. She hides the cure because in 1987 a rumor of one made sixty people stop coming in, and forty-one others died | `data/papers.txt`, `data/talk/stroud.txt` |
+| A blow from behind, unseen, counts four times | `data/forms/` |
 | Wade Tully, a hunter who left the Order; Sheriff Dale Haskins; Marcy Bell at WHCR 88.7; Nell, Carl and Tom Pruitt; Leonard Voss; Ada Marsh, who died on October 18, 1957 | `data/talk/` |
 | The lodger: a shapeshifter that took Carl Pruitt's place for a month and did the dishes | `data/cases/lodger.txt` |
 | Infection moves on when the first case is closed, and again when Wade explains the cure. Each stage has a dream | `data/talk/bed.txt` |
