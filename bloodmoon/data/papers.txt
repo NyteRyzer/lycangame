@@ -1,0 +1,73 @@
+# The twelve papers. A blank line starts a new page when one is read on the spot.
+
+[paper guest_book]
+title: Hotel Ashford, the guest book
+October 30, 2004. Room 6. Two gentlemen, one night, paid in new bills. Names given: Mercer, and "the other one's with the car".
+
+Asked for a quiet room. Asked if the window locked. The tall one checked the stove, and there isn't a stove.
+
+[paper editorial]
+title: The Ashford Ledger, a letter
+Sir: Three people are gone since August and this paper has run the notice beside the coupons. My father kept a list of the full moons in his desk. I thought it was for fishing.
+
+Name withheld, because you all know it. I have moved the list to the kitchen, where people can see it.
+
+[paper foreman]
+title: Blackwood mill, the foreman's book
+July 9, 1946. Two men down the flume after the saw-dog and only the dog came back. It won't go near me now, and I'm the one who feeds it.
+
+July 10. Paid off the night crew. Told the owners it was a cave-in. Nailed the lower hatch. Used the long nails.
+
+[paper fan_mail]
+title: A card to WHCR
+Dear Marcy, I am nine. I like the lady who does the weather at 9:14 better than the man in the daytime. She sounds like she is smiling on purpose.
+
+Can you ask her to do my birthday? It is October 18. My grandpa says she would be good at that one.
+
+[paper parish]
+title: St. Brendan's, a note in the register
+To whoever has this after me. We ring for the dead here, one stroke for each year. In 1957 I rang nineteen, and something up by the mast rang twentieth.
+
+I did not write it in the book. I am writing it behind the book.
+
+[paper store_credit]
+title: Kettering's, on account
+E. Crane. Red wool, 9 skeins. Nails, 2 lb. Cork stoppers, a gross. Salt: she brought it back. Said it was no use to her.
+
+Paid in full, in eggs. Always did pay, Miss Crane. Taught me long division and never let me thank her for it.
+
+[paper dishes]
+title: Nell Pruitt's list
+Things he does right: shuts the gate. Kisses me left side. Knows about the baby. Hums.
+
+Things he does wrong: none. I have been writing this list for three weeks and it is none. I was married to him for thirty-one years, and it was never none.
+
+[paper tally]
+title: Wade's tally
+Eleven strokes on the lid of a cigar box, and eleven first names. Some have a town after them, and one has a drawing of a hat.
+
+Under the last one, in newer ink: I asked each of them if they were sorry. I had that the wrong way round.
+
+[paper stroud_memo]
+title: North Ridge, a memorandum
+From M. Stroud. In 1987 a page like the one in Records got loose in Duluth. Sixty people who had been turning themselves in stopped. They hid, and waited for a cure. By spring, forty-one others were dead who had never been scratched at all.
+
+I knew nine of them. So no, we don't tell them. I don't ask anyone to like it. I ask them to count.
+
+[paper practice]
+title: Out of the cave, in four kinds of handwriting
+I'm home, Nell. I'm home Nell. Nell, I'm home! Home, I'm Nell. I am home. Something smells good. Something smells. Good.
+
+Thirty-one years in May. In May it will be. Nobody has ever said anything to me that was so nice as good night.
+
+[paper drovers]
+title: Mill Row, chalked inside a boxcar and copied out
+Don't sleep in the ice house. It's warm and there's a cot and the old man is polite. He'll ask if he may come in. It's his own building. Ask yourself why he'd ask.
+
+If you've already said yes, hawthorn grows by the siding. - B.
+
+[paper overdraft]
+title: A letter from the Savings & Loan
+Dear Mr. Lowe, Thank you for settling your account. You will find that you do not remember with what. This is usual.
+
+If anyone should call you by a word you do not recognize, it may have been yours. Please do not write to us about it. Yours ever, as always, and since before you were born.

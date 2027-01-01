@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/costume.gd" id="1_g8ks7"]
+[ext_resource type="Texture2D" path="res://assets/characters/people/woman_skin_dark.png" id="2_b1sjf"]
+[ext_resource type="PackedScene" path="res://assets/characters/people/woman.glb" id="3_oqsg7"]
+
+[node name="SleeperB" type="Node3D"]
+script = ExtResource("1_g8ks7")
+tints = Dictionary[StringName, Color]({
+&"Belt": Color(0.16, 0.11, 0.08, 1),
+&"Eyebrows": Color(0.2, 0.16, 0.14, 1),
+&"Long": Color(0.2, 0.16, 0.14, 1),
+&"Pants": Color(0.5, 0.5, 0.6, 1),
+&"Shirt": Color(0.85, 0.7, 0.75, 1)
+})
+wears = Array[StringName]([&"Shirt", &"Pants", &"Long", &"Belt", &"Legs"])
+skin = ExtResource("2_b1sjf")
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("3_oqsg7")]
+transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, 0, 0, 0)

@@ -1,0 +1,113 @@
+[gd_resource type="Resource" script_class="CreatureConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_config.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/forms/form_config.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/ai/creature_config.gd" id="3"]
+[ext_resource type="PackedScene" path="res://assets/characters/people/ash.tscn" id="4"]
+
+[sub_resource type="Resource" id="blow_0"]
+script = ExtResource("1")
+clip = &"Swing_R"
+time = 0.72
+hit_from = 0.3
+hit_until = 0.44
+power = 1.5
+weight = 0.8
+reach = 1.0
+height = 1.25
+width = 0.5
+step = 1.1
+
+[sub_resource type="Resource" id="blow_1"]
+script = ExtResource("1")
+clip = &"Swing_L"
+time = 0.72
+hit_from = 0.3
+hit_until = 0.44
+power = 1.5
+weight = 0.8
+reach = 1.0
+height = 1.25
+width = 0.5
+step = 1.1
+
+[sub_resource type="Resource" id="blow_2"]
+script = ExtResource("1")
+clip = &"Scratch"
+time = 0.72
+hit_from = 0.3
+hit_until = 0.44
+power = 1.5
+weight = 0.8
+reach = 1.0
+height = 1.25
+width = 0.5
+step = 1.1
+
+[sub_resource type="Resource" id="blow_3"]
+script = ExtResource("1")
+clip = &"Lunge"
+time = 1.0
+hit_from = 0.35
+hit_until = 0.75
+power = 2.2
+weight = 1.4
+reach = 0.9
+height = 1.15
+width = 0.55
+leap = Vector2(9.0, 3.2)
+leap_at = 0.34
+
+[sub_resource type="Resource" id="body"]
+script = ExtResource("2")
+display_name = "Conrad Ash"
+model = ExtResource("4")
+walk_speed = 1.6
+sprint_speed = 6.4
+acceleration = 12.0
+deceleration = 14.0
+turn_speed = 7.5
+healing = 0.0
+footing = 4.2
+clips = Dictionary[StringName, StringName]({
+&"fall": &"Fall",
+&"hurt": &"Hurt",
+&"idle": &"Idle",
+&"land": &"Jump_Land",
+&"sprint": &"Sprint",
+&"walk": &"Walk"
+})
+attacks = Array[ExtResource("1")]([SubResource("blow_0"), SubResource("blow_1"), SubResource("blow_2")])
+running_attack = SubResource("blow_3")
+
+[resource]
+script = ExtResource("3")
+display_name = "Conrad Ash"
+body = SubResource("body")
+throat = &"pale"
+health = 24.0
+rises_after = 9.0
+drinks = 1.8
+blinks_every = 2.4
+sight = 30.0
+sight_angle = 180.0
+notice_time = 0.2
+hearing = 1.8
+rest = Vector2(0.7, 1.4)
+combo = 3
+circles_at = 4.0
+leaps_from = Vector2(3.0, 8.0)
+leap_rest = 4.5
+rages_below = 0.4
+held_below = 0.3
+takes = Dictionary[StringName, float]({
+&"iron": 0.9,
+&"lead": 0.35,
+&"silver": 1.1,
+&"wood": 1.6
+})
+ended_by = Array[StringName]([&"wood"])
+words = Dictionary[StringName, String]({
+&"hunting": "Ninety-five years I've kept the peace here.",
+&"searching": "I built this place. You won't hide in it."
+})

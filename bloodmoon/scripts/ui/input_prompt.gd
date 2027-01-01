@@ -48,7 +48,7 @@ static func label_for(action: StringName, on_pad: bool) -> String:
 
 
 ## Every control as [button, what it does]. Leave `sense` empty to leave that row out.
-static func controls(on_pad: bool, sense: String) -> Array[PackedStringArray]:
+static func controls(on_pad: bool, sense: String, beast := false) -> Array[PackedStringArray]:
 	var keys := " ".join([&"move_forward", &"move_left", &"move_back", &"move_right"].map(label_for.bind(on_pad)))
 	var rows: Array[PackedStringArray] = [
 		["Left stick" if on_pad else keys, "Move"],
@@ -57,7 +57,8 @@ static func controls(on_pad: bool, sense: String) -> Array[PackedStringArray]:
 	var names: Dictionary[StringName, String] = {
 		&"sprint": "Sprint", &"jump": "Jump or climb", &"dodge": "Slide. Handbrake when driving", &"interact": "Use",
 		&"attack": "Attack", &"sense": sense + ". Radio when driving" if sense else "", &"form_wheel": "Change form",
-		&"use_tool": "Use tool", &"next_tool": "Next tool", &"aim": "Aim", &"journal": "Journal",
+		&"use_tool": "Strike all around" if beast else "Use tool", &"next_tool": "Grab" if beast else "Next tool",
+		&"aim": "Guard" if beast else "Aim", &"journal": "Journal",
 	}
 	for action in names:
 		if names[action] != "":

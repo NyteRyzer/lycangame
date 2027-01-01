@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/costume.gd" id="1_80ixg"]
+[ext_resource type="PackedScene" path="res://assets/characters/people/man.glb" id="2_1rqjg"]
+[ext_resource type="PackedScene" path="res://assets/environments/props/beanie.glb" id="3_a56dq"]
+
+[node name="Benny" type="Node3D"]
+script = ExtResource("1_80ixg")
+tints = Dictionary[StringName, Color]({
+&"Beard": Color(1.1, 1, 0.9, 1),
+&"Belt": Color(0.16, 0.11, 0.08, 1),
+&"Body": Color(0.92, 0.88, 0.86, 1),
+&"Boots": Color(0.28, 0.22, 0.18, 1),
+&"Eyebrows": Color(0.9, 0.8, 0.7, 1),
+&"Hem": Color(0.26, 0.27, 0.2, 1),
+&"Jacket": Color(0.26, 0.27, 0.2, 1),
+&"Legs": Color(0.92, 0.88, 0.86, 1),
+&"Pants": Color(0.26, 0.24, 0.22, 1),
+&"Shirt": Color(0.45, 0.4, 0.34, 1)
+})
+wears = Array[StringName]([&"Shirt", &"Jacket", &"Pants", &"Boots", &"Beard", &"Hem"])
+worn = Dictionary[StringName, StringName]({
+&"Beanie": &"Head"
+})
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("2_1rqjg")]
+transform = Transform3D(0.98, 0, 0, 0, 0.98, 0, 0, 0, 0.98, 0, 0, 0)
+
+[node name="Beanie" type="Node3D" parent="." instance=ExtResource("3_a56dq")]
+transform = Transform3D(1, 0, 0, 0, 0.99680173, 0.07991469, 0, -0.07991469, 0.99680173, 0, 0.112, 0.022)

@@ -14,7 +14,6 @@ const PITCH_LIMIT := deg_to_rad(65.0)
 @export var mouse_sensitivity := 0.0022
 ## Radians per second with the stick held over.
 @export var stick_sensitivity := Vector2(3.4, 2.3)
-@export var invert_y := false
 
 var yaw := 0.0
 ## Positive looks up.
@@ -53,7 +52,12 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	var motion := event as InputEventMouseMotion
 	if motion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		apply_look(Vector2(motion.screen_relative.x, -motion.screen_relative.y) * mouse_sensitivity)
+		look_by(Vector2(motion.screen_relative.x, -motion.screen_relative.y) * mouse_sensitivity)
+
+
+## Turns the view the way the player likes it: see LookSettings.
+func look_by(amount: Vector2) -> void:
+	apply_look(amount * LookSettings.speed * Vector2(1.0, -1.0 if LookSettings.inverted else 1.0))
 
 
 ## Turns the view, in radians. Positive x turns right, positive y looks up.
@@ -61,13 +65,13 @@ func apply_look(amount: Vector2) -> void:
 	if _player.choosing:  # the same stick and mouse are pointing at a form
 		return
 	yaw = wrapf(yaw - amount.x, -PI, PI)
-	pitch = clampf(pitch + (-amount.y if invert_y else amount.y), -PITCH_LIMIT, PITCH_LIMIT)
+	pitch = clampf(pitch + amount.y, -PITCH_LIMIT, PITCH_LIMIT)
 	_player.view_yaw = yaw
 
 
 func _process(delta: float) -> void:
 	var stick := Input.get_vector(&"look_left", &"look_right", &"look_down", &"look_up")
-	apply_look(stick * stick.length() * stick_sensitivity * delta)
+	look_by(stick * stick.length() * stick_sensitivity * delta)
 	_follow(delta)
 
 

@@ -419,6 +419,17 @@ def make_chop(library, rig, stand):
     return raise_it[:-1] + chop + through([(0, chop[-1]), (0.35, stand)])[1:]
 
 
+def make_stake(library, rig, stand):
+    """Down on one knee over something, with all the weight on the one hand."""
+    low = strike(library, rig, "Farm_PlantSeed", 0.0, 3.0)
+    low = min(low, key=lambda p: p.hips[1])
+    high = low.copy()
+    for bone in ("spine_02", "spine_03"):
+        high.bend(bone, rot("x", -16))
+    high.bend("upperarm_r", rot("x", -70))
+    return ground(through([(0, stand), (0.34, high), (0.50, high), (0.60, low), (0.95, low), (1.35, stand)]))
+
+
 def make_change_in(library, rig, stand):
     """Comes to on hands and knees and gets up."""
     poses = [p.copy() for p in read_clip(library, rig, "LayToIdle")[22:]]
@@ -909,6 +920,9 @@ def main(packs):
     out.clip("Fall", make_fall(library, rig, idle[0]))
     out.clip("Chop", make_chop(library, rig, idle[0]))
     out.clip("Axe_Leap", strike(library, rig, "Sword_Regular_C", 0.0, 1.35))
+    out.clip("Swing_R", strike(library, rig, "Sword_Regular_A", 0.0, 0.42) + through([(0, strike(library, rig, "Sword_Regular_A", 0.0, 0.42)[-1]), (0.25, idle[0])])[1:])
+    out.clip("Swing_L", strike(library, rig, "Sword_Regular_B", 0.0, 0.45) + through([(0, strike(library, rig, "Sword_Regular_B", 0.0, 0.45)[-1]), (0.25, idle[0])])[1:])
+    out.clip("Stake", make_stake(library, rig, idle[0]))
     out.clip("Change_Out", make_change_out(library, rig, idle[0]))
     out.clip("Change_In", make_change_in(library, rig, idle[0]))
     out.glb.save(os.path.join(OUT, "hunter.glb"))

@@ -383,6 +383,15 @@ def beastly(pose, rig, hunter, crouch=0.05, lean=1.2, wide=1.12, claws=1.0, jaw=
     return p
 
 
+def both_arms(pose, side):
+    """The pose with the arm on `side` ("l" or "r") done by both."""
+    p, other = pose.copy(), pose.mirrored()
+    for name in p.turn:
+        if name.endswith("_r" if side == "l" else "_l") and not name.startswith(("thigh", "calf", "foot", "ball")):
+            p.turn[name] = other.turn[name]
+    return p
+
+
 def build_hybrid(packs):
     human.OUT = os.path.join(CHARACTERS, "hybrid")
     os.makedirs(human.OUT, exist_ok=True)
@@ -425,6 +434,24 @@ def build_hybrid(packs):
         up = np.clip(min((i / FPS - 0.36) / 0.2, (1.2 - i / FPS) / 0.25), 0, 1)
         clips["Change_In"].append(beastly(p, rig, hunter, lean=1.2 - 1.3 * up, jaw=-12 + 34 * up + 3 * up * np.sin(i * 2.1), nod=34 * up, claws=1 - 0.5 * up))
     clips["Roar"] = clips["Change_In"][8:]
+    # Close fighting: both forearms up, both fists into the ground, and a man held up and thrown.
+    shielded = both_arms(human.strike(library, hunter, "Idle_Shield_Loop", 0.0, 0.1)[0], "l")
+    fists = both_arms(crouched, "l")
+    clips["Guard_Loop"] = beast(human.through([(0, shielded), (0.6, shielded.blend(stand, 0.06)), (1.2, shielded)]), crouch=0.14, lean=1.35, jaw=4, nod=6)
+    clips["Pound"] = []
+    for i, p in enumerate(human.through([(0, stand), (0.26, risen), (0.40, risen), (0.52, fists), (0.74, fists), (1.1, stand)])):
+        up = np.clip(min((i / FPS - 0.05) / 0.2, (0.48 - i / FPS) / 0.1), 0, 1)
+        clips["Pound"].append(beastly(p, rig, hunter, lean=1.2 - 1.3 * up, jaw=-6 + 30 * up, nod=26 * up, claws=1 - 0.5 * up))
+    def reaching(up, lean):  # both arms out in front, hands this many degrees above hanging
+        p = stand.copy()
+        for side, sign in (("l", 1), ("r", -1)):
+            p.bend(f"upperarm_{side}", rot("x", -up) @ rot("z", -6 * sign))
+            p.bend(f"lowerarm_{side}", rot("x", -12))
+        for bone in ("spine_01", "spine_02", "spine_03"):
+            p.bend(bone, rot("x", lean / 3))
+        return p
+    clips["Grab"] = beast(human.through([(0, stand), (0.14, reaching(78, 24)), (0.32, reaching(74, 14)), (0.62, reaching(112, -12))]), jaw=14, nod=8)
+    clips["Throw"] = beast(human.through([(0, reaching(112, -12)), (0.12, reaching(128, -24)), (0.24, reaching(66, 34)), (0.42, reaching(50, 30)), (0.85, stand)]), jaw=18, nod=8)
     for name, poses in clips.items():
         out.clip(name, poses)
     out.glb.save(os.path.join(human.OUT, "hybrid.glb"))
@@ -614,6 +641,10 @@ def wolf_clips(rig):
             **paws(fl=(0.08, 0, 0.22, 8, 0), fr=(-0.06, 0, 0.10, 8, 0), hl=(0.10, 0, 0.16, -30, 0), hr=(-0.08, 0, 0.10, -30, 0))}
     lain = {"y": -0.50, "pelvis": -2, "chest": -7, "neck": -66, "head": -12, "roll": 14, "look": 12, "jaw": -4, "ears": -24, "tail": -26,
             **paws(fl=(0.12, 0, 0.36, 10, 0), fr=(-0.10, 0, 0.26, 10, 0), hl=(0.16, 0, 0.24, -30, 0), hr=(-0.12, 0, 0.18, -30, 0))}
+    bristle = {"y": -0.15, "z": -0.04, "pelvis": 6, "chest": -8, "neck": -22, "head": 8, "jaw": 12, "ears": -38, "tail": 12,
+               **paws(fl=(0.05, 0, 0.10, 0, 0), fr=(-0.05, 0, 0.04, 0, 0), hl=(0.05, 0, -0.06, -6, 0), hr=(-0.05, 0, 0.04, -6, 0))}
+    shake_l = {"y": -0.10, "z": 0.05, "pelvis": 4, "chest": 6, "neck": -2, "head": 6, "look": 48, "roll": 13, "jaw": 4, "ears": -36, "tail": -10}
+    shake_r = {**shake_l, "look": -48, "roll": -13}
     howl = {"y": -0.02, "pelvis": 4, "chest": 15, "neck": 26, "head": 58, "jaw": 12, "ears": -30, "tail": -10}
     return {
         "Idle_Loop": (idle, 1), "Walk_Loop": (walk, 1), "Sprint_Loop": (run, fine),
@@ -627,6 +658,10 @@ def wolf_clips(rig):
         "Bite": (keyed(rig, [(0, {}), (0.12, coil), (0.23, snap_open), (0.29, snap_shut), (0.36, snap_shut), (0.60, {})]), 1),
         "Swipe": (keyed(rig, [(0, {}), (0.14, wind_up), (0.25, swipe), (0.33, swipe), (0.60, {})]), 1),
         "Pounce": (keyed(rig, [(0, gather), (0.12, fangs), (0.70, fangs)]), 1),
+        "Guard_Loop": (keyed(rig, [(0, bristle), (0.5, {**bristle, "jaw": 17, "y": -0.16}), (1.0, bristle)], True), 1),
+        "Howl": (keyed(rig, [(0, {}), (0.10, gather), (0.34, howl), (0.95, {**howl, "jaw": 20}), (1.25, {})]), 1),
+        "Grab": (keyed(rig, [(0, {}), (0.10, coil), (0.20, snap_open), (0.27, snap_shut), (0.40, shake_l)]), 1),
+        "Shake": (keyed(rig, [(0, shake_l), (0.14, shake_r), (0.28, shake_l), (0.42, shake_r), (0.56, shake_l), (0.70, shake_r), (0.84, {**shake_l, "look": 62, "jaw": 20}), (1.10, {})]), 1),
         "Hurt": (keyed(rig, [(0, {}), (0.08, flinch), (0.20, flinch), (0.48, {})]), 1),
         "Fall": (keyed(rig, [(0, {}), (0.10, flinch), (0.42, sink), (0.62, lain), (0.72, {**lain, "y": -0.45}), (0.90, lain)]), 1),
         "Change_Out": (keyed(rig, [(0, {}), (0.18, shudder), (0.30, curl), (0.42, wrench), (0.50, wrench), (0.64, curl), (0.80, wrench_2), (0.88, wrench_2), (1.02, shudder), (1.20, curl)]), 1),

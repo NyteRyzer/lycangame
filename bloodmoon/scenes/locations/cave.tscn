@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=4]
+[gd_scene load_steps=20 format=4]
 
 [ext_resource type="Material" path="res://assets/materials/rock.tres" id="1_yq1b0"]
 [ext_resource type="Material" path="res://assets/materials/window_dark.tres" id="2_8g24w"]
@@ -9,18 +9,10 @@
 [ext_resource type="PackedScene" path="res://assets/environments/props/bones.glb" id="7_gsf7n"]
 [ext_resource type="PackedScene" path="res://assets/environments/props/tin_box.glb" id="8_1lrol"]
 [ext_resource type="PackedScene" path="res://scenes/people/real_carl.tscn" id="9_43oer"]
-[ext_resource type="Script" path="res://scripts/people/resident.gd" id="10_nw8w2"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="11_d01lf"]
-[ext_resource type="Script" path="res://scripts/player/player.gd" id="12_5lcju"]
-[ext_resource type="PackedScene" path="res://scenes/effects/change_burst.tscn" id="13_v5gtn"]
-[ext_resource type="PackedScene" path="res://scenes/effects/ground_burst.tscn" id="14_a0t3a"]
-[ext_resource type="PackedScene" path="res://scenes/effects/hit_burst.tscn" id="15_w8ilb"]
-[ext_resource type="Script" path="res://scripts/forms/form_config.gd" id="16_l5hky"]
-[ext_resource type="Resource" path="res://data/forms/human.tres" id="17_du7yx"]
-[ext_resource type="Resource" path="res://data/forms/hybrid.tres" id="18_r0qjb"]
-[ext_resource type="Resource" path="res://data/forms/wolf.tres" id="19_8ygxc"]
+[ext_resource type="PackedScene" path="res://scenes/world/paper.tscn" id="12_t4mx3"]
+[ext_resource type="Script" path="res://scripts/quests/paper_spot.gd" id="13_emj8c"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="20_ej0sn"]
-[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="21_pm2tf"]
 
 [sub_resource type="Environment" id="Environment_m3w7t"]
 background_mode = 1
@@ -122,7 +114,7 @@ needs = 0
 [node name="Shape" type="CollisionShape3D" parent="WayOut/Interactable"]
 shape = SubResource("BoxShape3D_cbxt4")
 
-[node name="Candles" type="Node3D" parent="." instance=ExtResource("5_8bflb")]
+[node name="Candles" parent="." instance=ExtResource("5_8bflb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, -0.75, -24.3)
 
 [node name="Candles2" type="OmniLight3D" parent="."]
@@ -137,7 +129,7 @@ distance_fade_shadow = 26.0
 distance_fade_length = 14.0
 omni_range = 8.0
 
-[node name="Candles3" type="Node3D" parent="." instance=ExtResource("5_8bflb")]
+[node name="Candles3" parent="." instance=ExtResource("5_8bflb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, -0.72, -28.6)
 
 [node name="Candles4" type="OmniLight3D" parent="."]
@@ -161,45 +153,33 @@ distance_fade_begin = 48.0
 distance_fade_shadow = 26.0
 distance_fade_length = 14.0
 
-[node name="ShedSkin" type="Node3D" parent="." instance=ExtResource("6_wfpiw")]
+[node name="ShedSkin" parent="." instance=ExtResource("6_wfpiw")]
 transform = Transform3D(0.64278764, 0, 0.76604444, 0, 1, 0, -0.76604444, 0, 0.64278764, 1.4, -0.5, -18.6)
 
-[node name="ShedSkin2" type="Node3D" parent="." instance=ExtResource("6_wfpiw")]
+[node name="ShedSkin2" parent="." instance=ExtResource("6_wfpiw")]
 transform = Transform3D(-0.64278764, 0, 0.76604444, 0, 1, 0, -0.76604444, 0, -0.64278764, -5.6, -0.76, -27.5)
 
-[node name="Bones" type="Node3D" parent="." instance=ExtResource("7_gsf7n")]
+[node name="Bones" parent="." instance=ExtResource("7_gsf7n")]
 transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -1.4, -0.75, -27.3)
 
-[node name="TinBox" type="Node3D" parent="." instance=ExtResource("8_1lrol")]
+[node name="TinBox" parent="." instance=ExtResource("8_1lrol")]
 transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, -3.4, -0.75, -23.2)
 
-[node name="Carl" type="CharacterBody3D" parent="." instance=ExtResource("9_43oer")]
+[node name="Carl" parent="." instance=ExtResource("9_43oer")]
 transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, -4.6, -0.78, -26.4)
-collision_layer = 16
-collision_mask = 17
-floor_max_angle = 0.8
-floor_snap_length = 0.36
-script = ExtResource("10_nw8w2")
-full_name = "Carl Pruitt"
-pose = &"Sit_Floor"
 condition = "!carl_home"
-fears_beasts = false
 
 [node name="FromPasture" type="Marker3D" parent="." groups=["arrivals"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -0.4)
 
-[node name="Player" type="CharacterBody3D" parent="." instance=ExtResource("11_d01lf")]
+[node name="Player" parent="." instance=ExtResource("11_d01lf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -0.4)
-collision_layer = 2
-collision_mask = 17
-floor_max_angle = 0.8
-floor_snap_length = 0.36
-script = ExtResource("12_5lcju")
-change_effect = ExtResource("13_v5gtn")
-burst_effect = ExtResource("14_a0t3a")
-hit_effect = ExtResource("15_w8ilb")
-forms = Array[ExtResource("16_l5hky")]([ExtResource("17_du7yx"), ExtResource("18_r0qjb"), ExtResource("19_8ygxc")])
 
-[node name="Hud" type="CanvasLayer" parent="." groups=["hud"] instance=ExtResource("20_ej0sn")]
-process_mode = 3
-script = ExtResource("21_pm2tf")
+[node name="Hud" parent="." instance=ExtResource("20_ej0sn")]
+
+[node name="More" type="Node3D" parent="."]
+
+[node name="Paper" type="Node3D" parent="More" instance=ExtResource("12_t4mx3")]
+transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659258, -3, -0.76, -24.1)
+script = ExtResource("13_emj8c")
+paper = &"practice"

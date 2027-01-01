@@ -18,6 +18,11 @@ func update(delta: float) -> void:
 
 	if player.intent.interact and player.interactor.use_current():
 		return
+	if player.intent.attack and player.is_human() and player.toolbelt.current() == &"stake":
+		var under := StakeState.beside(player)
+		if under:
+			player.change_state(&"stake", under)
+			return
 	if player.intent.attack and not form.attacks.is_empty():
 		var running := form.running_attack != null and player.horizontal_speed() > lerpf(form.walk_speed, form.sprint_speed, 0.6)
 		player.change_state(&"attack", true if running else 0)

@@ -1,0 +1,4 @@
+# What the county says about tonight. Work in progress.
+[start]
+> Static, and then the county, talking to itself.
+-> end

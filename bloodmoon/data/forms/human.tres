@@ -52,6 +52,7 @@ clips = Dictionary[StringName, StringName]({
 &"slide_exit": &"Slide_Exit",
 &"slide_start": &"Slide_Start",
 &"sprint": &"Sprint",
+&"stake": &"Stake",
 &"walk": &"Walk"
 })
 attacks = Array[ExtResource("3")]([SubResource("punch_r"), SubResource("punch_l")])

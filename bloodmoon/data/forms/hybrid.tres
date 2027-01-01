@@ -54,6 +54,18 @@ height = 0.9
 width = 1.0
 leap = Vector2(8.0, 4.6)
 
+[sub_resource type="Resource" id="pound"]
+script = ExtResource("3")
+clip = &"Pound"
+time = 1.1
+hit_from = 0.5
+hit_until = 0.56
+power = 2.4
+weight = 2.2
+reach = 3.1
+height = 0.9
+step = 0.0
+
 [resource]
 script = ExtResource("1")
 display_name = "Hybrid"
@@ -101,10 +113,17 @@ clips = Dictionary[StringName, StringName]({
 &"slide_exit": &"Dart_End",
 &"slide_start": &"Dart_Start",
 &"sprint": &"Sprint",
+&"guard": &"Guard",
+&"grab": &"Grab",
+&"throw": &"Throw",
 &"walk": &"Walk"
 })
 attacks = Array[ExtResource("3")]([SubResource("claw_r"), SubResource("claw_l"), SubResource("slam")])
 running_attack = SubResource("slam_run")
+around = SubResource("pound")
+around_cost = 15.0
+frightens = 5.0
+grasp = 1.5
 sense = ExtResource("4")
 strain = Dictionary[StringName, float]({
 &"hand_l": 0.8,

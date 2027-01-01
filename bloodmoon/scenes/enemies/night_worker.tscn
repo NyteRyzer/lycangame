@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/enemies/watchman.tscn" id="1"]
+[ext_resource type="Resource" path="res://data/creatures/night_worker.tres" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/effects/change_burst.tscn" id="3"]
+
+[node name="NightWorker" instance=ExtResource("1")]
+creature = ExtResource("2")
+change_effect = ExtResource("3")

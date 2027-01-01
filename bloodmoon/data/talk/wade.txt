@@ -27,6 +27,7 @@ WADE: Still on two feet. Good.
 ? How do I get into North Ridge? -> way {!has_files}
 ? I've been inside North Ridge -> plan {has_files}
 ? Got anything to trade? -> trade {!wade_gift}
+? What's that on the wall? -> shotgun {!wade_shotgun wade_gift}
 ? Later -> end
 
 [read]
@@ -50,6 +51,12 @@ do heard_lodger heard_dead_air
 [trade]
 WADE: Take this. Medicine for people like us, the kind they don't give you a leaflet with. Wolfsbane and a vial, that's all it is. You can make your own.
 do wade_gift item:suppressant item:vial+2 lore:suppressant item:salt+2 item:wolfsbane_flower+2
+-> ask
+
+[shotgun]
+WADE: The short one? That's for company. I load it with cut nails. Lead goes through half of what comes up those steps, and the other half thinks it's rude.
+WADE: Take it. I've got the long one, and I don't get that much company.
+do wade_shotgun item:shotgun item:shells+6 item:iron+2
 -> ask
 
 [plan]

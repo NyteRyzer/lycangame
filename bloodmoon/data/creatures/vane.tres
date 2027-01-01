@@ -1,0 +1,80 @@
+[gd_resource type="Resource" script_class="CreatureConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_config.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/forms/form_config.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/ai/creature_config.gd" id="3"]
+[ext_resource type="PackedScene" path="res://assets/characters/people/vane.tscn" id="4"]
+
+[sub_resource type="Resource" id="blow_0"]
+script = ExtResource("1")
+clip = &"Swing_R"
+time = 0.95
+hit_from = 0.42
+hit_until = 0.58
+power = 2.8
+weight = 1.6
+kind = &"fire"
+reach = 1.3
+height = 1.3
+width = 0.6
+step = 1.3
+
+[sub_resource type="Resource" id="blow_1"]
+script = ExtResource("1")
+clip = &"Swing_L"
+time = 0.95
+hit_from = 0.42
+hit_until = 0.58
+power = 2.8
+weight = 1.6
+kind = &"fire"
+reach = 1.3
+height = 1.3
+width = 0.6
+step = 1.3
+
+[sub_resource type="Resource" id="body"]
+script = ExtResource("2")
+display_name = "Mr. Vane"
+model = ExtResource("4")
+walk_speed = 1.5
+sprint_speed = 4.4
+acceleration = 12.0
+deceleration = 14.0
+turn_speed = 7.5
+healing = 0.0
+footing = 6.0
+clips = Dictionary[StringName, StringName]({
+&"fall": &"Fall",
+&"hurt": &"Hurt",
+&"idle": &"Idle",
+&"land": &"Jump_Land",
+&"sprint": &"Sprint",
+&"walk": &"Walk"
+})
+attacks = Array[ExtResource("1")]([SubResource("blow_0"), SubResource("blow_1")])
+
+[resource]
+script = ExtResource("3")
+display_name = "Mr. Vane"
+body = SubResource("body")
+throat = &"deep"
+health = 26.0
+sight = 26.0
+sight_angle = 180.0
+notice_time = 0.2
+rest = Vector2(1.0, 1.9)
+combo = 2
+rages_below = 0.4
+held_below = 0.0
+takes = Dictionary[StringName, float]({
+&"": 0.45,
+&"iron": 0.4,
+&"lead": 0.2,
+&"salt": 1.5,
+&"silver": 0.4
+})
+words = Dictionary[StringName, String]({
+&"hunting": "You have read the terms. You are in default.",
+&"searching": "I always find the signature."
+})

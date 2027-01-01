@@ -1,4 +1,4 @@
-[gd_scene load_steps=68 format=3]
+[gd_scene load_steps=61 format=3]
 
 [ext_resource type="Material" path="res://assets/materials/floor_wood.tres" id="1_fqwlm"]
 [ext_resource type="Material" path="res://assets/materials/panel_wood.tres" id="2_ls4sg"]
@@ -18,19 +18,12 @@
 [ext_resource type="Material" path="res://assets/materials/window_dark.tres" id="16_e8mtn"]
 [ext_resource type="PackedScene" path="res://scenes/world/crate_medium.tscn" id="17_cbrp2"]
 [ext_resource type="PackedScene" path="res://assets/environments/props/shotgun.glb" id="18_6ev0u"]
+[ext_resource type="Script" path="res://scripts/world/only_when.gd" id="19_36y53"]
 [ext_resource type="PackedScene" path="res://scenes/people/wade.tscn" id="19_xb5cm"]
-[ext_resource type="Script" path="res://scripts/people/resident.gd" id="20_wetmi"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="21_vrpjl"]
-[ext_resource type="Script" path="res://scripts/player/player.gd" id="22_jd8x5"]
-[ext_resource type="PackedScene" path="res://scenes/effects/change_burst.tscn" id="23_4pu0i"]
-[ext_resource type="PackedScene" path="res://scenes/effects/ground_burst.tscn" id="24_ssx2h"]
-[ext_resource type="PackedScene" path="res://scenes/effects/hit_burst.tscn" id="25_d053m"]
-[ext_resource type="Script" path="res://scripts/forms/form_config.gd" id="26_x24bw"]
-[ext_resource type="Resource" path="res://data/forms/human.tres" id="27_odsjk"]
-[ext_resource type="Resource" path="res://data/forms/hybrid.tres" id="28_e7l87"]
-[ext_resource type="Resource" path="res://data/forms/wolf.tres" id="29_hslm1"]
+[ext_resource type="PackedScene" path="res://scenes/world/paper.tscn" id="23_l66sf"]
+[ext_resource type="Script" path="res://scripts/quests/paper_spot.gd" id="24_17qcr"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="30_kxrll"]
-[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="31_x8thk"]
 
 [sub_resource type="Environment" id="Environment_ncvdr"]
 background_mode = 1
@@ -309,7 +302,7 @@ needs = 0
 [node name="Shape" type="CollisionShape3D" parent="WayOut/Interactable"]
 shape = SubResource("BoxShape3D_uvtfi")
 
-[node name="Stove" type="Node3D" parent="." instance=ExtResource("7_0fsp1")]
+[node name="Stove" parent="." instance=ExtResource("7_0fsp1")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.75, 0, -3.9)
 
 [node name="Fire" type="OmniLight3D" parent="."]
@@ -324,7 +317,7 @@ distance_fade_shadow = 26.0
 distance_fade_length = 14.0
 omni_range = 4.5
 
-[node name="Bed" type="Node3D" parent="." instance=ExtResource("8_87rda")]
+[node name="Bed" parent="." instance=ExtResource("8_87rda")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 0, -4.1)
 
 [node name="BedTalk" type="Node3D" parent="."]
@@ -346,19 +339,19 @@ shape = SubResource("BoxShape3D_wxejh")
 script = ExtResource("9_sltiw")
 talk = "bed"
 
-[node name="Table" type="Node3D" parent="." instance=ExtResource("10_oeq4r")]
+[node name="Table" parent="." instance=ExtResource("10_oeq4r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, -4.6)
 
-[node name="MapBoard" type="Node3D" parent="." instance=ExtResource("11_12hrq")]
+[node name="MapBoard" parent="." instance=ExtResource("11_12hrq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.65, -5.17)
 
-[node name="JawTrapShut" type="Node3D" parent="." instance=ExtResource("12_byngx")]
+[node name="JawTrapShut" parent="." instance=ExtResource("12_byngx")]
 transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, -0.8, 0.8, -4.6)
 
-[node name="Candles" type="Node3D" parent="." instance=ExtResource("13_adsmo")]
+[node name="Candles" parent="." instance=ExtResource("13_adsmo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.8, -4.7)
 
-[node name="Chair" type="Node3D" parent="." instance=ExtResource("14_1ctj3")]
+[node name="Chair" parent="." instance=ExtResource("14_1ctj3")]
 transform = Transform3D(-0.64278764, 0, 0.76604444, 0, 1, 0, -0.76604444, 0, -0.64278764, -1.5, 0, -2.2)
 
 [node name="Shade" type="MeshInstance3D" parent="."]
@@ -405,40 +398,30 @@ mesh = SubResource("BoxMesh_c6fck")
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 3.16, 1.5, -1.9)
 mesh = SubResource("BoxMesh_7oc56")
 
-[node name="CrateMedium" type="StaticBody3D" parent="." instance=ExtResource("17_cbrp2")]
+[node name="CrateMedium" parent="." instance=ExtResource("17_cbrp2")]
 transform = Transform3D(0.9961947, 0, 0.08715574, 0, 1, 0, -0.08715574, 0, 0.9961947, 2.6, 0, -0.7)
-collision_mask = 0
 
-[node name="Shotgun" type="Node3D" parent="." instance=ExtResource("18_6ev0u")]
+[node name="Shotgun" parent="." instance=ExtResource("18_6ev0u")]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -3.1, 1.6, -1.6)
 
-[node name="Wade" type="CharacterBody3D" parent="." instance=ExtResource("19_xb5cm")]
+[node name="OnlyWhen" type="Node" parent="Shotgun"]
+script = ExtResource("19_36y53")
+condition = "!wade_shotgun"
+
+[node name="Wade" parent="." instance=ExtResource("19_xb5cm")]
 transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -1.2, 0, -3.3)
-collision_layer = 16
-collision_mask = 17
-floor_max_angle = 0.8
-floor_snap_length = 0.36
-script = ExtResource("20_wetmi")
-full_name = "Wade Tully"
-town = &"hollow_creek"
-pose = &"Lean"
-fears_beasts = false
 
 [node name="FromForest" type="Marker3D" parent="." groups=["arrivals"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -0.8)
 
-[node name="Player" type="CharacterBody3D" parent="." instance=ExtResource("21_vrpjl")]
+[node name="Player" parent="." instance=ExtResource("21_vrpjl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -0.8)
-collision_layer = 2
-collision_mask = 17
-floor_max_angle = 0.8
-floor_snap_length = 0.36
-script = ExtResource("22_jd8x5")
-change_effect = ExtResource("23_4pu0i")
-burst_effect = ExtResource("24_ssx2h")
-hit_effect = ExtResource("25_d053m")
-forms = Array[ExtResource("26_x24bw")]([ExtResource("27_odsjk"), ExtResource("28_e7l87"), ExtResource("29_hslm1")])
 
-[node name="Hud" type="CanvasLayer" parent="." groups=["hud"] instance=ExtResource("30_kxrll")]
-process_mode = 3
-script = ExtResource("31_x8thk")
+[node name="Hud" parent="." instance=ExtResource("30_kxrll")]
+
+[node name="More" type="Node3D" parent="."]
+
+[node name="Paper" type="Node3D" parent="More" instance=ExtResource("23_l66sf")]
+transform = Transform3D(0.9702957, 0, 0.2419219, 0, 1, 0, -0.2419219, 0, 0.9702957, -0.1, 0.78, -4.35)
+script = ExtResource("24_17qcr")
+paper = &"tally"

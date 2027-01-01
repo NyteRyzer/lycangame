@@ -9,14 +9,25 @@ if hunted_now -> no
 
 [morning]
 do sleep:7.5
--> dream
+-> behind
+
 
 [evening]
 do sleep:20
--> dream
+-> behind
 
 [moon]
 do sleep:full_moon
+-> behind
+
+# With Room 6 bolted, whatever gets up in the night stays in, and the hunter is rested for it.
+[behind]
+if !at:hotel_room -> dream
+if !room_bolts -> dream
+do today:slept_sound
+if slept_bolted -> dream
+do slept_bolted
+> All three bolts are still shut. There are marks around them, quite high up, and they're on your side.
 -> dream
 
 [no]

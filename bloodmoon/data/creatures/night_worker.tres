@@ -1,0 +1,82 @@
+[gd_resource type="Resource" script_class="CreatureConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_config.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/forms/form_config.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/ai/creature_config.gd" id="3"]
+[ext_resource type="PackedScene" path="res://assets/characters/people/night_a.tscn" id="4"]
+
+[sub_resource type="Resource" id="blow_0"]
+script = ExtResource("1")
+clip = &"Scratch"
+time = 0.72
+hit_from = 0.3
+hit_until = 0.44
+power = 1.5
+weight = 0.8
+reach = 1.0
+height = 1.25
+width = 0.5
+step = 1.1
+
+[sub_resource type="Resource" id="blow_1"]
+script = ExtResource("1")
+clip = &"Swing_L"
+time = 0.72
+hit_from = 0.3
+hit_until = 0.44
+power = 1.5
+weight = 0.8
+reach = 1.0
+height = 1.25
+width = 0.5
+step = 1.1
+
+[sub_resource type="Resource" id="body"]
+script = ExtResource("2")
+display_name = "Night shift"
+model = ExtResource("4")
+walk_speed = 1.6
+sprint_speed = 5.4
+acceleration = 12.0
+deceleration = 14.0
+turn_speed = 7.5
+healing = 0.0
+footing = 3.0
+clips = Dictionary[StringName, StringName]({
+&"fall": &"Fall",
+&"hurt": &"Hurt",
+&"idle": &"Idle",
+&"land": &"Jump_Land",
+&"sprint": &"Sprint",
+&"walk": &"Walk"
+})
+attacks = Array[ExtResource("1")]([SubResource("blow_0"), SubResource("blow_1")])
+
+[resource]
+script = ExtResource("3")
+display_name = "Night shift"
+body = SubResource("body")
+throat = &"pale"
+health = 10.0
+rises_after = 8.0
+drinks = 1.6
+sight = 20.0
+sight_angle = 80.0
+notice_time = 0.7
+hearing = 1.5
+rest = Vector2(0.9, 1.8)
+combo = 2
+circles_at = 3.6
+held_below = 0.7
+takes = Dictionary[StringName, float]({
+&"iron": 0.9,
+&"lead": 0.5,
+&"silver": 1.1,
+&"wood": 1.6
+})
+ended_by = Array[StringName]([&"wood"])
+words = Dictionary[StringName, String]({
+&"curious": "I can hear your heart.",
+&"hunting": "You're warm. You're so warm.",
+&"searching": "It doesn't stop beating because you hid."
+})

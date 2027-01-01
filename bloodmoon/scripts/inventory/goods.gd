@@ -12,6 +12,10 @@ class Recipe:
 	var from: Dictionary[StringName, int] = {}
 	## Unknown until this holds.
 	var when := ""
+	## Made once at the workbench, and lasting: a flag, not something to carry.
+	var lasts := false
+	var title := ""
+	var text := ""
 
 class Skill:
 	extends RefCounted
@@ -26,6 +30,12 @@ static func item(id: StringName) -> Sections.Section:
 		if section.kind == &"item" and section.name == id:
 			return section
 	return null
+
+
+## The most of it that can be carried. 0 for as much as there is.
+static func most(id: StringName) -> int:
+	var known := item(id)
+	return known.field(&"most", "0").to_int() if known else 0
 
 
 static func title(id: StringName) -> String:
@@ -43,12 +53,31 @@ static func tools() -> Array[StringName]:
 
 
 static func recipes() -> Array[Recipe]:
+	return _recipes(&"recipe")
+
+
+## What the workbench makes.
+static func works() -> Array[Recipe]:
+	return _recipes(&"work")
+
+
+static func work(id: StringName) -> Recipe:
+	for each in works():
+		if each.makes == id:
+			return each
+	return null
+
+
+static func _recipes(kind: StringName) -> Array[Recipe]:
 	var out: Array[Recipe] = []
 	for section in Sections.of(ITEMS):
-		if section.kind != &"recipe":
+		if section.kind != kind:
 			continue
 		var recipe := Recipe.new()
 		recipe.makes = section.name
+		recipe.lasts = kind == &"work"
+		recipe.title = section.field(&"title")
+		recipe.text = section.text
 		recipe.count = section.field(&"count", "1").to_int()
 		recipe.when = section.field(&"when")
 		for part in section.field(&"from").split(" ", false):
@@ -58,6 +87,8 @@ static func recipes() -> Array[Recipe]:
 
 
 static func can_make(recipe: Recipe) -> bool:
+	if recipe.lasts and Chronicle.has_flag(recipe.makes):
+		return false
 	for part in recipe.from:
 		if Chronicle.count(part) < recipe.from[part]:
 			return false
@@ -69,7 +100,10 @@ static func make(recipe: Recipe) -> bool:
 		return false
 	for part in recipe.from:
 		Chronicle.give(part, -recipe.from[part])
-	Chronicle.give(recipe.makes, recipe.count)
+	if recipe.lasts:
+		Chronicle.set_flag(recipe.makes)
+	else:
+		Chronicle.give(recipe.makes, recipe.count)
 	return true
 
 

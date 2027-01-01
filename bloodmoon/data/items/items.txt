@@ -1,4 +1,5 @@
-# What the hunter can carry. tool: yes means the use button works on it.
+# What the hunter can carry. tool: yes means the use button works on it. `most` is how many fit
+# in the pockets; the rest goes in the trunk of the car.
 
 [item camera]
 title: Camera
@@ -10,38 +11,74 @@ title: Revolver
 tool: yes
 .357, six shots. The Order issues automatics. The hunter never handed this one in.
 
+[item shotgun]
+title: Sawn-off shotgun
+tool: yes
+Two barrels, cut short. Loaded with iron shot, because lead goes through some things and others don't notice.
+
+[item hatchet]
+title: Hatchet
+tool: yes
+An honest iron head on an ash handle. Attack swings it.
+
+[item stake]
+most: 4
+title: Hawthorn stake
+tool: yes
+Cut green and dried over a stove. For what lies down and doesn't stay there.
+
 [item bandage]
+most: 4
 title: First aid
 tool: yes
 Gauze, tape and something that stings.
 
 [item suppressant]
+most: 3
 title: Suppressant
 tool: yes
 A small steel syringe. It holds the beast down for a minute and a half, and the hunter with it.
 
 [item wolfsbane]
+most: 3
 title: Wolfsbane smoke
 tool: yes
 Dried flowers and lamp oil in a jar with a wick. A wolf that breathes enough of it forgets how to be one.
 
 [item salt]
+most: 6
 title: Salt
 tool: yes
 Rock salt by the handful. The dead can't cross it.
 
 [item trap]
+most: 3
 title: Jaw trap
 tool: yes
 An old forestry trap with new springs.
 
 [item rounds]
+most: 24
 title: Rounds
 Lead, .357.
 
 [item silver_rounds]
+most: 12
 title: Silver rounds
 Cast in the back of a car. Loaded first when there are any.
+
+[item shells]
+most: 8
+title: Iron shells
+Twelve gauge, filled with cut nails.
+
+[item hawthorn]
+title: Hawthorn branch
+Thorns as long as a finger. It won't burn clean and it won't float.
+
+[item iron]
+title: Old iron
+Nails and hinges, older than anything stainless.
 
 [item silver]
 title: Scrap silver
@@ -71,6 +108,10 @@ In a rusted tin, tied with a ribbon that was blue. They belong to a Leonard.
 title: Burnt letters
 What is left of thirty-one letters.
 
+[item scanner]
+title: Police scanner
+Twelve channels, one of them the county's. It wants a socket.
+
 [item car_keys]
 title: Car keys
 On a ring from a motel that has closed.
@@ -97,3 +138,37 @@ from: cloth+2
 
 [recipe trap]
 from: springs+2
+
+[recipe stake]
+from: hawthorn
+count: 2
+
+[recipe shells]
+from: iron springs
+count: 4
+
+# Made at the workbench in Room 6, once each, and kept.
+
+[work long_barrel]
+title: A longer barrel
+from: springs+2 iron+2
+when: room_bench
+The revolver holds steadier, and the shotgun throws its shot in half the space.
+
+[work bright_lens]
+title: A brighter flash
+from: vial+2 springs
+when: room_bench
+Anyone looking at it from six steps away will wish they hadn't been.
+
+[work padded_coat]
+title: A padded coat
+from: cloth+4 iron
+when: room_bench
+Hotel towels and roofing tin, sewn in where it counts. A quarter less gets through to a person.
+
+[work big_jars]
+title: Bigger jars
+from: vial cloth+2 salt+2
+when: room_bench
+Smoke and salt both go half as far again.

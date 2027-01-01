@@ -17,6 +17,8 @@ const REFUSALS: Dictionary[StringName, String] = {
 	&"suppressed": "The suppressant holds it down",
 	&"tired": "Not enough Instinct",
 	&"cramped": "Not enough room to change",
+	&"strong": "Too strong to hold. Wear it down first",
+	&"nothing": "Nothing there to take hold of",
 }
 const NOTE_TIME := 2.2
 const FADE_TIME := 0.7
@@ -303,8 +305,8 @@ func _refresh_tool() -> void:
 	if not is_instance_valid(_player):
 		return
 	var tool := _player.toolbelt.current()
-	var many := _player.toolbelt.rounds() if tool == &"revolver" else Chronicle.count(tool)
-	_tool.text = "" if tool == &"" else Goods.title(tool) + ("" if tool == &"camera" else "   %d" % many)
+	var many := _player.toolbelt.left()
+	_tool.text = "" if tool == &"" else Goods.title(tool) + ("" if many < 0 else "   %d" % many)
 
 
 func wheel() -> FormWheel:
@@ -533,7 +535,7 @@ func _refresh_labels() -> void:
 			sense = _player.sense().label
 		_refresh_status()
 	var rows: Array[String] = []
-	for row in InputPrompt.controls(_on_pad, sense):
+	for row in InputPrompt.controls(_on_pad, sense, is_instance_valid(_player) and not _player.is_human()):
 		rows.append("%s   %s" % [row[0], row[1]])
 	_hints.text = "\n".join(rows)
 	_pause_hints.text = _hints.text

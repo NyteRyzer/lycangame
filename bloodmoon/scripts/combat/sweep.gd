@@ -26,6 +26,24 @@ static func ahead(body: CharacterBody3D, side: StringName, attack: AttackConfig,
 	return out
 
 
+## Everything within `reach` of a point, on any side of it.
+static func around(body: CharacterBody3D, side: StringName, centre: Vector3, reach: float) -> Array[Hittable]:
+	var query := PhysicsShapeQueryParameters3D.new()
+	var shape := SphereShape3D.new()
+	shape.radius = reach
+	query.shape = shape
+	query.transform = Transform3D(Basis.IDENTITY, centre)
+	query.collision_mask = HITTABLE
+	query.collide_with_areas = true
+	query.collide_with_bodies = false
+	var out: Array[Hittable] = []
+	for hit in body.get_world_3d().direct_space_state.intersect_shape(query, 24):
+		var target := hit.collider as Hittable
+		if target and (target.side == &"" or target.side != side):
+			out.append(target)
+	return out
+
+
 ## False if part of the world other than the target itself is in the way.
 static func is_clear(body: CharacterBody3D, from: Vector3, target: Node3D) -> bool:
 	var query := PhysicsRayQueryParameters3D.create(from, target.global_position, WORLD, [body.get_rid()])

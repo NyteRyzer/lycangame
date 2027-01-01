@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/costume.gd" id="1_ov0pt"]
+[ext_resource type="PackedScene" path="res://assets/characters/people/man.glb" id="2_jdjtn"]
+
+[node name="Hitcher" type="Node3D"]
+script = ExtResource("1_ov0pt")
+tints = Dictionary[StringName, Color]({
+&"Belt": Color(0.16, 0.11, 0.08, 1),
+&"Body": Color(0.9, 0.93, 1, 1),
+&"Boots": Color(0.9, 0.9, 0.88, 1),
+&"Eyebrows": Color(0.4, 0.28, 0.18, 1),
+&"Hem": Color(0.62, 0.12, 0.13, 1),
+&"Jacket": Color(0.62, 0.12, 0.13, 1),
+&"Legs": Color(0.9, 0.93, 1, 1),
+&"Pants": Color(0.3, 0.38, 0.55, 1),
+&"Parted": Color(0.5, 0.34, 0.2, 1),
+&"Shirt": Color(1.3, 1.3, 1.3, 1)
+})
+wears = Array[StringName]([&"Shirt", &"Jacket", &"Pants", &"Boots", &"Parted", &"Hem"])
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("2_jdjtn")]
+transform = Transform3D(0.97, 0, 0, 0, 0.97, 0, 0, 0, 0.97, 0, 0, 0)

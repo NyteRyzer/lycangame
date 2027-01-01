@@ -68,6 +68,7 @@ throat = &"skin"
 display_name = "The lodger"
 body = SubResource("Resource_ftqph")
 health = 15.0
+held_below = 0.6
 takes = Dictionary[StringName, float]({
 &"": 0.85,
 &"lead": 0.7,

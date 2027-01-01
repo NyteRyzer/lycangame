@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/quests/paper_spot.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="2"]
+[ext_resource type="PackedScene" path="res://assets/environments/props/file_page.glb" id="3"]
+
+[sub_resource type="BoxShape3D" id="1"]
+size = Vector3(0.5, 0.4, 0.5)
+
+[node name="Paper" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Look" parent="." instance=ExtResource("3")]
+
+[node name="Interactable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+script = ExtResource("2")
+prompt = "Read the paper"
+reach = 1.7
+needs = 2
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable"]
+shape = SubResource("1")

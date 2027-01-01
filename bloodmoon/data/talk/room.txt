@@ -1,0 +1,50 @@
+# Making Room 6 better. What it takes comes out of the bag.
+[start]
+if room_bench room_bolts room_box room_scanner -> done
+> Room 6. Sheriff Haskins is paying, or the county is. Nobody has said for how long.
+-> ask
+
+[ask]
+? Build a workbench (springs 2, iron 2) -> bench {!room_bench}
+? Bolt the door (iron 2) -> bolts {!room_bolts}
+? Hang a window box (wolfsbane 1, cloth 1) -> box {!room_box}
+? Plug in the scanner -> scanner {item:scanner !room_scanner}
+? Leave it as it is -> end
+
+[bench]
+if item:springs>1 item:iron>1 -> bench_made
+> You'd need two lots of springs and steel, and two of old iron.
+-> ask
+
+[bench_made]
+do item:springs-2 item:iron-2 room_bench
+> The bed in the next room has one less slat under it than it had. It makes a good bench.
+-> ask
+
+[bolts]
+if item:iron>1 -> bolts_made
+> You'd need two lots of old iron.
+-> ask
+
+[bolts_made]
+do item:iron-2 room_bolts
+> Three bolts, all on the inside. You test them from the inside. You aren't sure which way you're testing them.
+-> ask
+
+[box]
+if item:wolfsbane_flower item:cloth -> box_made
+> You'd need a root of wolfsbane to set, and some cloth to line it.
+-> ask
+
+[box_made]
+do item:wolfsbane_flower-1 item:cloth-1 room_box window_flowers
+> It'll take a day or two to come back. Your eyes water when you stand near it. That's how you know it's good.
+-> ask
+
+[scanner]
+do item:scanner-1 room_scanner
+> It lights up. A tired voice says there's a deer on the creek road, and that it's a big one, and then that it isn't a deer.
+-> ask
+
+[done]
+> It's nearly a home. There's nothing left to do to it but leave.

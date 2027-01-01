@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/costume.gd" id="1_5kdd1"]
+[ext_resource type="PackedScene" path="res://assets/characters/people/man.glb" id="2_q1g6v"]
+
+[node name="SleeperA" type="Node3D"]
+script = ExtResource("1_5kdd1")
+tints = Dictionary[StringName, Color]({
+&"Belt": Color(0.16, 0.11, 0.08, 1),
+&"Body": Color(0.94, 0.92, 0.9, 1),
+&"Buzzed": Color(1.5, 1.5, 1.45, 1),
+&"Eyebrows": Color(1.3, 1.3, 1.25, 1),
+&"Legs": Color(0.94, 0.92, 0.9, 1),
+&"Pants": Color(0.4, 0.4, 0.46, 1),
+&"Shirt": Color(0.95, 0.9, 0.8, 1)
+})
+wears = Array[StringName]([&"Shirt", &"Pants", &"Buzzed", &"Belt", &"Legs"])
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("2_q1g6v")]
+transform = Transform3D(0.97, 0, 0, 0, 0.97, 0, 0, 0, 0.97, 0, 0, 0)

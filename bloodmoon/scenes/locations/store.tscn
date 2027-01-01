@@ -1,4 +1,4 @@
-[gd_scene load_steps=55 format=3]
+[gd_scene load_steps=47 format=3]
 
 [ext_resource type="Material" path="res://assets/materials/floor_wood.tres" id="1_cr3po"]
 [ext_resource type="Material" path="res://assets/materials/ceiling_white.tres" id="2_agijm"]
@@ -17,18 +17,10 @@
 [ext_resource type="PackedScene" path="res://assets/environments/props/tube_light.glb" id="15_mjp82"]
 [ext_resource type="PackedScene" path="res://assets/environments/props/calendar.glb" id="16_rsmxw"]
 [ext_resource type="PackedScene" path="res://scenes/people/mabel.tscn" id="17_vvkun"]
-[ext_resource type="Script" path="res://scripts/people/resident.gd" id="18_gaxf1"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="19_c28tl"]
-[ext_resource type="Script" path="res://scripts/player/player.gd" id="20_i1okw"]
-[ext_resource type="PackedScene" path="res://scenes/effects/change_burst.tscn" id="21_20iyx"]
-[ext_resource type="PackedScene" path="res://scenes/effects/ground_burst.tscn" id="22_hllrv"]
-[ext_resource type="PackedScene" path="res://scenes/effects/hit_burst.tscn" id="23_5sehv"]
-[ext_resource type="Script" path="res://scripts/forms/form_config.gd" id="24_dfwyd"]
-[ext_resource type="Resource" path="res://data/forms/human.tres" id="25_bjkqt"]
-[ext_resource type="Resource" path="res://data/forms/hybrid.tres" id="26_yvuma"]
-[ext_resource type="Resource" path="res://data/forms/wolf.tres" id="27_tmh3q"]
+[ext_resource type="PackedScene" path="res://scenes/world/paper.tscn" id="20_s35xc"]
+[ext_resource type="Script" path="res://scripts/quests/paper_spot.gd" id="21_ncrk3"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="28_xxkdo"]
-[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="29_dovro"]
 
 [sub_resource type="Environment" id="Environment_7pd7h"]
 background_mode = 1
@@ -258,143 +250,130 @@ needs = 0
 [node name="Shape" type="CollisionShape3D" parent="WayOut/Interactable"]
 shape = SubResource("BoxShape3D_43f6g")
 
-[node name="Counter" type="Node3D" parent="." instance=ExtResource("9_n1exr")]
+[node name="Counter" parent="." instance=ExtResource("9_n1exr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 0, -5.8)
 
-[node name="Counter2" type="Node3D" parent="." instance=ExtResource("9_n1exr")]
+[node name="Counter2" parent="." instance=ExtResource("9_n1exr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0, -5.8)
 
-[node name="Shelf" type="StaticBody3D" parent="." instance=ExtResource("10_15yhd")]
+[node name="Shelf" parent="." instance=ExtResource("10_15yhd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 0, -7.75)
-collision_mask = 0
 
-[node name="Shelf2" type="StaticBody3D" parent="." instance=ExtResource("10_15yhd")]
+[node name="Shelf2" parent="." instance=ExtResource("10_15yhd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 0, -7.75)
-collision_mask = 0
 
-[node name="Shelf3" type="StaticBody3D" parent="." instance=ExtResource("10_15yhd")]
+[node name="Shelf3" parent="." instance=ExtResource("10_15yhd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7.75)
-collision_mask = 0
 
-[node name="Shelf4" type="StaticBody3D" parent="." instance=ExtResource("10_15yhd")]
+[node name="Shelf4" parent="." instance=ExtResource("10_15yhd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 0, -7.75)
-collision_mask = 0
 
-[node name="Shelf5" type="StaticBody3D" parent="." instance=ExtResource("10_15yhd")]
+[node name="Shelf5" parent="." instance=ExtResource("10_15yhd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, -7.75)
-collision_mask = 0
 
-[node name="Shelf6" type="StaticBody3D" parent="." instance=ExtResource("10_15yhd")]
+[node name="Shelf6" parent="." instance=ExtResource("10_15yhd")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.25, 0, -1.6)
-collision_mask = 0
 
-[node name="Shelf7" type="StaticBody3D" parent="." instance=ExtResource("10_15yhd")]
+[node name="Shelf7" parent="." instance=ExtResource("10_15yhd")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.25, 0, -1.6)
-collision_mask = 0
 
-[node name="Shelf8" type="StaticBody3D" parent="." instance=ExtResource("10_15yhd")]
+[node name="Shelf8" parent="." instance=ExtResource("10_15yhd")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.25, 0, -3.1)
-collision_mask = 0
 
-[node name="Shelf9" type="StaticBody3D" parent="." instance=ExtResource("10_15yhd")]
+[node name="Shelf9" parent="." instance=ExtResource("10_15yhd")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.25, 0, -3.1)
-collision_mask = 0
 
-[node name="Shelf10" type="StaticBody3D" parent="." instance=ExtResource("10_15yhd")]
+[node name="Shelf10" parent="." instance=ExtResource("10_15yhd")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.25, 0, -4.6)
-collision_mask = 0
 
-[node name="Shelf11" type="StaticBody3D" parent="." instance=ExtResource("10_15yhd")]
+[node name="Shelf11" parent="." instance=ExtResource("10_15yhd")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.25, 0, -4.6)
-collision_mask = 0
 
-[node name="CardboardA" type="Node3D" parent="." instance=ExtResource("11_bcnpl")]
+[node name="CardboardA" parent="." instance=ExtResource("11_bcnpl")]
 transform = Transform3D(0.9901676, 0, 0.13988598, 0, 1, 0, -0.13988598, 0, 0.9901676, -3.3635345, 0.135, -7.72)
 
-[node name="CardboardB" type="Node3D" parent="." instance=ExtResource("12_gotlk")]
+[node name="CardboardB" parent="." instance=ExtResource("12_gotlk")]
 transform = Transform3D(0.9797962, 0, 0.19999868, 0, 1, 0, -0.19999868, 0, 0.9797962, -1.831345, 0.735, -7.72)
 
-[node name="CardboardA2" type="Node3D" parent="." instance=ExtResource("11_bcnpl")]
+[node name="CardboardA2" parent="." instance=ExtResource("11_bcnpl")]
 transform = Transform3D(0.9956635, 0, 0.09302743, 0, 1, 0, -0.09302743, 0, 0.9956635, 0.21201164, 1.335, -7.72)
 
-[node name="CardboardB2" type="Node3D" parent="." instance=ExtResource("12_gotlk")]
+[node name="CardboardB2" parent="." instance=ExtResource("12_gotlk")]
 transform = Transform3D(0.98383284, 0, -0.17908922, 0, 1, 0, 0.17908922, 0, 0.98383284, 1.886696, 0.135, -7.72)
 
-[node name="CardboardA3" type="Node3D" parent="." instance=ExtResource("11_bcnpl")]
+[node name="CardboardA3" parent="." instance=ExtResource("11_bcnpl")]
 transform = Transform3D(0.9992375, 0, 0.039043814, 0, 1, 0, -0.039043814, 0, 0.9992375, 3.4456613, 0.735, -7.72)
 
-[node name="CardboardB3" type="Node3D" parent="." instance=ExtResource("12_gotlk")]
+[node name="CardboardB3" parent="." instance=ExtResource("12_gotlk")]
 transform = Transform3D(0.12901871, 0, 0.9916422, 0, 1, 0, -0.9916422, 0, 0.12901871, 4.22, 1.335, -1.3570461)
 
-[node name="CardboardA4" type="Node3D" parent="." instance=ExtResource("11_bcnpl")]
+[node name="CardboardA4" parent="." instance=ExtResource("11_bcnpl")]
 transform = Transform3D(-0.063498706, 0, 0.9979819, 0, 1, 0, -0.9979819, 0, -0.063498706, -4.22, 0.135, -1.7618754)
 
-[node name="CardboardB4" type="Node3D" parent="." instance=ExtResource("12_gotlk")]
+[node name="CardboardB4" parent="." instance=ExtResource("12_gotlk")]
 transform = Transform3D(0.11155045, 0, 0.9937588, 0, 1, 0, -0.9937588, 0, 0.11155045, 4.22, 0.735, -2.8631432)
 
-[node name="CardboardA5" type="Node3D" parent="." instance=ExtResource("11_bcnpl")]
+[node name="CardboardA5" parent="." instance=ExtResource("11_bcnpl")]
 transform = Transform3D(-0.11649222, 0, 0.9931916, 0, 1, 0, -0.9931916, 0, -0.11649222, -4.22, 1.335, -3.1819873)
 
-[node name="CardboardB5" type="Node3D" parent="." instance=ExtResource("12_gotlk")]
+[node name="CardboardB5" parent="." instance=ExtResource("12_gotlk")]
 transform = Transform3D(-0.13566142, 0, 0.99075526, 0, 1, 0, -0.99075526, 0, -0.13566142, 4.22, 0.135, -4.4520946)
 
-[node name="CardboardA6" type="Node3D" parent="." instance=ExtResource("11_bcnpl")]
+[node name="CardboardA6" parent="." instance=ExtResource("11_bcnpl")]
 transform = Transform3D(-0.10554235, 0, 0.9944148, 0, 1, 0, -0.9944148, 0, -0.10554235, -4.22, 0.735, -4.5514064)
 
-[node name="CardboardB6" type="Node3D" parent="." instance=ExtResource("12_gotlk")]
+[node name="CardboardB6" parent="." instance=ExtResource("12_gotlk")]
 transform = Transform3D(0.99108213, 0, 0.13325258, 0, 1, 0, -0.13325258, 0, 0.99108213, -3.100248, 1.335, -7.72)
 
-[node name="CardboardA7" type="Node3D" parent="." instance=ExtResource("11_bcnpl")]
+[node name="CardboardA7" parent="." instance=ExtResource("11_bcnpl")]
 transform = Transform3D(0.9994646, 0, -0.032719247, 0, 1, 0, 0.032719247, 0, 0.9994646, -1.9235321, 0.135, -7.72)
 
-[node name="CardboardB7" type="Node3D" parent="." instance=ExtResource("12_gotlk")]
+[node name="CardboardB7" parent="." instance=ExtResource("12_gotlk")]
 transform = Transform3D(0.9814444, 0, 0.1917467, 0, 1, 0, -0.1917467, 0, 0.9814444, -0.20288622, 0.735, -7.72)
 
-[node name="CardboardA8" type="Node3D" parent="." instance=ExtResource("11_bcnpl")]
+[node name="CardboardA8" parent="." instance=ExtResource("11_bcnpl")]
 transform = Transform3D(0.9848569, 0, -0.17336926, 0, 1, 0, 0.17336926, 0, 0.9848569, 1.7181568, 1.335, -7.72)
 
-[node name="CardboardB8" type="Node3D" parent="." instance=ExtResource("12_gotlk")]
+[node name="CardboardB8" parent="." instance=ExtResource("12_gotlk")]
 transform = Transform3D(0.9997624, 0, -0.021796813, 0, 1, 0, 0.021796813, 0, 0.9997624, 3.3215637, 0.135, -7.72)
 
-[node name="CardboardA9" type="Node3D" parent="." instance=ExtResource("11_bcnpl")]
+[node name="CardboardA9" parent="." instance=ExtResource("11_bcnpl")]
 transform = Transform3D(0.13826394, 0, 0.9903954, 0, 1, 0, -0.9903954, 0, 0.13826394, 4.22, 0.735, -1.6252366)
 
-[node name="CardboardB9" type="Node3D" parent="." instance=ExtResource("12_gotlk")]
+[node name="CardboardB9" parent="." instance=ExtResource("12_gotlk")]
 transform = Transform3D(0.07310225, 0, 0.99732447, 0, 1, 0, -0.99732447, 0, 0.07310225, -4.22, 1.335, -1.6598688)
 
-[node name="CardboardA10" type="Node3D" parent="." instance=ExtResource("11_bcnpl")]
+[node name="CardboardA10" parent="." instance=ExtResource("11_bcnpl")]
 transform = Transform3D(0.031418353, 0, 0.9995063, 0, 1, 0, -0.9995063, 0, 0.031418353, 4.22, 0.135, -3.0321343)
 
-[node name="CardboardB10" type="Node3D" parent="." instance=ExtResource("12_gotlk")]
+[node name="CardboardB10" parent="." instance=ExtResource("12_gotlk")]
 transform = Transform3D(0.0062810523, 0, 0.9999803, 0, 1, 0, -0.9999803, 0, 0.0062810523, -4.22, 0.735, -2.8676553)
 
-[node name="CardboardA11" type="Node3D" parent="." instance=ExtResource("11_bcnpl")]
+[node name="CardboardA11" parent="." instance=ExtResource("11_bcnpl")]
 transform = Transform3D(0.037687033, 0, 0.9992896, 0, 1, 0, -0.9992896, 0, 0.037687033, 4.22, 1.335, -4.361104)
 
-[node name="CardboardB11" type="Node3D" parent="." instance=ExtResource("12_gotlk")]
+[node name="CardboardB11" parent="." instance=ExtResource("12_gotlk")]
 transform = Transform3D(0.18885833, 0, 0.98200434, 0, 1, 0, -0.98200434, 0, 0.18885833, -4.22, 0.135, -4.7056727)
 
-[node name="CardboardA12" type="Node3D" parent="." instance=ExtResource("11_bcnpl")]
+[node name="CardboardA12" parent="." instance=ExtResource("11_bcnpl")]
 transform = Transform3D(0.9928413, 0, -0.119440824, 0, 1, 0, 0.119440824, 0, 0.9928413, -3.461085, 0.735, -7.72)
 
-[node name="CardboardB12" type="Node3D" parent="." instance=ExtResource("12_gotlk")]
+[node name="CardboardB12" parent="." instance=ExtResource("12_gotlk")]
 transform = Transform3D(0.9957556, 0, 0.09203691, 0, 1, 0, -0.09203691, 0, 0.9957556, -1.4876041, 1.335, -7.72)
 
-[node name="CardboardA13" type="Node3D" parent="." instance=ExtResource("11_bcnpl")]
+[node name="CardboardA13" parent="." instance=ExtResource("11_bcnpl")]
 transform = Transform3D(0.9916849, 0, -0.12868977, 0, 1, 0, 0.12868977, 0, 0.9916849, -0.19836527, 0.135, -7.72)
 
-[node name="CardboardB13" type="Node3D" parent="." instance=ExtResource("12_gotlk")]
+[node name="CardboardB13" parent="." instance=ExtResource("12_gotlk")]
 transform = Transform3D(0.99263585, 0, 0.12113665, 0, 1, 0, -0.12113665, 0, 0.99263585, 1.9201746, 0.735, -7.72)
 
-[node name="Barrel" type="StaticBody3D" parent="." instance=ExtResource("13_30jhk")]
+[node name="Barrel" parent="." instance=ExtResource("13_30jhk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, -2.6)
-collision_mask = 0
 
-[node name="CrateSmall" type="StaticBody3D" parent="." instance=ExtResource("14_si2nn")]
+[node name="CrateSmall" parent="." instance=ExtResource("14_si2nn")]
 transform = Transform3D(0.9781476, 0, 0.2079117, 0, 1, 0, -0.2079117, 0, 0.9781476, 2.3, 0, -2.8)
-collision_mask = 0
 
-[node name="TubeLight" type="Node3D" parent="." instance=ExtResource("15_mjp82")]
+[node name="TubeLight" parent="." instance=ExtResource("15_mjp82")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 3, -4)
 
 [node name="Lamp" type="OmniLight3D" parent="."]
@@ -409,7 +388,7 @@ distance_fade_shadow = 26.0
 distance_fade_length = 14.0
 omni_range = 7.0
 
-[node name="TubeLight2" type="Node3D" parent="." instance=ExtResource("15_mjp82")]
+[node name="TubeLight2" parent="." instance=ExtResource("15_mjp82")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 3, -4)
 
 [node name="Lamp2" type="OmniLight3D" parent="."]
@@ -423,34 +402,23 @@ distance_fade_shadow = 26.0
 distance_fade_length = 14.0
 omni_range = 7.0
 
-[node name="Calendar" type="Node3D" parent="." instance=ExtResource("16_rsmxw")]
+[node name="Calendar" parent="." instance=ExtResource("16_rsmxw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.9, -7.98)
 
-[node name="Mabel" type="CharacterBody3D" parent="." instance=ExtResource("17_vvkun")]
+[node name="Mabel" parent="." instance=ExtResource("17_vvkun")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0, -6.8)
-collision_layer = 16
-collision_mask = 17
-floor_max_angle = 0.8
-floor_snap_length = 0.36
-script = ExtResource("18_gaxf1")
-full_name = "Mabel"
-town = &"hollow_creek"
 
 [node name="FromVillage" type="Marker3D" parent="." groups=["arrivals"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -0.9)
 
-[node name="Player" type="CharacterBody3D" parent="." instance=ExtResource("19_c28tl")]
+[node name="Player" parent="." instance=ExtResource("19_c28tl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -0.9)
-collision_layer = 2
-collision_mask = 17
-floor_max_angle = 0.8
-floor_snap_length = 0.36
-script = ExtResource("20_i1okw")
-change_effect = ExtResource("21_20iyx")
-burst_effect = ExtResource("22_hllrv")
-hit_effect = ExtResource("23_5sehv")
-forms = Array[ExtResource("24_dfwyd")]([ExtResource("25_bjkqt"), ExtResource("26_yvuma"), ExtResource("27_tmh3q")])
 
-[node name="Hud" type="CanvasLayer" parent="." groups=["hud"] instance=ExtResource("28_xxkdo")]
-process_mode = 3
-script = ExtResource("29_dovro")
+[node name="Hud" parent="." instance=ExtResource("28_xxkdo")]
+
+[node name="More" type="Node3D" parent="."]
+
+[node name="Paper" type="Node3D" parent="More" instance=ExtResource("20_s35xc")]
+transform = Transform3D(0.9848077, 0, 0.17364818, 0, 1, 0, -0.17364818, 0, 0.9848077, 1.5, 1.05, -5.7)
+script = ExtResource("21_ncrk3")
+paper = &"store_credit"

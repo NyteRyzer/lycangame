@@ -2,8 +2,9 @@ class_name Awareness
 extends Node
 ## What an enemy has seen and heard of the hunter. The rest of it knows only what is here.
 
-## Closer than this somebody is noticed from any side.
+## Closer than this somebody is noticed from any side, or much closer if they are careful.
 const TOUCH := 1.5
+const TOUCH_CAREFUL := 0.85
 ## Sounds alone make it this sure, and no more.
 const HEARSAY := 0.8
 const FORGETS := 0.14
@@ -70,4 +71,5 @@ func _in_view(away: float, reach: float) -> bool:
 	var to := prey.global_position - _enemy.global_position
 	to.y = 0.0
 	var aside := rad_to_deg(_enemy.facing_direction().angle_to(to)) if to.length() > 0.01 else 0.0
-	return (away < TOUCH or aside < _enemy.creature.sight_angle) and _enemy.can_see(prey)
+	var touch := TOUCH if prey.horizontal_speed() > prey.form.walk_speed * 1.15 else TOUCH_CAREFUL
+	return (away < touch or aside < _enemy.creature.sight_angle) and _enemy.can_see(prey)

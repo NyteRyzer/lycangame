@@ -10,6 +10,7 @@ extends RefCounted
 ##   standing.ashford>10                        lore:silver
 ##   guard_change        ten, two and six, and half an hour after
 ##   in_control          enough of the beast learned to live with it
+##   today:slept_sound   marked today, see Effects  at:hotel_room       the map the hunter is in
 ##
 ## Several with spaces between must all hold. `a|b` is either one. `!` turns one round.
 
@@ -40,6 +41,8 @@ static func _holds(word: String) -> bool:
 		"skill": return Chronicle.knows(StringName(rest))
 		"lore": return StringName(rest) in Chronicle.lore
 		"case": return Chronicle.stage_of(StringName(rest.get_slice("=", 0))) == StringName(rest.get_slice("=", 1))
+		"today": return Chronicle.flags.get(StringName(rest), -1) == maxi(Clock.day(), 0)
+		"at": return Travel.here() == rest
 		"named": return Chronicle.named.get(StringName(rest.get_slice("=", 0)), &"") == StringName(rest.get_slice("=", 1))
 	for sign: String in [">", "<"]:
 		if sign in rest:

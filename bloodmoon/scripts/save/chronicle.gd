@@ -12,6 +12,8 @@ class News:
 	signal clue_found(id: StringName)
 	signal case_changed(id: StringName, stage: StringName)
 	signal given(id: StringName, count: int)
+	## No room to carry it, so it went in the trunk.
+	signal stowed(id: StringName, count: int)
 	signal point_earned
 	## Something for the map to act on, from `tell:` in a talk file.
 	signal told(what: StringName)
@@ -34,6 +36,8 @@ static var cases: Dictionary[StringName, StringName] = {}
 ## Case to the creature the hunter decided it was.
 static var named: Dictionary[StringName, StringName] = {}
 static var items: Dictionary[StringName, int] = {}
+## What there was no room to carry, in the back of the car.
+static var trunk: Dictionary[StringName, int] = {}
 static var skills: Array[StringName] = []
 static var points := 0
 ## Pages of folklore and notes read.
@@ -125,13 +129,43 @@ static func count(item: StringName) -> int:
 	return items.get(item, 0)
 
 
-## A negative count takes away.
+## A negative count takes away. What there is no room for goes in the trunk, once there is one.
 static func give(item: StringName, how_many := 1) -> void:
-	items[item] = maxi(count(item) + how_many, 0)
-	if items[item] == 0:
-		items.erase(item)
-	news.given.emit(item, how_many)
+	var had := count(item)
+	var most := Goods.most(item)
+	var over := 0
+	if how_many > 0 and most > 0 and count(&"car_keys") > 0:
+		over = clampi(had + how_many - maxi(most, had), 0, how_many)
+	_set_count(items, item, had + how_many - over)
+	if how_many != over:
+		news.given.emit(item, how_many - over)
+	if over:
+		_set_count(trunk, item, trunk.get(item, 0) + over)
+		news.stowed.emit(item, over)
 	news.changed.emit()
+
+
+## Fills the pockets again from the trunk. Returns what was taken out.
+static func fill_up() -> Dictionary[StringName, int]:
+	var took: Dictionary[StringName, int] = {}
+	for item: StringName in trunk.keys():
+		var most := Goods.most(item)
+		var room := mini(trunk[item], most - count(item)) if most > 0 else trunk[item]
+		if room <= 0:
+			continue
+		took[item] = room
+		_set_count(items, item, count(item) + room)
+		_set_count(trunk, item, trunk[item] - room)
+	if took:
+		news.changed.emit()
+	return took
+
+
+static func _set_count(where: Dictionary[StringName, int], item: StringName, how_many: int) -> void:
+	if how_many > 0:
+		where[item] = how_many
+	else:
+		where.erase(item)
 
 
 static func add_standing(who: StringName, much: int) -> void:
@@ -167,7 +201,7 @@ static func to_dictionary() -> Dictionary:
 	return {
 		"version": VERSION,
 		"flags": _plain(flags), "clues": Array(clues).map(_text), "cases": _plain(cases), "named": _plain(named),
-		"items": _plain(items), "skills": Array(skills).map(_text), "points": points, "lore": Array(lore).map(_text),
+		"items": _plain(items), "trunk": _plain(trunk), "skills": Array(skills).map(_text), "points": points, "lore": Array(lore).map(_text),
 		"infection": infection, "control": control, "humanity": humanity, "standing": _plain(standing),
 		"minutes": minutes, "map": map, "position": [position.x, position.y, position.z], "turned": turned,
 		"form": form, "instinct": instinct, "health": health, "tool": String(tool),
@@ -183,6 +217,7 @@ static func from_dictionary(data: Dictionary) -> void:
 	cases.assign(_names_by_name(data.get("cases", {})))
 	named.assign(_names_by_name(data.get("named", {})))
 	items.assign(_numbers(data.get("items", STARTING_ITEMS)))
+	trunk.assign(_numbers(data.get("trunk", {})))
 	skills.assign(_names(data.get("skills", [])))
 	points = int(data.get("points", 0))
 	lore.assign(_names(data.get("lore", [])))

@@ -206,7 +206,7 @@ class Prop:
         for material, tris in self.parts.items():
             m = MATERIALS[material]
             spec = {"name": material, "doubleSided": m.get("two", False),
-                    "pbrMetallicRoughness": {"baseColorFactor": [*m["c"], 1], "metallicFactor": m.get("m", 0), "roughnessFactor": m["r"]}}
+                    "pbrMetallicRoughness": {"baseColorFactor": [*m["c"], m.get("a", 1)], "metallicFactor": m.get("m", 0), "roughnessFactor": m["r"]}}
             if "tex" in m:
                 glb.add("images", {"uri": m["tex"]})
                 texture = {"index": glb.add("textures", {"sampler": 0, "source": len(glb.json["images"]) - 1})}
@@ -217,6 +217,8 @@ class Prop:
                 spec["emissiveFactor"] = list(m["glow"])
                 spec["extensions"] = {"KHR_materials_emissive_strength": {"emissiveStrength": m["power"]}}
                 glb.json["extensionsUsed"] = ["KHR_materials_emissive_strength"]
+            if "a" in m:
+                spec["alphaMode"] = "BLEND"
             if m.get("mask"):
                 spec["alphaMode"], spec["alphaCutoff"] = "MASK", 0.4
             pos, nrm, uv = (np.concatenate([t[i] for t in tris]).astype(np.float32) for i in range(3))

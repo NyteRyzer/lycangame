@@ -16,6 +16,12 @@ var _again := false
 var _direction := Vector3.ZERO
 var _off_floor_for := 0.0
 var _struck: Array[Hittable] = []
+var _quiet := false
+## Who had no idea when the blow began.
+var _unaware: Array[Hittable] = []
+
+## What a blow counts for against somebody who doesn't know it is coming.
+const UNSEEN := 4.0
 
 
 ## Takes the number of the blow in the form's list, or true for the running attack.
@@ -25,14 +31,20 @@ func enter(which: Variant) -> void:
 		_attack = form.running_attack
 		_next = 0
 	else:
-		_attack = form.attacks[which]
-		_next = (which + 1) % form.attacks.size()
+		var blows := player.blows()
+		_attack = blows[which % blows.size()]
+		_next = (which + 1) % blows.size()
 	_time = 0.0
 	_pause = 0.0
 	_off_floor_for = 0.0
 	_again = false
 	_struck.clear()
 	_direction = _aim()
+	_unaware = _ahead(_direction, 9.0 if _attack.leaps() else _attack.reach + _attack.step + 0.6).filter(func(target: Hittable) -> bool:
+		return target.owner is Enemy and (target.owner as Enemy).is_off_guard(player.global_position))
+	_quiet = player.is_human() and not _unaware.is_empty()
+	if player.is_human() and player.toolbelt.is_swung():
+		player.show_tool(player.toolbelt.current())
 	player.facing = atan2(_direction.x, _direction.z)
 	player.animator.play_clip(_attack.clip, 0.07, player.animator.length_of(_attack.clip) / _attack.time)
 	if _attack.leaps():
@@ -41,6 +53,13 @@ func enter(which: Variant) -> void:
 
 func exit() -> void:
 	player.animator.set_frozen(false)
+	if player.is_human():
+		player.show_tool(&"")
+
+
+## A person who hasn't noticed, struck by a person, goes down without a sound.
+func is_quiet() -> bool:
+	return _quiet
 
 
 func update(delta: float) -> void:
@@ -114,12 +133,22 @@ func _strike() -> void:
 			continue
 		_struck.append(target)
 		var sharp := 1.25 if player.form == player.forms[1] and Chronicle.knows(&"sharp_claws") else 1.0
-		target.struck.emit(Blow.new(_attack.power * sharp, _direction, player, _attack.weight))
+		target.struck.emit(Blow.new(_attack.power * sharp * _surprise(target), _direction, player, _attack.weight, _attack.kind))
 		player.instinct.amount += player.instinct.per_hit * (2.0 if Chronicle.knows(&"blood_up") else 1.0)
 		player.affliction.has_struck()
 		player.camera.shake(0.05 + 0.03 * _attack.power)
 		if not _attack.leaps():
 			_pause = HIT_PAUSE
+
+
+## A blow nobody sees coming counts for more, and ends it if it is one person and another.
+func _surprise(target: Hittable) -> float:
+	var enemy := target.owner as Enemy
+	if target not in _unaware:
+		return 1.0
+	if player.is_human() and enemy.creature.throat == &"man" and enemy.creature.rises_after <= 0.0:
+		return enemy.health.full * 2.0 / _attack.power
+	return UNSEEN
 
 
 func _ahead(direction: Vector3, reach: float) -> Array[Hittable]:

@@ -40,7 +40,13 @@ const CALM_LASTS := 30.0
 ## How far to the side of a shot somebody has to be.
 const SHOT_WIDTH := 0.75
 
-enum Act { MOVE, STRIKE, HURT, DOWN }
+## Flying into something hurts this much, and whoever it was that much.
+const CRASH := 4.5
+const CRASHED_INTO := 3.0
+const LANDING := 2.0
+const WINDED := 1.5
+
+enum Act { MOVE, STRIKE, HURT, DOWN, HELD, THROWN }
 
 @export var creature: CreatureConfig
 ## Played where a blow lands.
@@ -84,6 +90,7 @@ var _path_to := Vector3.INF
 var _path_in := 0.0
 var _blocked_for := 0.0
 var _calmed_ago := INF
+var _thrown_by: Node3D
 
 @onready var health: Health = $Health
 @onready var awareness: Awareness = $Awareness
@@ -144,6 +151,10 @@ func _physics_process(delta: float) -> void:
 			_slow(form.deceleration * 0.5, delta)
 			if _time >= _hurt_time and is_on_floor():
 				_act = Act.MOVE
+		Act.HELD:
+			return  # goes where it is carried
+		Act.THROWN:
+			_fly()
 		Act.DOWN:
 			_slow(5.0, delta)
 			if creature.rises_after > 0.0 and not ended and not stays_down and _time > creature.rises_after:
@@ -177,6 +188,26 @@ func is_down() -> bool:
 	return _act == Act.DOWN
 
 
+func is_held() -> bool:
+	return _act == Act.HELD
+
+
+## Going about its business with no idea of what is behind it, at this point.
+func is_off_guard(from: Vector3) -> bool:
+	if is_down() or mood == HUNTING or mood == FLEEING or awareness.seen or awareness.level >= Awareness.HEARSAY:
+		return false
+	return facing_direction().angle_to(_flat(from - global_position)) > deg_to_rad(minf(creature.sight_angle, 100.0))
+
+
+func can_be_held() -> bool:
+	return not is_down() and creature.held_below > 0.0 and (health.share() <= creature.held_below or is_staggered())
+
+
+## Lying there, and not for good unless somebody sees to it.
+func would_be_finished_by(kind: StringName) -> bool:
+	return is_down() and not ended and not stays_down and kind in creature.ended_by
+
+
 func hittable() -> Hittable:
 	return _hittable
 
@@ -197,6 +228,11 @@ func can_see(prey: Player) -> bool:
 		if get_world_3d().direct_space_state.intersect_ray(query).is_empty():
 			return true
 	return false
+
+
+## Over the heart, once it is on its back.
+func lying_chest() -> Vector3:
+	return global_position - facing_direction() * form.stand_height * 0.5
 
 
 func facing_direction() -> Vector3:
@@ -345,7 +381,10 @@ func _hit() -> void:
 		if target.side != &"hunter" or target in _struck or not Sweep.is_clear(self, chest(), target):
 			continue
 		_struck.append(target)
-		target.struck.emit(Blow.new(_attack.power, _direction, self, _attack.weight))
+		var before := awareness.prey.health.amount if awareness.prey else 0.0
+		target.struck.emit(Blow.new(_attack.power, _direction, self, _attack.weight, _attack.kind))
+		if creature.drinks > 0.0 and awareness.prey and not ended:
+			health.amount += maxf(before - awareness.prey.health.amount, 0.0) * creature.drinks
 
 
 ## Fires where it was last aiming. Whoever has moved out of the way since is missed.
@@ -396,6 +435,8 @@ func _on_struck(blow: Blow) -> void:
 
 func _on_hurt(blow: Blow, staggered: bool) -> void:
 	_show_hit()
+	if is_held():
+		return
 	if staggered:
 		_act = Act.HURT
 		_time = 0.0
@@ -433,6 +474,95 @@ func breathe(kind: StringName, who: Node3D) -> void:
 			return
 	var away := _flat(global_position - who.global_position)
 	_on_struck(Blow.new(4.0, away.normalized() if away.length() > 0.05 else Vector3.BACK, who, 3.0, kind))
+
+
+# ----------------------------------------------------------------- being thrown about
+
+## Off its feet for a moment, without being hurt.
+func lose_balance(seconds: float, push := Vector3.ZERO) -> void:
+	if is_down() or is_held():
+		return
+	_act = Act.HURT
+	_time = 0.0
+	_hurt_time = seconds
+	velocity = push
+	animator.play(&"hurt", 0.05, animator.clip_length(&"hurt") / seconds)
+
+
+## Runs, if it is the kind that does.
+func take_fright(from: Vector3) -> void:
+	if creature.fears_beasts and not is_down() and not is_held():
+		awareness.alert(from)
+		_mind.run()
+
+
+func be_held() -> void:
+	_act = Act.HELD
+	_time = 0.0
+	velocity = Vector3.ZERO
+	collision_layer = 0
+	awareness.level = 1.0
+	animator.play(&"hurt", 0.1, 0.45)
+
+
+func be_carried(feet: Vector3, turned: float, delta: float) -> void:
+	global_position = global_position.lerp(feet, 1.0 - exp(-22.0 * delta))
+	facing = lerp_angle(facing, turned, 1.0 - exp(-16.0 * delta))
+	_model.rotation.y = facing
+
+
+## Let go of at this speed. At none it is only dropped.
+func be_thrown(speed: Vector3, by: Node3D) -> void:
+	if not is_held():
+		return
+	_act = Act.THROWN
+	_time = 0.0
+	_thrown_by = by
+	_struck = [_hittable]
+	velocity = speed
+	collision_mask = WORLD
+	if speed.length() > 1.0:
+		facing = atan2(-speed.x, -speed.z)
+		animator.play(&"fall", 0.1, 0.8)
+
+
+func _fly() -> void:
+	if _time > 0.04 and velocity.length() > 4.0:
+		for target in Sweep.around(self, &"hunter", chest(), 0.75):
+			if target in _struck:
+				continue
+			_struck.append(target)
+			target.struck.emit(Blow.new(CRASHED_INTO, _flat(velocity).normalized(), _thrown_by, 2.0))
+			if target.owner is Enemy:
+				velocity *= 0.5
+	if _time > 0.08 and is_on_wall():
+		_come_down(CRASH)
+	elif _time > 0.12 and is_on_floor():
+		_come_down(LANDING)
+	elif _time > 4.0:
+		_come_down(0.0)
+
+
+func _come_down(power: float) -> void:
+	collision_layer = CREATURES
+	collision_mask = _stopped_by
+	var way := _flat(velocity).normalized() if _flat(velocity).length() > 0.1 else facing_direction() * -1.0
+	_act = Act.HURT
+	_time = 0.0
+	_hurt_time = WINDED
+	if power > 0.0:
+		_on_struck(Blow.new(power, way, _thrown_by, 0.0))
+	if not is_down():
+		velocity = way * 2.0
+		animator.play_back(&"fall", WINDED)
+
+
+## The one thing it can't get up from, while it is lying there.
+func finish(kind: StringName) -> void:
+	if would_be_finished_by(kind):
+		ended = true
+		_show_hit()
+		fell.emit()
 
 
 ## Caught in something. It can be hurt but can't move or strike.

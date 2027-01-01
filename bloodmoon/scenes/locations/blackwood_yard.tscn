@@ -1,4 +1,4 @@
-[gd_scene load_steps=147 format=4]
+[gd_scene load_steps=151 format=4]
 
 [ext_resource type="Shader" path="res://assets/environments/night_sky.gdshader" id="1_r3cyq"]
 [ext_resource type="Material" path="res://assets/materials/forest_floor.tres" id="2_a0ior"]
@@ -48,7 +48,6 @@
 [ext_resource type="Shader" path="res://assets/environments/effects/scent.gdshader" id="49_1028o"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="50_3wd3d"]
 [ext_resource type="PackedScene" path="res://scenes/people/joanna.tscn" id="51_nxix2"]
-[ext_resource type="Script" path="res://scripts/people/resident.gd" id="52_3rv4g"]
 [ext_resource type="Script" path="res://scripts/quests/encounter.gd" id="53_2i7d3"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/joanna.tscn" id="54_yg704"]
 [ext_resource type="Script" path="res://scripts/quests/clue_spot.gd" id="55_rltpn"]
@@ -57,7 +56,10 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="57_vy1ix"]
 [ext_resource type="PackedScene" path="res://assets/environments/props/wolfsbane.glb" id="58_my3fk"]
 [ext_resource type="PackedScene" path="res://assets/environments/props/flume_end.glb" id="59_lsiym"]
+[ext_resource type="PackedScene" path="res://scenes/world/paper.tscn" id="59_nxix2"]
+[ext_resource type="Script" path="res://scripts/quests/paper_spot.gd" id="60_3rv4g"]
 [ext_resource type="NavigationMesh" path="res://data/paths/blackwood_yard.res" id="60_paths"]
+[ext_resource type="PackedScene" path="res://assets/environments/props/scrap_iron.glb" id="61_2i7d3"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/watchman.tscn" id="61_watch"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_ll61h"]
@@ -463,6 +465,12 @@ size = Vector3(0.5, 0.5, 0.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2i7d3"]
 size = Vector3(1.2, 1.4, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yg704"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rltpn"]
+size = Vector3(0.5, 0.5, 0.5)
 
 [node name="BlackwoodYard" type="Node3D"]
 
@@ -1997,18 +2005,8 @@ transform = Transform3D(0.9702957, 0, 0.2419219, 0, 1, 0, -0.2419219, 0, 0.97029
 
 [node name="Story" type="Node3D" parent="."]
 
-[node name="Joanna" type="CharacterBody3D" parent="Story" instance=ExtResource("51_nxix2")]
+[node name="Joanna" parent="Story" instance=ExtResource("51_nxix2")]
 transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -6.5, 0, -14.5)
-collision_layer = 16
-collision_mask = 17
-floor_max_angle = 0.8
-floor_snap_length = 0.36
-script = ExtResource("52_3rv4g")
-full_name = "Joanna"
-pose = &"Sit_Floor"
-condition = "joanna_beaten !joanna_down"
-lingers = false
-fears_beasts = false
 
 [node name="JoannaHunt" type="Node3D" parent="Story"]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -15, 0, -24.5)
@@ -2046,7 +2044,7 @@ transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.7660
 script = ExtResource("55_rltpn")
 clue = &"trampled_flowers"
 
-[node name="Look" type="Node3D" parent="Story/TrampledFlowers" instance=ExtResource("56_hmwt2")]
+[node name="Look" parent="Story/TrampledFlowers" instance=ExtResource("56_hmwt2")]
 
 [node name="Interactable" type="Area3D" parent="Story/TrampledFlowers"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
@@ -2068,7 +2066,7 @@ gives = "item:wolfsbane_flower+2"
 flag = &"wolfsbane_yard"
 days = 1
 
-[node name="Look" type="Node3D" parent="Story/WolfsbaneYard" instance=ExtResource("58_my3fk")]
+[node name="Look" parent="Story/WolfsbaneYard" instance=ExtResource("58_my3fk")]
 
 [node name="Interactable" type="Area3D" parent="Story/WolfsbaneYard"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
@@ -2089,7 +2087,7 @@ gives = "item:wolfsbane_flower+2"
 flag = &"wolfsbane_mill"
 days = 1
 
-[node name="Look" type="Node3D" parent="Story/WolfsbaneMill" instance=ExtResource("58_my3fk")]
+[node name="Look" parent="Story/WolfsbaneMill" instance=ExtResource("58_my3fk")]
 
 [node name="Interactable" type="Area3D" parent="Story/WolfsbaneMill"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
@@ -2103,7 +2101,7 @@ reach = 1.7
 [node name="Shape" type="CollisionShape3D" parent="Story/WolfsbaneMill/Interactable"]
 shape = SubResource("BoxShape3D_3rv4g")
 
-[node name="FlumeMouth" type="Node3D" parent="Story" instance=ExtResource("59_lsiym")]
+[node name="FlumeMouth" parent="Story" instance=ExtResource("59_lsiym")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, -5.75, -10.18)
 
 [node name="MouthGlow" type="OmniLight3D" parent="Story"]
@@ -2120,9 +2118,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, -5.5, -9.7)
 script = ExtResource("45_j6md5")
 destination = "res://scenes/locations/flume_tunnels.tscn"
 arrive_at = &"FromRavine"
-sound = &"step_water"
 open_when = "heard_plan"
 shut = "Rusted bars. Something a long way in is breathing"
+sound = &"step_water"
 
 [node name="Interactable" type="Area3D" parent="Story/FlumeDoor"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
@@ -2139,3 +2137,50 @@ shape = SubResource("BoxShape3D_2i7d3")
 
 [node name="FromTunnels" type="Marker3D" parent="Story" groups=["arrivals"]]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -15.5, -5.5, -6.6)
+
+[node name="More" type="Node3D" parent="."]
+
+[node name="Paper" type="Node3D" parent="More" instance=ExtResource("59_nxix2")]
+transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, 4.6, 4.7, -30.6)
+script = ExtResource("60_3rv4g")
+paper = &"foreman"
+
+[node name="IronYard" type="Node3D" parent="More"]
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 10.2, 0, 23.2)
+script = ExtResource("57_8fye6")
+gives = "item:iron+2"
+flag = &"iron_yard"
+
+[node name="Look" type="Node3D" parent="More/IronYard" instance=ExtResource("61_2i7d3")]
+
+[node name="Interactable" type="Area3D" parent="More/IronYard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("46_4s8e3")
+prompt = "Take the old iron"
+reach = 1.7
+
+[node name="Shape" type="CollisionShape3D" parent="More/IronYard/Interactable"]
+shape = SubResource("BoxShape3D_yg704")
+
+[node name="IronMill" type="Node3D" parent="More"]
+transform = Transform3D(0.34202015, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, 0.34202015, -13.4, 0, -16.6)
+script = ExtResource("57_8fye6")
+gives = "item:iron+2"
+flag = &"iron_mill"
+
+[node name="Look" type="Node3D" parent="More/IronMill" instance=ExtResource("61_2i7d3")]
+
+[node name="Interactable" type="Area3D" parent="More/IronMill"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("46_4s8e3")
+prompt = "Take the old iron"
+reach = 1.7
+
+[node name="Shape" type="CollisionShape3D" parent="More/IronMill/Interactable"]
+shape = SubResource("BoxShape3D_rltpn")

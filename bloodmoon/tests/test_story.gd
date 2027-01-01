@@ -47,9 +47,9 @@ func _read_everything() -> void:
 		_done["case:%s=hunt" % case.id] = case.id
 	for section in Sections.of(CountyMap.PLACES):
 		_ask(section.field(&"when"), "places")
-	for recipe in Goods.recipes():
+	for recipe in Goods.recipes() + Goods.works():
 		_ask(recipe.when, "recipes")
-		_done["item:" + recipe.makes] = "recipes"
+		_done[recipe.makes if recipe.lasts else "item:" + recipe.makes] = "recipes"
 		for part in recipe.from:
 			_ask("item:" + part, "recipe for " + recipe.makes)
 	for line in FileAccess.get_file_as_string(Ending.WORDS).split("\n"):
@@ -58,6 +58,7 @@ func _read_everything() -> void:
 	for item: String in Chronicle.STARTING_ITEMS:
 		_done["item:" + item] = "the start"
 	for file in DirAccess.get_files_at("res://scenes/locations"):
+		_done["at:" + file.get_basename()] = file
 		_read_scene("res://scenes/locations/" + file)
 	for file in DirAccess.get_files_at("res://scenes/people"):
 		_read_scene("res://scenes/people/" + file)

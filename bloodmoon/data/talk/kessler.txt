@@ -12,17 +12,31 @@ KESSLER: I know what I sold three weeks before each one. Bolts, both sides of th
 
 [supplies]
 KESSLER: Springs. Forestry traps, my dad's. Cartridges, if you're not fussy how old. Take it and shut the gate.
-do kessler_gave item:springs+2 item:trap item:rounds+12 item:silver+3 item:cloth
+do kessler_gave item:springs+2 item:trap item:rounds+12 item:silver+3 item:cloth item:iron+2
 KESSLER: And I melted down the good spoons. My wife would want it known that they were the good ones.
 -> end
 
 [again]
 ? I need more -> more {item:silver>2}
+? Anything with more bite? -> bite {!kessler_hatchet}
+? Got a police scanner? -> scanner {case:hollow_creek=closed !kessler_scanner}
 ? Good night -> end
 KESSLER: I've got bolts. I've got a lot of bolts.
 -> end
 
 [more]
 KESSLER: I'll take silver. Everybody's taking silver.
-do item:silver-1 item:rounds+12 item:springs+2
+do item:silver-1 item:rounds+12 item:springs+2 item:iron+2
+-> end
+
+[bite]
+> He's gone from the gap for a minute. What comes back through it comes handle first.
+KESSLER: Iron head. They don't make them of iron any more, and there's a reason, and there's a reason not to. My dad kept it by the bed.
+do kessler_hatchet item:hatchet item:iron+2
+-> end
+
+[scanner]
+KESSLER: I've got the one I listened to Dale on. I've stopped. It used to be drunks.
+> It comes through the gap on its side.
+do kessler_scanner item:scanner
 -> end

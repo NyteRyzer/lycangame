@@ -69,6 +69,18 @@ enum Hands { NONE, CLAWS, HUMAN }
 ## Used instead when attacking at a run. Leave empty for none.
 @export var running_attack: AttackConfig
 
+@export_group("Close fighting")
+## Strikes everything around it at once. `reach` is how far to every side. None for a person.
+@export var around: AttackConfig
+## Instinct it takes.
+@export var around_cost: float = 14.0
+## Anyone afraid of beasts runs when closer than this.
+@export var frightens: float = 0.0
+## How far off it can take hold of somebody. 0 for a form that can't.
+@export var grasp: float = 0.0
+## Throws what it holds. Otherwise it shakes it.
+@export var throws: bool = true
+
 @export_group("Health")
 ## Share of each blow that gets through to this form.
 @export var softness: float = 1.0

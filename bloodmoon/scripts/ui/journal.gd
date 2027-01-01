@@ -7,7 +7,7 @@ extends Control
 
 signal shut_again
 
-const PAGES: Array[String] = ["Case", "Map", "Creatures", "Bag", "Self"]
+const PAGES: Array[String] = ["Case", "Map", "Creatures", "Papers", "Bag", "Self"]
 const LORE := "res://data/creatures/lore.txt"
 const INK := Color(0.93, 0.9, 0.83)
 
@@ -119,6 +119,20 @@ func open(player: Player) -> void:
 	turn_to(page)
 
 
+## At the first thing the workbench has left to make.
+func open_at_bench(player: Player) -> void:
+	open(player)
+	turn_to(PAGES.find("Bag"))
+	for i in _entries.size():
+		if _entries[i].label.begins_with("At the bench"):
+			(_list.get_child(i) as Button).grab_focus()
+			return
+
+
+static func _at_bench() -> bool:
+	return Conditions.met("room_bench at:hotel_room")
+
+
 func shut() -> void:
 	if not visible:
 		return
@@ -226,6 +240,7 @@ func _gather() -> Array[Entry]:
 		"Case": return _names() if _naming else _cases()
 		"Map": return _places()
 		"Creatures": return _creatures()
+		"Papers": return _papers()
 		"Bag": return _bag()
 	return _self()
 
@@ -290,6 +305,13 @@ func _creatures() -> Array[Entry]:
 	return out
 
 
+func _papers() -> Array[Entry]:
+	var out: Array[Entry] = []
+	for paper in Papers.found():
+		out.append(Entry.new(paper.field(&"title"), "", paper.text))
+	return out
+
+
 func _bag() -> Array[Entry]:
 	var out: Array[Entry] = []
 	for section in Sections.of(Goods.ITEMS):
@@ -302,19 +324,21 @@ func _bag() -> Array[Entry]:
 				_player.toolbelt.pick(section.name)
 				refresh()
 		out.append(entry)
-	for recipe in Goods.recipes():
-		if not Conditions.met(recipe.when):
+	for recipe in Goods.recipes() + Goods.works():
+		if not Conditions.met(recipe.when) or recipe.lasts and (not _at_bench() or Chronicle.has_flag(recipe.makes)):
 			continue
 		var parts: PackedStringArray = []
 		for part in recipe.from:
 			parts.append("%s   %d of %d" % [Goods.title(part), Chronicle.count(part), recipe.from[part]])
-		var title := Goods.title(recipe.makes) + (" x%d" % recipe.count if recipe.count > 1 else "")
-		var entry := Entry.new("Make: " + title, title, "\n".join(parts), true)
+		var title := recipe.title if recipe.lasts else Goods.title(recipe.makes) + (" x%d" % recipe.count if recipe.count > 1 else "")
+		var entry := Entry.new(("At the bench: " if recipe.lasts else "Make: ") + title, title, (recipe.text + "\n\n" if recipe.lasts else "") + "\n".join(parts), true)
 		if Goods.can_make(recipe):
 			entry.actions["Make it"] = func() -> void:
 				Goods.make(recipe)
 				refresh()
 		out.append(entry)
+	if Chronicle.trunk:
+		out.append(Entry.new("In the trunk", "", "\n".join(Chronicle.trunk.keys().map(func(item: StringName) -> String: return "%s   %d" % [Goods.title(item), Chronicle.trunk[item]]))))
 	return out
 
 

@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/costume.gd" id="1_lxeyg"]
+[ext_resource type="PackedScene" path="res://assets/characters/people/man.glb" id="2_hspo2"]
+
+[node name="Ash" type="Node3D"]
+script = ExtResource("1_lxeyg")
+tints = Dictionary[StringName, Color]({
+&"Belt": Color(0.16, 0.11, 0.08, 1),
+&"Body": Color(0.84, 0.86, 0.94, 1),
+&"Boots": Color(0.14, 0.11, 0.1, 1),
+&"CoatTail": Color(0.11, 0.09, 0.11, 1),
+&"Eyebrows": Color(0.3, 0.27, 0.26, 1),
+&"Hem": Color(0.11, 0.09, 0.11, 1),
+&"Jacket": Color(0.11, 0.09, 0.11, 1),
+&"Legs": Color(0.84, 0.86, 0.94, 1),
+&"Pants": Color(0.13, 0.12, 0.14, 1),
+&"Parted": Color(0.32, 0.29, 0.28, 1),
+&"Shirt": Color(1.25, 1.2, 1.1, 1)
+})
+wears = Array[StringName]([&"Shirt", &"Jacket", &"CoatTail", &"Pants", &"Boots", &"Parted", &"Hem"])
+
+[node name="Model" type="Node3D" parent="." instance=ExtResource("2_hspo2")]
+transform = Transform3D(1.02, 0, 0, 0, 1.02, 0, 0, 0, 1.02, 0, 0, 0)

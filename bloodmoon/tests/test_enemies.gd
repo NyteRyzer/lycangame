@@ -91,7 +91,7 @@ func test_goes_down_and_stays_down() -> void:
 
 
 func test_blows_from_the_player_count() -> void:
-	var two := await _face_off(WATCHMAN, 1.1, 180.0)
+	var two := await _face_off(WATCHMAN, 1.1)  # from behind it would be over at once
 	var player := two[0] as Player
 	var enemy := two[1] as Enemy
 	player.input_source.attack = true

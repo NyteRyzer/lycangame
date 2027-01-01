@@ -62,6 +62,7 @@ func test_the_journal_from_the_keyboard() -> void:
 	Chronicle.set_case(&"hollow_creek", CaseFile.OPEN)
 	var case := CaseFile.named(&"hollow_creek")
 	_find_clues(case, case.needs)
+	Papers.add(Papers.all()[0].name)
 	await press(&"journal")
 	check(hud.journal.visible and get_tree().paused, "should open and stop time")
 	check(hud.journal.entries().size() == 1 + case.needs, "should show the case and its clues")

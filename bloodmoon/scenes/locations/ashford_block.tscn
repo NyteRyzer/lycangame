@@ -1,4 +1,4 @@
-[gd_scene load_steps=221 format=3]
+[gd_scene load_steps=220 format=3]
 
 [ext_resource type="Shader" path="res://assets/environments/night_sky.gdshader" id="1_3fdg7"]
 [ext_resource type="PackedScene" path="res://assets/environments/city/street_2lane.glb" id="2_7dyps"]
@@ -71,7 +71,6 @@
 [ext_resource type="PackedScene" path="res://scenes/interactables/payphone.tscn" id="68_uwng3"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/notice_board.tscn" id="71_nyhvn"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/door.tscn" id="74_8qyi4"]
-[ext_resource type="Script" path="res://scripts/interaction/door.gd" id="75_dk2gn"]
 [ext_resource type="Script" path="res://scripts/world/map_exit.gd" id="76_5whga"]
 [ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="77_rncyl"]
 [ext_resource type="Script" path="res://scripts/senses/noise_source.gd" id="78_3mvsi"]
@@ -79,7 +78,6 @@
 [ext_resource type="PackedScene" path="res://scenes/world/trail_sign.tscn" id="81_eqab0"]
 [ext_resource type="PackedScene" path="res://scenes/people/dale.tscn" id="82_7t374"]
 [ext_resource type="PackedScene" path="res://scenes/world/scent_trail.tscn" id="82_hkmsp"]
-[ext_resource type="Script" path="res://scripts/people/resident.gd" id="83_i51k8"]
 [ext_resource type="PackedScene" path="res://scenes/people/ruby.tscn" id="84_2365e"]
 [ext_resource type="Shader" path="res://assets/environments/effects/scent.gdshader" id="84_fsl87"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="85_02x3m"]
@@ -89,12 +87,13 @@
 [ext_resource type="Script" path="res://scripts/world/only_when.gd" id="88_hgw8t"]
 [ext_resource type="Script" path="res://scripts/world/road_out.gd" id="89_as8qc"]
 [ext_resource type="PackedScene" path="res://scenes/world/car.tscn" id="90_c6k76"]
-[ext_resource type="Script" path="res://scripts/vehicles/car.gd" id="91_ehpld"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="92_f5jrf"]
 [ext_resource type="Script" path="res://scripts/interaction/talker.gd" id="92_utm6w"]
 [ext_resource type="Script" path="res://scripts/quests/clue_spot.gd" id="93_pe5a1"]
 [ext_resource type="PackedScene" path="res://assets/environments/props/claw_marks.glb" id="94_mobha"]
 [ext_resource type="Script" path="res://scripts/quests/spoken_start.gd" id="95_gmukb"]
+[ext_resource type="PackedScene" path="res://scenes/world/paper.tscn" id="95_k36hu"]
+[ext_resource type="Script" path="res://scripts/quests/paper_spot.gd" id="96_7t374"]
 [ext_resource type="Script" path="res://scripts/quests/opens_case.gd" id="96_njpfe"]
 [ext_resource type="NavigationMesh" path="res://data/paths/ashford_block.res" id="97_7t374"]
 
@@ -2745,29 +2744,14 @@ shape = SubResource("BoxShape3D_ehpld")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 6, 0)
 shape = SubResource("BoxShape3D_utm6w")
 
-[node name="DinerDoor" type="Node3D" parent="Story" instance=ExtResource("74_8qyi4")]
+[node name="DinerDoor" parent="Story" instance=ExtResource("74_8qyi4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
-script = ExtResource("75_dk2gn")
 
-[node name="Dale" type="CharacterBody3D" parent="Story" instance=ExtResource("82_7t374")]
+[node name="Dale" parent="Story" instance=ExtResource("82_7t374")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 25.2, -0.15, 0.2)
-collision_layer = 16
-collision_mask = 17
-floor_max_angle = 0.8
-floor_snap_length = 0.36
-script = ExtResource("83_i51k8")
-full_name = "Sheriff Haskins"
-pose = &"Arms_Folded"
 
-[node name="Ruby" type="CharacterBody3D" parent="Story" instance=ExtResource("84_2365e")]
+[node name="Ruby" parent="Story" instance=ExtResource("84_2365e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 0, -12.6)
-collision_layer = 16
-collision_mask = 17
-floor_max_angle = 0.8
-floor_snap_length = 0.36
-script = ExtResource("83_i51k8")
-full_name = "Ruby"
-pose = &"Work"
 
 [node name="Bench" type="Marker3D" parent="Story" groups=["places"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, -4.7)
@@ -2784,34 +2768,23 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 9, 0
 [node name="Hotel" type="Marker3D" parent="Story" groups=["places"]]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7.4, 0, 5.2)
 
-[node name="LocalA" type="CharacterBody3D" parent="Story" instance=ExtResource("85_mseqt")]
+[node name="LocalA" parent="Story" instance=ExtResource("85_mseqt")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 9, 0, -4.4)
-collision_layer = 16
-collision_mask = 17
-floor_max_angle = 0.8
-floor_snap_length = 0.36
-script = ExtResource("83_i51k8")
 timetable = "7.5 Corner Idle
 9 Bank Phone
 12.5 Window Idle
 15 Corner Arms_Folded
 16.5 away"
 
-[node name="LocalB" type="CharacterBody3D" parent="Story" instance=ExtResource("86_nweil")]
+[node name="LocalB" parent="Story" instance=ExtResource("86_nweil")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 7.4, 0, 5.2)
-collision_layer = 16
-collision_mask = 17
-floor_max_angle = 0.8
-floor_snap_length = 0.36
-script = ExtResource("83_i51k8")
 timetable = "8 Hotel Arms_Folded
 10 Window Idle
 13 Bank Phone
 16 away"
 
-[node name="SheriffCar" type="StaticBody3D" parent="Story" instance=ExtResource("87_b8ogl")]
+[node name="SheriffCar" parent="Story" instance=ExtResource("87_b8ogl")]
 transform = Transform3D(0.06975651, 0, 0.9975641, 0, 1, 0, -0.9975641, 0, 0.06975651, 32, -0.15, -3.2)
-collision_mask = 0
 
 [node name="RoadEndEast" type="StaticBody3D" parent="Story"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.5, 0, 0)
@@ -2842,13 +2815,8 @@ shape = SubResource("BoxShape3D_mobha")
 [node name="FromCounty" type="Marker3D" parent="Story" groups=["arrivals"]]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 24.5, -0.1, -1.5)
 
-[node name="Car" type="CharacterBody3D" parent="Story" instance=ExtResource("90_c6k76")]
+[node name="Car" parent="Story" instance=ExtResource("90_c6k76")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 20.2, -0.13, 2.1)
-collision_mask = 17
-wall_min_slide_angle = 0.1
-floor_max_angle = 0.75
-floor_snap_length = 0.5
-script = ExtResource("91_ehpld")
 starts_here = true
 
 [node name="HotelDoor" type="Node3D" parent="Story"]
@@ -2900,7 +2868,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9.9
 script = ExtResource("93_pe5a1")
 clue = &"claw_marks"
 
-[node name="Look" type="Node3D" parent="Story/ClawMarks" instance=ExtResource("94_mobha")]
+[node name="Look" parent="Story/ClawMarks" instance=ExtResource("94_mobha")]
 
 [node name="Interactable" type="Area3D" parent="Story/ClawMarks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.75, 0.15)
@@ -2927,3 +2895,10 @@ flag = &"case_begun"
 
 [node name="Paths" type="NavigationRegion3D" parent="."]
 navigation_mesh = ExtResource("97_7t374")
+
+[node name="More" type="Node3D" parent="."]
+
+[node name="Paper" type="Node3D" parent="More" instance=ExtResource("95_k36hu")]
+transform = Transform3D(0.9781476, 0, 0.2079117, 0, 1, 0, -0.2079117, 0, 0.9781476, 4.2, 0.48, -5.35)
+script = ExtResource("96_7t374")
+paper = &"editorial"

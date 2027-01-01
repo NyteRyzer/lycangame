@@ -79,6 +79,7 @@ throat = &"beast"
 display_name = "Elias Mercer"
 body = SubResource("Resource_lu6tf")
 health = 22.0
+held_below = 0.3
 takes = Dictionary[StringName, float]({
 &"iron": 1.0,
 &"lead": 0.75,

@@ -5,7 +5,14 @@ extends Node
 
 signal changed
 
-const AIMED: Array[StringName] = [&"camera", &"revolver"]
+const AIMED: Array[StringName] = [&"camera", &"revolver", &"shotgun"]
+## Attack swings these instead of a fist.
+const BLOWS: Dictionary[StringName, Array] = {
+	&"hatchet": [preload("res://data/items/hatchet_right.tres"), preload("res://data/items/hatchet_left.tres")],
+	&"stake": [preload("res://data/items/stake.tres")],
+}
+## Models named differently from the item.
+const LOOKS: Dictionary[StringName, StringName] = {&"shotgun": &"sawn_off"}
 const SUPPRESSED_FOR := 90.0
 const BANDAGE := 5.0
 const WOLFSBANE_REACH := 4.5
@@ -46,6 +53,28 @@ func is_aimed() -> bool:
 	return current() in AIMED
 
 
+func is_swung() -> bool:
+	return BLOWS.has(current())
+
+
+func blows() -> Array[AttackConfig]:
+	var out: Array[AttackConfig] = []
+	out.assign(BLOWS[current()])
+	return out
+
+
+## How many of something the current tool has left, for showing. -1 if it doesn't run out.
+func left() -> int:
+	match current():
+		&"revolver":
+			return rounds()
+		&"shotgun":
+			return Chronicle.count(&"shells")
+		&"camera", &"hatchet", &"":
+			return -1
+	return Chronicle.count(current())
+
+
 func rounds() -> int:
 	return Chronicle.count(&"rounds") + Chronicle.count(&"silver_rounds")
 
@@ -72,6 +101,8 @@ func use() -> bool:
 			var set_down := trap.instantiate() as Node3D
 			_player.get_parent().add_child(set_down)
 			set_down.global_position = _player.global_position + _player.facing_direction() * 0.9
+		&"hatchet", &"stake":
+			return _refuse("%s to swing it" % InputPrompt.label_for(&"attack", false) if tool == &"hatchet" else "%s, when one of them is down" % InputPrompt.label_for(&"attack", false))
 		_:
 			return _refuse("Hold %s to aim" % InputPrompt.label_for(&"aim", false))
 	Sounds.at(_player, HEARD[tool], -6.0)
@@ -86,11 +117,16 @@ func _refuse(why: String) -> bool:
 	return false
 
 
+## Farther out of a bigger jar.
+func reach_of(reach: float) -> float:
+	return reach * (1.5 if Chronicle.has_flag(&"big_jars") else 1.0)
+
+
 ## Something that spreads around the hunter and does its work on whoever it touches.
 func _release(kind: StringName, reach: float, effect: PackedScene) -> void:
 	if effect:
 		OneShot.play(effect, _player.get_parent(), _player.global_position)
 	for enemy: Enemy in get_tree().get_nodes_in_group(Enemy.GROUP):
 		var to := enemy.global_position - _player.global_position
-		if to.length() < reach:
+		if to.length() < reach_of(reach):
 			enemy.breathe(kind, _player)

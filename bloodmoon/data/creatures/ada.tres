@@ -45,6 +45,7 @@ throat = &"ghost"
 display_name = "Ada Marsh"
 body = SubResource("Resource_n1qth")
 health = 11.0
+held_below = 0.0
 takes = Dictionary[StringName, float]({
 &"": 0.0,
 &"iron": 2.6,

@@ -51,8 +51,11 @@ func update(delta: float) -> void:
 	if player.intent.interact and _since > 0.4 and absf(_car.speed) < 6.0:
 		if _car.let_out():
 			player.change_state(&"ground")
+			var took := Chronicle.fill_up()
 			if Travel.keep(player) and hud:
 				hud.say("Saved")
+			if took and hud:
+				hud.news().tell("From the trunk", "\n".join(took.keys().map(func(item: StringName) -> String: return "%s   %d" % [Goods.title(item), took[item]])))
 		elif hud:
 			hud.say("No room to get out here")
 

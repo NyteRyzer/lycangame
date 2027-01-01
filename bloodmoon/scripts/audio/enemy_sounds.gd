@@ -7,6 +7,9 @@ const THROATS: Dictionary[StringName, Dictionary] = {
 	&"man": {&"hurt": &"hurt", &"down": &"hurt"},
 	&"beast": {&"curious": &"growl", &"hunting": &"roar", &"searching": &"growl", &"strike": &"snarl", &"hurt": &"yelp", &"down": &"yelp", &"idle": &"growl"},
 	&"ghost": {&"curious": &"cold", &"hunting": &"wail", &"strike": &"wail", &"hurt": &"cold", &"down": &"wail", &"idle": &"cold"},
+	&"pale": {&"curious": &"hiss", &"hunting": &"hiss", &"searching": &"hiss", &"strike": &"hiss", &"hurt": &"hiss", &"down": &"wail"},
+	&"witch": {&"curious": &"whisper", &"hunting": &"hex", &"searching": &"whisper", &"hurt": &"hurt", &"down": &"hurt", &"idle": &"whisper"},
+	&"deep": {&"curious": &"deep", &"hunting": &"deep", &"searching": &"deep", &"strike": &"deep", &"hurt": &"deep", &"down": &"deep", &"idle": &"deep"},
 	&"skin": {&"curious": &"skin", &"hunting": &"skin", &"strike": &"skin", &"hurt": &"skin", &"down": &"skin", &"idle": &"flesh"},
 }
 
@@ -73,7 +76,7 @@ func _on_hurt(blow: Blow, _staggered: bool) -> void:
 		Sounds.at(_enemy, &"sizzle", -5.0)
 	elif _enemy.creature.throat != &"ghost":
 		Sounds.at(_enemy, &"hit_heavy" if blow.power > 2.4 else &"hit", -4.0, 40.0, Sounds.about())
-	_say(&"hurt", -7.0)
+	_say(&"hurt", -7.0, 1.35 if _enemy.creature.throat == &"witch" else 1.0)
 
 
 func _on_fell() -> void:

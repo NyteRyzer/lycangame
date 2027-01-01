@@ -20,6 +20,12 @@ static var _driving := false
 static var _came_by := &""
 
 
+## The map the hunter is in, by its file's name.
+static func here() -> String:
+	var map := (Engine.get_main_loop() as SceneTree).current_scene
+	return map.scene_file_path.get_file().get_basename() if map else ""
+
+
 static func go(player: Player, map: String, arrive_at: StringName) -> void:
 	_arrive_at = arrive_at
 	_form = player.forms.find(player.form)

@@ -351,6 +351,11 @@ def clips(library, rig, out):
     out.clip("Punch_R", strike(library, rig, "Melee_Hook", 0.10, 0.47))
     out.clip("Punch_L", strike(library, rig, "Melee_Hook", 0.10, 0.47, mirrored=True))
     out.clip("Jump_Land", h.make_hurt(library, rig, stand)[:8])
+    out.clip("Lie_Loop", breathing(h.make_fall(library, rig, stand)[-1], 4.0, 0.6))
+    out.clip("Cast", strike(library, rig, "OverhandThrow", 0.0, 1.25))
+    out.clip("Swing_R", strike(library, rig, "Sword_Regular_A", 0.0, 0.60))
+    out.clip("Swing_L", strike(library, rig, "Sword_Regular_B", 0.0, 0.60))
+    out.clip("Lunge", strike(library, rig, "Sword_Dash", 0.0, 1.2))
 
 
 # ------------------------------------------------------------------ people

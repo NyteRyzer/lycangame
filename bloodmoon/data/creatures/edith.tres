@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="CreatureConfig" format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_config.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/forms/form_config.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/ai/creature_config.gd" id="3"]
+[ext_resource type="PackedScene" path="res://assets/characters/people/edith.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/effects/hex_flash.tscn" id="5"]
+
+[sub_resource type="Resource" id="blow_0"]
+script = ExtResource("1")
+clip = &"Cast"
+time = 1.25
+hit_from = 0.52
+hit_until = 0.62
+power = 1.2
+weight = 0.5
+shoots = true
+kind = &"hex"
+effect = ExtResource("5")
+reach = 13.0
+height = 1.1
+step = 0.0
+
+[sub_resource type="Resource" id="body"]
+script = ExtResource("2")
+display_name = "Edith Crane"
+model = ExtResource("4")
+walk_speed = 1.5
+sprint_speed = 3.4
+acceleration = 12.0
+deceleration = 14.0
+turn_speed = 7.5
+healing = 0.0
+footing = 2.4
+clips = Dictionary[StringName, StringName]({
+&"fall": &"Fall",
+&"hurt": &"Hurt",
+&"idle": &"Idle",
+&"land": &"Jump_Land",
+&"sprint": &"Sprint",
+&"walk": &"Walk"
+})
+attacks = Array[ExtResource("1")]([SubResource("blow_0")])
+
+[resource]
+script = ExtResource("3")
+display_name = "Edith Crane"
+body = SubResource("body")
+throat = &"witch"
+gun = &"hex"
+health = 12.0
+sight = 24.0
+sight_angle = 180.0
+notice_time = 0.2
+rest = Vector2(1.1, 2.1)
+circles_at = 7.0
+warded = true
+takes = Dictionary[StringName, float]({
+&"iron": 1.8,
+&"lead": 0.8,
+&"salt": 0.5,
+&"silver": 0.8
+})
+words = Dictionary[StringName, String]({
+&"hunting": "Forty years I kept wolves out of this village.",
+&"searching": "I know every board of this cellar."
+})

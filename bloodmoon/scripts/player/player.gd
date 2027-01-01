@@ -17,6 +17,10 @@ signal wrenched(which: int)
 ## Fired, from here. Anything with ears hears it.
 signal shot(at: Vector3)
 signal clicked_empty
+## Struck everything around at once, or howled.
+signal pounded
+## Stopped a blow just in time.
+signal turned_aside
 ## What a picture caught, or nothing.
 signal picture_taken(subject: Photograph)
 
@@ -117,7 +121,12 @@ func _ready() -> void:
 		&"down": DownState.new(self),
 		&"aim": AimState.new(self),
 		&"drive": DriveState.new(self),
+		&"guard": GuardState.new(self),
+		&"pound": PoundState.new(self),
+		&"grab": GrabState.new(self),
+		&"stake": StakeState.new(self),
 	}
+	Chronicle.news.changed.connect(_wear_hide)
 	var arrived := Travel.arrive(self)
 	if not arrived:
 		apply_form(forms[0])
@@ -181,7 +190,7 @@ func apply_form(new_form: FormConfig, fit: FormFit = null) -> void:
 		_arm = ArmAim.new()
 		(fresh.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D).add_child(_arm)
 	_cylinder.radius = form.radius
-	health.softness = form.softness * (0.8 if not is_human() and Chronicle.knows(&"thick_hide") else 1.0)
+	_wear_hide()
 	health.footing = form.footing
 	health.healing = form.healing
 	_low = fit != null and fit.low
@@ -190,6 +199,12 @@ func apply_form(new_form: FormConfig, fit: FormFit = null) -> void:
 		global_position = fit.feet
 	_wear_sense()
 	form_changed.emit(form)
+
+
+## How much of a blow gets through, for this body and what it has on.
+func _wear_hide() -> void:
+	var helped := Chronicle.has_flag(&"padded_coat") if is_human() else Chronicle.knows(&"thick_hide")
+	health.softness = form.softness * (1.0 if not helped else 0.75 if is_human() else 0.8)
 
 
 func _wear_sense() -> void:
@@ -230,7 +245,7 @@ func _physics_process(delta: float) -> void:
 	if is_human() and is_instance_valid(_arm):
 		_arm.amount = move_toward(_arm.amount, 1.0 if state_name() == &"aim" else 0.0, delta * 7.0)
 		_arm.direction = -camera.global_basis.z
-		if is_instance_valid(_in_hand):  # along the view, whatever the wrist is doing
+		if is_instance_valid(_in_hand) and state_name() == &"aim":  # along the view, whatever the wrist is doing
 			_in_hand.global_basis = camera.global_basis.orthonormalized()
 	_remember_safe_ground(delta)
 	if global_position.y < FALL_LIMIT:
@@ -392,6 +407,9 @@ func set_swell(size: float) -> void:
 # ------------------------------------------------------------------- tools
 
 func _reach_for_tools() -> void:
+	if not is_human():
+		_fight_close()
+		return
 	if intent.next_tool:
 		toolbelt.next()
 	if intent.use_tool and is_free():
@@ -400,12 +418,32 @@ func _reach_for_tools() -> void:
 		change_state(&"aim")
 
 
+## What the tool buttons do for something with no use for tools.
+func _fight_close() -> void:
+	if not (is_free() or state_name() == &"guard"):
+		return
+	if intent.use_tool and PoundState.can_start(self):
+		if instinct.covers(form.around_cost):
+			change_state(&"pound")
+		else:
+			refuse(&"tired")
+	elif intent.next_tool and form.grasp > 0.0:
+		change_state(&"grab")
+	elif intent.aim and is_free() and animator.has_role(&"guard"):
+		change_state(&"guard")
+
+
+## The blows attack throws: the form's own, or those of what is in the hunter's hand.
+func blows() -> Array[AttackConfig]:
+	return toolbelt.blows() if is_human() and toolbelt.is_swung() else form.attacks
+
+
 ## Puts the tool in the hunter's hand, or takes it away again.
 func show_tool(tool: StringName) -> void:
 	if is_instance_valid(_in_hand):
 		_in_hand.queue_free()
 	_in_hand = null
-	var model := "res://assets/environments/props/%s.glb" % tool
+	var model := "res://assets/environments/props/%s.glb" % Toolbelt.LOOKS.get(tool, tool)
 	if tool != &"" and ResourceLoader.exists(model):
 		_in_hand = (load(model) as PackedScene).instantiate() as Node3D
 		hold(_in_hand, Transform3D.IDENTITY)
@@ -527,6 +565,9 @@ func _on_struck(blow: Blow) -> void:
 	var slide := _state as SlideState
 	if health.is_spent() or state_name() == &"change" or (slide and slide.is_slipping()):
 		return
+	var guard := _state as GuardState
+	if guard and guard.stops(blow):
+		return
 	health.take(blow)
 
 
@@ -539,7 +580,7 @@ func _on_hurt(blow: Blow, staggered: bool) -> void:
 		if hud and hud.is_open():
 			hud.interrupt()  # whatever it was can wait
 		staggered = true
-	if staggered and state_name() in [&"ground", &"air", &"attack", &"slide", &"busy", &"aim"]:
+	if staggered and state_name() in [&"ground", &"air", &"attack", &"slide", &"busy", &"aim", &"guard", &"grab", &"stake"]:
 		change_state(&"hurt", blow)
 	else:
 		velocity += blow.direction * blow.push() * 0.4
@@ -568,12 +609,14 @@ func is_hunted(within := 16.0) -> bool:
 func loudness() -> float:
 	var pace := horizontal_speed()
 	if state_name() == &"attack":
-		return 13.0
+		return 2.0 if (_state as AttackState).is_quiet() else 13.0
+	if state_name() in [&"pound", &"grab"]:
+		return 16.0
 	if is_human() and Chronicle.knows(&"light_step"):
 		pace *= 0.5
 	if not is_on_floor() or pace < 0.5:
 		return 0.0
-	return lerpf(3.0, 14.0, clampf(inverse_lerp(form.walk_speed, form.sprint_speed, pace), 0.0, 1.0)) * form.footfall
+	return lerpf(1.7, 14.0, clampf(inverse_lerp(form.walk_speed, form.sprint_speed, pace), 0.0, 1.0)) * form.footfall
 
 
 ## How easily this body is made out in the dark. A person standing without a light is 1.

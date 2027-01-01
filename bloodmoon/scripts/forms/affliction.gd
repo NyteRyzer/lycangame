@@ -38,10 +38,18 @@ func _ready() -> void:
 func wear(much: float) -> void:
 	if suppressed_for > 0.0 or is_lost or is_cured():
 		return
-	Chronicle.control -= much * WEARS[Chronicle.infection] * (0.55 if Chronicle.knows(&"firm_hold") else 1.0)
+	Chronicle.control -= much * WEARS[Chronicle.infection] * _help()
 	if Chronicle.control <= 0.0 and not Chronicle.knows(&"still_me"):
 		is_lost = true
 		lost.emit()
+
+
+## What keeps it from wearing down as fast, multiplied together.
+func _help() -> float:
+	var out := 0.55 if Chronicle.knows(&"firm_hold") else 1.0
+	if Conditions.met("today:slept_sound"):
+		out *= 0.7
+	return out * (0.75 if Chronicle.has_flag(&"red_thread") else 1.0)
 
 
 func has_struck() -> void:

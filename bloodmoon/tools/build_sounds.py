@@ -495,7 +495,62 @@ def skin(i):
     return mix((0, 0.8, flesh(i)), (0.05, 0.7, throat(p, 0.8, 0.9, ((700, 1.0, 90), (1150, 1.0, 100), (2400, 0.6, 200)), 0.8) * swell(length, 0.05, 0.4)))
 
 
+@sound("hiss", 3, 0.6)
+def hiss(i):
+    """Something that has no use for breath, letting some go."""
+    length = 0.75 + 0.08 * i
+    air = band(noise(length), 2200, 9000) * curve(length, [(0, 0.2), (0.08, 1.0), (length, 0.25)])
+    p = curve(length, [(0, 190 + 20 * i), (0.1, 300 + 30 * i), (length, 120)])
+    return hard(air * 0.8 + throat(p, 0.95, 1.4, ((600, 1.0, 120), (1700, 0.9, 200), (3400, 0.8, 300)), 0.9), 1.6) * swell(length, 0.02, 0.4)
+
+
+@sound("hex", 2, 0.6)
+def hex(i):
+    """A word said backwards, and then it arrives."""
+    length = 0.7
+    word = throat(curve(length, [(0, 260), (0.3, 210 + 20 * i), (length, 330)]), 0.1, 1.6, ((500, 1.0, 90), (1900, 0.9, 160), (2900, 0.5, 250))) * swell(length, 0.25, 0.3)
+    return room(mix((0, 1.0, word[::-1]), (0.42, 0.9, bell(0.9, [(830, 1, 0.09), (1170, 0.8, 0.12), (1990, 0.6, 0.07)])), (0.42, 0.8, band(noise(0.5), 300, 2500) * decay(0.5, 0.06))), 1.8, 0.7)
+
+
+@sound("whisper", 2, 0.4)
+def whisper(i):
+    length = 1.6
+    talk = (0.5 + 0.5 * np.sin(2 * np.pi * np.cumsum(3.4 + 1.5 * slow(length, 0.2, -1, 1)) / RATE)) ** 2
+    return room(band(noise(length), 1500, 7000) * talk * swell(length, 0.2, 0.5) + 0.4 * band(noise(length), 500, 1100) * talk[::-1] * swell(length, 0.2, 0.5), 1.2, 0.6)
+
+
+@sound("deep", 3, 0.8)
+def deep(i):
+    """Two voices, one of them under the floor."""
+    length = 1.3 + 0.15 * i
+    p = curve(length, [(0, 48 + 3 * i), (length * 0.35, 61 + 4 * i), (length, 39)])
+    x = throat(p, 0.6, 0.5, ((260, 1.0, 70), (610, 0.8, 110), (1050, 0.5, 150)), 1.5) + 0.7 * throat(p * 1.498, 0.5, 0.4, ((420, 1.0, 90), (900, 0.7, 140)), 1.3)
+    return room(hard(x, 2.2) * swell(length, 0.12, 0.5) + 0.3 * crackle(length, 90, 700, 5000, 0.003), 1.6, 0.5, 1800)
+
+
+# ------------------------------------------------------------------ the weather
+
+@sound("thunder", 3, 0.95)
+def thunder(i):
+    """Close: the crack, and then the rest of the sky."""
+    length = 6.0
+    crack = band(noise(0.9), 300, 7000) * sum(np.roll(decay(0.9, 0.03), int(at * RATE)) * (np.arange(int(0.9 * RATE)) >= int(at * RATE)) for at in (0.0, 0.05 + 0.02 * i, 0.16, 0.31))
+    roll = band(noise(length), None, 150) * 7 * slow(length, 0.35, 0.1, 1.0) * curve(length, [(0, 0), (0.08, 1.0), (1.2, 0.8), (length, 0)])
+    return room(hard(mix((0, 1.0, crack), (0.02, 1.0, roll), (0, 1.2, thump(1.5, 70, 26, 0.3))), 1.5), 2.5, 0.5, 900)
+
+
+@sound("thunder_far", 3, 0.6)
+def thunder_far(i):
+    length = 7.0 + i
+    return room(band(noise(length), None, 95) * 7 * slow(length, 0.6, 0.05, 1.0) * swell(length, 0.9 + 0.4 * i, 4.0), 2.0, 0.4, 400)
+
+
 # ------------------------------------------------------------------ things that get used
+
+@sound("punch_clock", 1, 0.6)
+def punch_clock(i):
+    return room(mix((0, 0.5, bell(0.1, [(1900, 1, 0.006), (3300, 0.6, 0.004)])), (0.12, 1.0, thump(0.2, 260, 120, 0.03)), (0.12, 0.7, band(noise(0.08), 900, 6000) * decay(0.08, 0.01)), (0.2, 0.55, bell(1.6, [(1046, 1, 0.3), (2093, 0.5, 0.2), (3140, 0.2, 0.1)]))), 1.0, 0.4)
+
 
 @sound("door_open", 2, 0.55)
 def door_open(i):

@@ -10,6 +10,7 @@ func _ready() -> void:
 	Chronicle.news.clue_found.connect(_on_clue)
 	Chronicle.news.case_changed.connect(_on_case)
 	Chronicle.news.given.connect(_on_given)
+	Chronicle.news.stowed.connect(func(id: StringName, count: int) -> void: tell(Goods.title(id) + ("   %d" % count if count > 1 else ""), "In the trunk"))
 	Chronicle.news.point_earned.connect(func() -> void: tell("A skill to learn", "In the journal, under Self"))
 	Chronicle.news.slept.connect(func() -> void: Sounds.here(get_tree(), &"sleep", -7.0))
 

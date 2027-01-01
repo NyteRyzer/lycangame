@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/ui/look_rows.gd" id="look_rows"]
 [ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1"]
 [ext_resource type="FontFile" path="res://assets/fonts/barlow_condensed_500.woff2" id="2"]
 [ext_resource type="FontFile" path="res://assets/fonts/barlow_condensed_600.woff2" id="3"]
@@ -409,6 +410,11 @@ unique_name_in_owner = true
 layout_mode = 2
 text = "Music: 100%"
 alignment = 0
+
+[node name="Look" type="VBoxContainer" parent="Root/Pause/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 12
+script = ExtResource("look_rows")
 
 [node name="Menu" type="Button" parent="Root/Pause/Rows"]
 unique_name_in_owner = true

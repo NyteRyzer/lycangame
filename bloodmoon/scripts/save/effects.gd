@@ -7,7 +7,8 @@ extends RefCounted
 ##   humanity+5  standing.ashford-3  control+20       infection=2
 ##   point                   a skill point            hours+2
 ##   sleep:7                 until that hour, rested  sleep:full_moon
-##   tell:mercer_turns       for the map to act on
+##   tell:mercer_turns       for the map to act on    today:slept_sound    true until midnight
+##   paper:guest_book        one of the twelve papers
 
 
 static func apply(words: String) -> void:
@@ -30,6 +31,13 @@ static func _do(word: String) -> void:
 			return
 		"case":
 			Chronicle.set_case(StringName(rest.get_slice("=", 0)), StringName(rest.get_slice("=", 1)))
+			return
+		"today":
+			Chronicle.flags[StringName(rest)] = maxi(Clock.day(), 0)
+			Chronicle.news.changed.emit()
+			return
+		"paper":
+			Papers.add(StringName(rest))
 			return
 		"tell":
 			Chronicle.news.told.emit(StringName(rest))

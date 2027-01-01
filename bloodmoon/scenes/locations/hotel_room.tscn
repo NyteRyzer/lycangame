@@ -1,4 +1,4 @@
-[gd_scene load_steps=72 format=3]
+[gd_scene load_steps=77 format=3]
 
 [ext_resource type="Material" path="res://assets/materials/carpet_red.tres" id="1_2360h"]
 [ext_resource type="Material" path="res://assets/materials/ceiling_white.tres" id="2_s7ph3"]
@@ -22,16 +22,16 @@
 [ext_resource type="Script" path="res://scripts/inventory/pickup.gd" id="20_u21cx"]
 [ext_resource type="PackedScene" path="res://assets/environments/props/revolver.glb" id="21_edxbr"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="22_6486o"]
-[ext_resource type="Script" path="res://scripts/player/player.gd" id="23_h3ltc"]
-[ext_resource type="PackedScene" path="res://scenes/effects/change_burst.tscn" id="24_i2c1g"]
-[ext_resource type="PackedScene" path="res://scenes/effects/ground_burst.tscn" id="25_8mjj2"]
-[ext_resource type="PackedScene" path="res://scenes/effects/hit_burst.tscn" id="26_2la0x"]
-[ext_resource type="Script" path="res://scripts/forms/form_config.gd" id="27_vl2v6"]
-[ext_resource type="Resource" path="res://data/forms/human.tres" id="28_djv1y"]
-[ext_resource type="Resource" path="res://data/forms/hybrid.tres" id="29_pon04"]
-[ext_resource type="Resource" path="res://data/forms/wolf.tres" id="30_yqnpy"]
+[ext_resource type="Script" path="res://scripts/inventory/workbench.gd" id="24_2360h"]
+[ext_resource type="PackedScene" path="res://assets/environments/props/workbench.glb" id="25_s7ph3"]
+[ext_resource type="Script" path="res://scripts/world/only_when.gd" id="26_bglmv"]
+[ext_resource type="PackedScene" path="res://assets/environments/props/bolts.glb" id="27_f1wfr"]
+[ext_resource type="PackedScene" path="res://assets/environments/props/window_box.glb" id="28_fg6v1"]
+[ext_resource type="PackedScene" path="res://assets/environments/props/scanner.glb" id="29_q46rn"]
+[ext_resource type="PackedScene" path="res://assets/environments/props/tin_box.glb" id="30_on1kl"]
+[ext_resource type="PackedScene" path="res://scenes/world/paper.tscn" id="31_h0vi2"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="31_xidx1"]
-[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="32_l4aws"]
+[ext_resource type="Script" path="res://scripts/quests/paper_spot.gd" id="32_nivvo"]
 
 [sub_resource type="Environment" id="Environment_togj2"]
 background_mode = 1
@@ -188,6 +188,21 @@ size = Vector3(0.5, 0.5, 0.5)
 [sub_resource type="BoxShape3D" id="BoxShape3D_thj5r"]
 size = Vector3(0.5, 0.5, 0.5)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_2360h"]
+size = Vector3(1.5, 0.9, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_s7ph3"]
+size = Vector3(1.4, 0.6, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bglmv"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f1wfr"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fg6v1"]
+size = Vector3(0.6, 0.5, 0.5)
+
 [node name="HotelRoom" type="Node3D"]
 
 [node name="Environment" type="Node3D" parent="."]
@@ -319,7 +334,7 @@ needs = 0
 [node name="Shape" type="CollisionShape3D" parent="WayOut/Interactable"]
 shape = SubResource("BoxShape3D_7car1")
 
-[node name="Bed" type="Node3D" parent="." instance=ExtResource("9_nivvo")]
+[node name="Bed" parent="." instance=ExtResource("9_nivvo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, -4.5)
 
 [node name="BedTalk" type="Node3D" parent="."]
@@ -341,10 +356,10 @@ shape = SubResource("BoxShape3D_5byfk")
 script = ExtResource("10_53wea")
 talk = "bed"
 
-[node name="Nightstand" type="Node3D" parent="." instance=ExtResource("11_ugwby")]
+[node name="Nightstand" parent="." instance=ExtResource("11_ugwby")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0, -5.3)
 
-[node name="TableLamp" type="Node3D" parent="." instance=ExtResource("12_jl7dt")]
+[node name="TableLamp" parent="." instance=ExtResource("12_jl7dt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.6, -5.3)
 
 [node name="BedLamp" type="OmniLight3D" parent="."]
@@ -359,11 +374,10 @@ distance_fade_shadow = 26.0
 distance_fade_length = 14.0
 omni_range = 5.5
 
-[node name="Desk" type="StaticBody3D" parent="." instance=ExtResource("13_qmegb")]
+[node name="Desk" parent="." instance=ExtResource("13_qmegb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, -5.15)
-collision_mask = 0
 
-[node name="Computer" type="Node3D" parent="." instance=ExtResource("14_q5r2e")]
+[node name="Computer" parent="." instance=ExtResource("14_q5r2e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.77, -5.2)
 
 [node name="ScreenGlow" type="OmniLight3D" parent="."]
@@ -397,10 +411,10 @@ script = ExtResource("10_53wea")
 talk = "computer"
 pose = &"read"
 
-[node name="Chair" type="Node3D" parent="." instance=ExtResource("15_skdd6")]
+[node name="Chair" parent="." instance=ExtResource("15_skdd6")]
 transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, -2.3, 0, -4.3)
 
-[node name="Dresser" type="Node3D" parent="." instance=ExtResource("16_j2xec")]
+[node name="Dresser" parent="." instance=ExtResource("16_j2xec")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.35, 0, -1.6)
 
 [node name="Pane" type="MeshInstance3D" parent="."]
@@ -431,7 +445,7 @@ mesh = SubResource("BoxMesh_hgieo")
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.66, 1.55, -2.6)
 mesh = SubResource("BoxMesh_cqbyo")
 
-[node name="Calendar" type="Node3D" parent="." instance=ExtResource("18_lb4ep")]
+[node name="Calendar" parent="." instance=ExtResource("18_lb4ep")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.68, 1.6, -2.9)
 
 [node name="Shade" type="MeshInstance3D" parent="."]
@@ -456,7 +470,7 @@ script = ExtResource("20_u21cx")
 gives = "item:revolver item:rounds+6"
 flag = &"hotel_bag"
 
-[node name="Look" type="Node3D" parent="HotelBag" instance=ExtResource("21_edxbr")]
+[node name="Look" parent="HotelBag" instance=ExtResource("21_edxbr")]
 
 [node name="Interactable" type="Area3D" parent="HotelBag"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
@@ -502,18 +516,134 @@ omni_range = 3.0
 [node name="FromStreet" type="Marker3D" parent="." groups=["arrivals"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.02, -0.8)
 
-[node name="Player" type="CharacterBody3D" parent="." instance=ExtResource("22_6486o")]
+[node name="Player" parent="." instance=ExtResource("22_6486o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.02, -0.8)
-collision_layer = 2
-collision_mask = 17
-floor_max_angle = 0.8
-floor_snap_length = 0.36
-script = ExtResource("23_h3ltc")
-change_effect = ExtResource("24_i2c1g")
-burst_effect = ExtResource("25_8mjj2")
-hit_effect = ExtResource("26_2la0x")
-forms = Array[ExtResource("27_vl2v6")]([ExtResource("28_djv1y"), ExtResource("29_pon04"), ExtResource("30_yqnpy")])
 
-[node name="Hud" type="CanvasLayer" parent="." groups=["hud"] instance=ExtResource("31_xidx1")]
-process_mode = 3
-script = ExtResource("32_l4aws")
+[node name="Hud" parent="." instance=ExtResource("31_xidx1")]
+
+[node name="More" type="Node3D" parent="."]
+
+[node name="Workbench" type="Node3D" parent="More"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.75, 0, -0.36)
+script = ExtResource("24_2360h")
+
+[node name="Look" type="Node3D" parent="More/Workbench" instance=ExtResource("25_s7ph3")]
+
+[node name="Body" type="StaticBody3D" parent="More/Workbench"]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="More/Workbench/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_2360h")
+
+[node name="Interactable" type="Area3D" parent="More/Workbench"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0.1)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("8_h0vi2")
+prompt = "Work at the bench"
+reach = 1.7
+needs = 2
+
+[node name="Shape" type="CollisionShape3D" parent="More/Workbench/Interactable"]
+shape = SubResource("BoxShape3D_s7ph3")
+
+[node name="OnlyWhen" type="Node" parent="More/Workbench"]
+script = ExtResource("26_bglmv")
+condition = "room_bench"
+
+[node name="Bolts" type="Node3D" parent="More"]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.06, 0, -0.1)
+
+[node name="Look" type="Node3D" parent="More/Bolts" instance=ExtResource("27_f1wfr")]
+
+[node name="OnlyWhen" type="Node" parent="More/Bolts"]
+script = ExtResource("26_bglmv")
+condition = "room_bolts"
+
+[node name="WindowFlowers" type="Node3D" parent="More"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.56, 0.92, -2.6)
+script = ExtResource("20_u21cx")
+gives = "item:wolfsbane_flower+2"
+flag = &"window_flowers"
+days = 2
+condition = "room_box"
+
+[node name="Interactable" type="Area3D" parent="More/WindowFlowers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0.05)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("8_h0vi2")
+prompt = "Cut the flowers"
+reach = 1.7
+
+[node name="Shape" type="CollisionShape3D" parent="More/WindowFlowers/Interactable"]
+shape = SubResource("BoxShape3D_bglmv")
+
+[node name="WindowBox" type="Node3D" parent="More"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.56, 0.92, -2.6)
+
+[node name="Look" type="Node3D" parent="More/WindowBox" instance=ExtResource("28_fg6v1")]
+
+[node name="OnlyWhen" type="Node" parent="More/WindowBox"]
+script = ExtResource("26_bglmv")
+condition = "room_box"
+
+[node name="Scanner" type="Node3D" parent="More"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.02, 0.79, -5.22)
+
+[node name="Interactable" type="Area3D" parent="More/Scanner"]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("8_h0vi2")
+prompt = "Listen to the scanner"
+reach = 1.7
+needs = 2
+
+[node name="Shape" type="CollisionShape3D" parent="More/Scanner/Interactable"]
+shape = SubResource("BoxShape3D_f1wfr")
+
+[node name="Talker" type="Node" parent="More/Scanner"]
+script = ExtResource("10_53wea")
+talk = "scanner"
+
+[node name="Look" type="Node3D" parent="More/Scanner" instance=ExtResource("29_q46rn")]
+transform = Transform3D(0.95105654, 0, 0.309017, 0, 1, 0, -0.309017, 0, 0.95105654, 0, 0, 0)
+
+[node name="OnlyWhen" type="Node" parent="More/Scanner"]
+script = ExtResource("26_bglmv")
+condition = "room_scanner"
+
+[node name="FixUp" type="Node3D" parent="More"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0.12, -0.42)
+
+[node name="Interactable" type="Area3D" parent="More/FixUp"]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("8_h0vi2")
+prompt = "Make the room better"
+reach = 1.7
+needs = 2
+
+[node name="Shape" type="CollisionShape3D" parent="More/FixUp/Interactable"]
+shape = SubResource("BoxShape3D_fg6v1")
+
+[node name="Talker" type="Node" parent="More/FixUp"]
+script = ExtResource("10_53wea")
+talk = "room"
+
+[node name="Look" type="Node3D" parent="More/FixUp" instance=ExtResource("30_on1kl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+
+[node name="OnlyWhen" type="Node" parent="More/FixUp"]
+script = ExtResource("26_bglmv")
+condition = "met_dale !room_bench|!room_bolts|!room_box|!room_scanner"
+
+[node name="Paper" type="Node3D" parent="More" instance=ExtResource("31_h0vi2")]
+transform = Transform3D(0.17364822, 0, -0.9848077, 0, 1, 0, 0.9848077, 0, 0.17364822, 2.35, 0.87, -1.25)
+script = ExtResource("32_nivvo")
+paper = &"guest_book"

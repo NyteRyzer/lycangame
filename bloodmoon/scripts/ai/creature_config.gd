@@ -18,6 +18,13 @@ extends Resource
 @export var calmed_by: Array[StringName] = []
 ## Nothing is left of it once it is settled.
 @export var fades := false
+## Nothing touches it while any of its bottles still hangs somewhere near. See Ward.
+@export var warded := false
+## Gets back this share of what its own blows do.
+@export var drinks := 0.0
+## Can be taken hold of below this share of its health, or whenever it is off balance. 1 for
+## anybody, 0 for what there is nothing to hold of.
+@export var held_below := 1.0
 @export_group("Noticing")
 ## Farthest it can make somebody out, standing, at night.
 @export var sight := 16.0
@@ -49,7 +56,7 @@ extends Resource
 @export var blinks_every := 0.0
 
 @export_group("Heard")
-## Whose voice it has: man, beast, ghost or skin. See EnemySounds.
+## Whose voice it has: man, beast, ghost, skin, pale, witch or deep. See EnemySounds.
 @export var throat := &"man"
 ## What its gun sounds like, if it has one.
 @export var gun := &"shotgun"

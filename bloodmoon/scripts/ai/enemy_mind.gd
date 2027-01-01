@@ -61,6 +61,11 @@ func was_struck() -> void:
 	_rest = minf(_rest, 0.7)
 
 
+## Away from here, whatever it was doing.
+func run() -> void:
+	_enter(Enemy.FLEEING)
+
+
 func _begin_rest() -> void:
 	_in_a_row = 0
 	_rest = randf_range(_enemy.creature.rest.x, _enemy.creature.rest.y)

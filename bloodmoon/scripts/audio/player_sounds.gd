@@ -19,7 +19,9 @@ func _ready() -> void:
 	_player.state_changed.connect(_on_state)
 	_player.form_changed.connect(func(_form: FormConfig) -> void: _sensing = false)
 	_player.wrenched.connect(_on_wrenched)
-	_player.shot.connect(func(_at: Vector3) -> void: Sounds.at(_player, &"revolver", 0.0, 120.0))
+	_player.shot.connect(func(_at: Vector3) -> void: Sounds.at(_player, &"shotgun" if _player.toolbelt.current() == &"shotgun" else &"revolver", 0.0, 120.0))
+	_player.pounded.connect(_on_pounded)
+	_player.turned_aside.connect(func() -> void: Sounds.at(_player, &"hit_heavy", -2.0, 40.0, 1.3))
 	_player.clicked_empty.connect(func() -> void: Sounds.at(_player, &"empty", -8.0))
 	_player.picture_taken.connect(func(_what: Photograph) -> void: Sounds.at(_player, &"camera", -9.0))
 	_player.fell.connect(_on_fell)
@@ -90,8 +92,19 @@ func _on_state(state: StringName) -> void:
 			Sounds.at(_player, &"step_gravel", -12.0, 25.0, 0.85)
 		&"climb":
 			Sounds.at(_player, &"cloth", -9.0, 25.0, 0.9)
+		&"grab":
+			Sounds.from(_player, &"snarl", -8.0, 40.0, Sounds.about())
 		&"change":
 			_begin_change()
+
+
+func _on_pounded() -> void:
+	if _which() == 2:
+		Sounds.from(_player, &"howl", -2.0, 120.0)
+		return
+	Sounds.at(_player, &"hit_heavy", 0.0, 60.0, 0.7)
+	Sounds.at(_player, &"land", -2.0, 60.0, 0.7)
+	Sounds.from(_player, &"roar", -5.0, 90.0, Sounds.about())
 
 
 func _begin_change() -> void:
