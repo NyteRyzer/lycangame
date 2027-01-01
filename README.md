@@ -49,8 +49,8 @@ Look around, talk to people, photograph what you find, and name what you are hun
 | | |
 | --- | --- |
 | ![The hybrid facing a watchman with an axe at the logging yard](bloodmoon/docs/images/fight.jpg) | ![Driving a forest road in the hunter's car](bloodmoon/docs/images/road.jpg) |
-| ![The manager of the Savings and Loan behind his desk, in a red room](bloodmoon/docs/images/bank.jpg) | ![Mill Row at night: dead warehouses, and an ice house that is still lit](bloodmoon/docs/images/mill_row.jpg) |
-| ![The cellar under the old school, with bottles hanging from the beams](bloodmoon/docs/images/cellar.jpg) | ![The full wolf following a red scent trail toward the mill](bloodmoon/docs/images/scent.jpg) |
+| ![The hunter in the vault of the Savings and Loan, seen through its round door](bloodmoon/docs/images/bank.jpg) | ![Mill Row at night: dead warehouses, and an ice house that is still lit](bloodmoon/docs/images/mill_row.jpg) |
+| ![A woman at a spinning wheel in a cellar full of wool and candles](bloodmoon/docs/images/cellar.jpg) | ![The full wolf following a red scent trail toward the mill](bloodmoon/docs/images/scent.jpg) |
 
 ## What is in it
 
