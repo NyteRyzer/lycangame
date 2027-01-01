@@ -96,3 +96,20 @@ ground: water
 room: 0.95 0.3
 always: drips -11, creek -27
 music: drone
+
+[map MillRow]
+ground: stone
+room: 0.5 0.09
+always: wind -15
+night: crickets -40
+rain: rain -11
+far: howl_far
+music: music_night
+music_when: night
+
+[map IceHouse]
+ground: stone
+room: 0.8 0.2
+always: machines -18, drips -25
+rain: rain -28
+music: drone

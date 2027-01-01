@@ -284,6 +284,80 @@ func test_north_ridge_through_the_roof() -> void:
 	await _finish()
 
 
+const ASHFORD := "res://scenes/locations/ashford_block.tscn"
+
+
+## From Dale's desk to knowing what Gus Pike is. Ends in the ice house, by day.
+func _the_night_shift(bot: Bot) -> void:
+	await bot.talk_to("Story/Dale", ["What's keeping you up?", "Good night"])
+	await bot.leave_by("More/WayToMillRow", "MillRow")
+	await bot.talk_to("Benny", ["Who stands there?", "Show me your neck", "Here, take this", "Take care"])
+	await bot.leave_by("DoorToIceHouse", "IceHouse")
+	for clue: String in ["TimeCard", "PaintedMirror", "BloodLedger"]:
+		if await bot.use(clue):
+			await bot.talk()
+	_has("clue:time_card clue:painted_mirror clue:blood_ledger clue:two_marks")
+	await bot.decide(&"night_shift", "Vampire")
+
+
+func test_the_night_shift_on_terms() -> void:
+	seed(40)
+	var bot := Bot.new(self)
+	await bot.carry_on_with(AFTER_THE_FIRST, ASHFORD, Vector3(20, 0, 1), 0.0, 24 * 60.0 + 14 * 60)
+	await _the_night_shift(bot)
+	await bot.leave_by("WayOut", "MillRow")
+	await bot.leave_by("WayOut", "AshfordBlock")
+	await bot.leave_by("Story/HotelDoor", "HotelRoom")
+	await bot.talk_to("BedTalk", ["Sleep until evening"])
+	await bot.leave_by("WayOut", "AshfordBlock")
+	await bot.leave_by("More/WayToMillRow", "MillRow")
+	await bot.leave_by("DoorToIceHouse", "IceHouse")
+	await bot.talk_to("Ash", ["No", "Who's Gus Pike?", "I know what you are", "What do you want?", "I'll see to Gus"])
+	_has("ash_terms item:stake")
+	await bot.leave_by("WayOut", "MillRow")
+	await bot.talk_to("Pike", ["It's six, Gus"])
+	_has("pike_clocked_out day")
+	await bot.leave_by("WayOut", "AshfordBlock")
+	await bot.leave_by("Story/HotelDoor", "HotelRoom")
+	await bot.talk_to("BedTalk", ["Sleep until evening"])
+	await bot.leave_by("WayOut", "AshfordBlock")
+	await bot.leave_by("More/WayToMillRow", "MillRow")
+	await bot.leave_by("DoorToIceHouse", "IceHouse")
+	await bot.talk_to("Ash")
+	_has("case:night_shift=closed !ash_dead")
+	await bot.leave_and_carry_on()
+	bot.done()
+	await _finish()
+
+
+func test_the_night_shift_with_stakes() -> void:
+	seed(41)
+	var bot := Bot.new(self)
+	await bot.carry_on_with(AFTER_THE_FIRST + " heard_gus case:night_shift=open clue:time_card clue:two_marks clue:blood_ledger point item:bandage+4", "res://scenes/locations/mill_row.tscn", Vector3(-3, 0, 2), 0.0, 24 * 60.0 + 21 * 60)
+	await bot.decide(&"night_shift", "Vampire")
+	await bot.in_journal("Self", "Sharp claws")
+	await bot.in_journal("Self", "Thick hide")
+	await bot.use("Siding/HawthornSiding")
+	await bot.in_journal("Bag", "Hawthorn stake")
+	_has("item:stake>1")
+	await bot.talk_to("Pike", ["Gus. You fell", "Get away from him"])
+	await bot.stake(func() -> bool: return Chronicle.has_flag(&"pike_ended"))
+	_has("pike_ended")
+	await bot.recover()
+	await bot.leave_by("DoorToIceHouse", "IceHouse")
+	for i in 5:
+		if bot.lost or Chronicle.has_flag(&"ash_dead"):
+			break
+		await bot.recover()
+		await bot.talk_to("Ash", ["You're done here"])
+		await bot.stake(func() -> bool: return Chronicle.has_flag(&"ash_dead"), 3)
+	_has("ash_dead")
+	await bot.wait(3.0)
+	_has("case:night_shift=closed")
+	bot.done()
+	await _finish()
+
+
 ## Everything up to the night under the mill.
 const BEFORE_THE_END := AFTER_THE_FIRST + " met_wade has_files heard_plan item:wolfsbane item:trap item:bandage+2"
 const FULL_MOON := 3 * 24 * 60.0 + 20.5 * 60
@@ -383,8 +457,8 @@ func test_the_whole_story() -> void:
 	seed(20)
 	var bot := Bot.new(self)
 	await _first_case(bot, "I'm letting you go")
-	await bot.in_journal(4, "Sharp claws")
-	await bot.in_journal(4, "Thick hide")
+	await bot.in_journal("Self", "Sharp claws")
+	await bot.in_journal("Self", "Thick hide")
 	_has("skill:sharp_claws skill:thick_hide")
 	await _into_the_county(bot)
 	await bot.drive(FROM_ASHFORD + TO_THE_VILLAGE + TO_THE_MAST)
@@ -395,7 +469,7 @@ func test_the_whole_story() -> void:
 	await bot.drive(_back(TO_THE_MAST) + _back(TO_THE_VILLAGE) + TO_THE_FARM)
 	await bot.get_out()
 	await _the_lodger(bot)
-	await bot.in_journal(4, "Blood up")
+	await bot.in_journal("Self", "Blood up")
 	await bot.get_in("Car")
 	await bot.drive(_back(TO_THE_FARM) + ROUND_THE_NORTH + TO_THE_CABIN)
 	await bot.get_out()

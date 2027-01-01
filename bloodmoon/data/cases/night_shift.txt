@@ -1,0 +1,80 @@
+[case night_shift]
+order: 7
+title: The Night Shift
+creature: vampire
+needs: 3
+Gus Pike, night watchman at the ice house on Mill Row, fell on October 12 and was buried on the 13th. His time card has been punched every night since the 16th.
+
+[clue time_card]
+title: The time card
+points: vampire ghost
+Six in the evening, six in the morning, every night since the 16th. The gap is three nights long. Somebody dead doesn't usually miss only three.
+
+[clue dug_out]
+title: Gus Pike's grave
+points: vampire
+The turf is pushed up, not cut down. The lid is broken outwards. There's nobody in it, and his good shoes are standing next to it, side by side.
+
+[clue two_marks]
+title: Benny's neck
+points: vampire shapeshifter
+Two marks, close together and very clean. He says the man told him sorry.
+
+[clue painted_mirror]
+title: The mirror in the locker room
+points: vampire ghost
+Painted over, in a good thick black, and repainted every few years since before the war. Somebody got tired of looking for themself.
+
+[clue blood_ledger]
+title: The night receiving book
+points: vampire witch
+Cattle blood, two churns a week, since 1911. Signed for by C. Ash, and by C. Ash, and ninety-five years later by C. Ash. From October 16 the order doubles.
+
+[goal]
+when: case:night_shift=open
+done: clue:time_card
+map: mill_row
+Look at the punch clock in the ice house on Mill Row, past Ashford's west barricade.
+
+[goal]
+when: case:night_shift=open
+done: clue:dug_out
+map: county
+Gus Pike is buried at St. Brendan's. Or was. Look at the grave.
+
+[goal]
+when: case:night_shift=open
+done: clue:two_marks
+map: mill_row
+Somebody sleeps rough by the siding on Mill Row. Ask what they've seen.
+
+[goal]
+when: case:night_shift=open
+done: named_night_shift
+Look round the rest of the ice house, then open the journal and decide what this is.
+
+[goal]
+when: case:night_shift=hunt !pike_ended
+done: ash_terms|ash_dead
+map: mill_row
+Conrad Ash runs the shift. Talk to him after dark, or come by day, while they sleep.
+
+[goal]
+when: case:night_shift=hunt ash_terms
+done: pike_ended
+map: mill_row
+At night Gus Pike stands at the siding and listens to a man sleep. Hawthorn will end it. He also never once left a shift before six.
+
+[goal]
+when: case:night_shift=hunt pike_ended
+done: case:night_shift=closed
+map: mill_row
+Go and see Conrad Ash, after dark.
+
+[answer vampire]
+do: named_night_shift lore:vampire
+A vampire, and not a new one. Someone has been careful in that building since 1911, and somebody has just stopped being. Put it down with anything you like, and it will lie there and get up again. Hawthorn is what it doesn't get up from. Cut a branch and make a stake of it.
+
+[answer other]
+do: named_night_shift
+It might be. But it isn't anything that minds iron much, and it'll get up from silver. Look at what's planted along the siding, and ask yourself who wanted a hedge there.

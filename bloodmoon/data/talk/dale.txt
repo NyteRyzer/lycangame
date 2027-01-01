@@ -136,12 +136,33 @@ DALE: Quiet night. I'd forgotten what those were like.
 -> desk
 
 [desk]
+if case:night_shift=closed !told_gus -> gus_after
 if bounties_done -> desk_quiet
+? What's keeping you up? -> gus {!heard_gus}
 ? About your list -> list {bounties_read}
 ? What's that on the board? -> board {!bounties_read}
 ? Good night, Sheriff -> end
 
+[gus]
+DALE: Gus Pike. Night watchman at the ice house, on Mill Row, just past that barricade. He fell off a dock on October 12. We buried him on the 13th. I carried a corner.
+DALE: His time card's been punched every night since the 16th. In at six, out at six. I went down there and looked, and I came back up here and put my hat on and sat down.
+do heard_gus case:night_shift=open
+-> desk
+
+[gus_after]
+DALE: I walked by the ice house. Nobody's punched in for Gus. I didn't ask who'd taken the card out of the rack.
+if ash_dead -> gus_dark
+DALE: The foreman wished me a good evening. I've known that man since I was nine. I got as far as the corner before I thought about that.
+do told_gus standing.ashford+2
+-> desk
+
+[gus_dark]
+DALE: It's dark down there now. It's never been dark. My grandfather used to set his watch by that whistle.
+do told_gus
+-> desk
+
 [desk_quiet]
+? What's keeping you up? -> gus {!heard_gus}
 ? Good night, Sheriff -> end
 
 [board]

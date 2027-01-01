@@ -85,3 +85,31 @@ func empty_of_enemies(map: Node) -> void:
 		if node is Enemy:
 			map.remove_child(node)
 			node.queue_free()
+
+
+## Listens to data/talk/<talk>.txt to its end, picking these answers in turn.
+func talk_through(hud: Hud, talk: String, answers: Array[String] = []) -> void:
+	var over := [false]
+	(func() -> void:
+		await Talk.from("res://data/talk/%s.txt" % talk).play(hud)
+		over[0] = true).call()
+	for i in 120:
+		await frames(2)
+		if over[0]:
+			break
+		var words := hud.choices().words() if hud.choices().visible else ([] as Array[String])
+		if words.is_empty():
+			await press(&"interact")
+			continue
+		var wanted: String = answers.pop_front() if answers else ""
+		if not wanted in words:
+			check(false, "%s should offer '%s', not only %s" % [talk, wanted, str(words)])
+			hud.take_interruption()
+			return
+		for down in words.size():
+			if words[hud.choices().picked] == wanted:
+				break
+			await press(&"move_back")
+		await press(&"interact")
+	check(over[0], "%s should come to an end" % talk)
+	check(answers.is_empty(), "%s never asked for %s" % [talk, str(answers)])

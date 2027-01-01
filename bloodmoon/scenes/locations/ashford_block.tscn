@@ -1,4 +1,4 @@
-[gd_scene load_steps=224 format=3]
+[gd_scene load_steps=225 format=3]
 
 [ext_resource type="Shader" path="res://assets/environments/night_sky.gdshader" id="1_3fdg7"]
 [ext_resource type="PackedScene" path="res://assets/environments/city/street_2lane.glb" id="2_7dyps"]
@@ -699,6 +699,9 @@ size = Vector3(0.6, 0.5, 0.6)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_as8qc"]
 size = Vector3(0.5, 0.4, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l2vss"]
+size = Vector3(1.2, 1.4, 0.6)
 
 [node name="AshfordBlock" type="Node3D"]
 
@@ -2933,3 +2936,29 @@ shape = SubResource("BoxShape3D_as8qc")
 [node name="OnlyWhen" type="Node" parent="More/BountyBoard"]
 script = ExtResource("88_hgw8t")
 condition = "case:hollow_creek=closed"
+
+[node name="WayToMillRow" type="Node3D" parent="More"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -25.3, -0.15, 1.2)
+script = ExtResource("76_5whga")
+destination = "res://scenes/locations/mill_row.tscn"
+arrive_at = &"FromAshford"
+
+[node name="Interactable" type="Area3D" parent="More/WayToMillRow"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("77_rncyl")
+prompt = "Walk to Mill Row"
+reach = 1.9
+needs = 0
+
+[node name="Shape" type="CollisionShape3D" parent="More/WayToMillRow/Interactable"]
+shape = SubResource("BoxShape3D_l2vss")
+
+[node name="OnlyWhen" type="Node" parent="More/WayToMillRow"]
+script = ExtResource("88_hgw8t")
+condition = "case:hollow_creek=closed"
+
+[node name="FromMillRow" type="Marker3D" parent="More" groups=["arrivals"]]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -23.6, -0.13, 1.2)

@@ -46,7 +46,7 @@ func _arrivals(map: String) -> Array[String]:
 
 
 func test_every_way_out_leads_somewhere() -> void:
-	check(_names().size() >= 13, "there should be more maps than %s" % str(_names()))
+	check(_names().size() >= 15, "there should be more maps than %s" % str(_names()))
 	for map in _names():
 		var state := (load(MAPS + map + ".tscn") as PackedScene).get_state()
 		for i in state.get_node_count():
@@ -152,13 +152,17 @@ func test_county() -> void:
 	await _check("county")
 
 
+func test_mill_row() -> void:
+	await _check("mill_row")
+
+
 func test_small_rooms() -> void:
 	for map: String in ["hotel_room", "radio_booth", "church", "store", "farmhouse", "cabin", "barn"]:
 		await _check(map)
 
 
 func test_dark_places() -> void:
-	for map: String in ["cave", "station", "flume_tunnels"]:
+	for map: String in ["cave", "station", "flume_tunnels", "ice_house"]:
 		await _check(map)
 
 
@@ -195,7 +199,7 @@ func _try_to_get_out(name_: String) -> void:
 
 func test_nobody_walks_into_a_home_as_a_beast() -> void:
 	var homes := 0
-	for name_: String in ["ashford_block", "county"]:
+	for name_: String in ["ashford_block", "county", "mill_row"]:
 		var state := (load(MAPS + name_ + ".tscn") as PackedScene).get_state()
 		var doors: Array[String] = []
 		for i in state.get_node_count():
@@ -221,5 +225,10 @@ func test_no_way_out_through_the_roof_of_small_rooms() -> void:
 
 
 func test_no_way_out_through_the_roof_of_large_rooms() -> void:
-	for name_: String in ["church", "barn", "station", "cave", "flume_tunnels"]:
+	for name_: String in ["church", "barn", "cave"]:
+		await _try_to_get_out(name_)
+
+
+func test_no_way_out_through_the_roof_of_halls() -> void:
+	for name_: String in ["station", "flume_tunnels", "ice_house"]:
 		await _try_to_get_out(name_)

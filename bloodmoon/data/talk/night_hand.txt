@@ -1,0 +1,11 @@
+# Two of the shift.
+[start]
+if met_hands -> again
+> They don't stop the block, they don't put it down, and neither of them is breathing hard. Neither of them is breathing.
+HAND: Mr. Ash talks to people.
+do met_hands
+-> end
+
+[again]
+HAND: You're very loud. It's all right. It's only the one part of you.
+-> end

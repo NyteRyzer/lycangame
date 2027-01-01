@@ -1,0 +1,65 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/people/resident.gd" id="1_qnb0p"]
+[ext_resource type="PackedScene" path="res://assets/characters/people/benny.tscn" id="2_g6e22"]
+[ext_resource type="Script" path="res://scripts/ai/costume.gd" id="3_1cysv"]
+[ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="4_qp1al"]
+[ext_resource type="Script" path="res://scripts/interaction/talker.gd" id="5_j02qo"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_h7a7i"]
+height = 1.75
+radius = 0.28
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_saona"]
+size = Vector3(0.7, 1.4, 0.7)
+
+[node name="Benny" type="CharacterBody3D"]
+collision_layer = 16
+collision_mask = 17
+floor_max_angle = 0.8
+floor_snap_length = 0.36
+script = ExtResource("1_qnb0p")
+full_name = "Benny"
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = SubResource("CylinderShape3D_h7a7i")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Benny" type="Node3D" parent="Model" instance=ExtResource("2_g6e22")]
+script = ExtResource("3_1cysv")
+tints = Dictionary[StringName, Color]({
+&"Beard": Color(1.1, 1, 0.9, 1),
+&"Belt": Color(0.16, 0.11, 0.08, 1),
+&"Body": Color(0.92, 0.88, 0.86, 1),
+&"Boots": Color(0.28, 0.22, 0.18, 1),
+&"Eyebrows": Color(0.9, 0.8, 0.7, 1),
+&"Hem": Color(0.26, 0.27, 0.2, 1),
+&"Jacket": Color(0.26, 0.27, 0.2, 1),
+&"Legs": Color(0.92, 0.88, 0.86, 1),
+&"Pants": Color(0.26, 0.24, 0.22, 1),
+&"Shirt": Color(0.45, 0.4, 0.34, 1)
+})
+wears = Array[StringName]([&"Shirt", &"Jacket", &"Pants", &"Boots", &"Beard", &"Hem"])
+worn = Dictionary[StringName, StringName]({
+&"Beanie": &"Head"
+})
+
+[node name="Interactable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_qp1al")
+prompt = "Talk to Benny"
+reach = 2.0
+needs = 2
+refused = "not like this"
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable"]
+shape = SubResource("BoxShape3D_saona")
+
+[node name="Talker" type="Node" parent="."]
+script = ExtResource("5_j02qo")
+talk = "benny"

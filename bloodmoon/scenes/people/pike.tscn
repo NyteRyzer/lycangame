@@ -1,0 +1,67 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/people/resident.gd" id="1_wd2p4"]
+[ext_resource type="PackedScene" path="res://assets/characters/people/pike.tscn" id="2_dikd6"]
+[ext_resource type="Script" path="res://scripts/ai/costume.gd" id="3_ohnr2"]
+[ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="4_e1jhg"]
+[ext_resource type="Script" path="res://scripts/interaction/talker.gd" id="5_ss4bt"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_au037"]
+height = 1.75
+radius = 0.28
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3xuvh"]
+size = Vector3(0.7, 1.4, 0.7)
+
+[node name="Pike" type="CharacterBody3D"]
+collision_layer = 16
+collision_mask = 17
+floor_max_angle = 0.8
+floor_snap_length = 0.36
+script = ExtResource("1_wd2p4")
+full_name = "Gus Pike"
+fears_beasts = false
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = SubResource("CylinderShape3D_au037")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="Pike" type="Node3D" parent="Model" instance=ExtResource("2_dikd6")]
+script = ExtResource("3_ohnr2")
+tints = Dictionary[StringName, Color]({
+&"Belt": Color(0.16, 0.11, 0.08, 1),
+&"Body": Color(0.74, 0.8, 0.9, 1),
+&"Boots": Color(0.2, 0.17, 0.16, 1),
+&"Buzzed": Color(0.9, 0.85, 0.8, 1),
+&"Eyebrows": Color(0.8, 0.75, 0.7, 1),
+&"Hem": Color(0.14, 0.18, 0.28, 1),
+&"Jacket": Color(0.14, 0.18, 0.28, 1),
+&"Legs": Color(0.74, 0.8, 0.9, 1),
+&"Pants": Color(0.16, 0.17, 0.22, 1),
+&"Shirt": Color(0.7, 0.75, 0.85, 1)
+})
+wears = Array[StringName]([&"Shirt", &"Jacket", &"Pants", &"Boots", &"Buzzed", &"Hem"])
+worn = Dictionary[StringName, StringName]({
+&"Badge": &"spine_03",
+&"Cap": &"Head"
+})
+
+[node name="Interactable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_e1jhg")
+prompt = "Talk to Gus Pike"
+reach = 2.0
+needs = 2
+refused = "not like this"
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable"]
+shape = SubResource("BoxShape3D_3xuvh")
+
+[node name="Talker" type="Node" parent="."]
+script = ExtResource("5_ss4bt")
+talk = "pike"

@@ -34,6 +34,8 @@ enum Settles {
 @export var gives_up_after := 0
 ## The one it stood for comes back this long after, or never.
 @export var returns_after := 0.0
+## Once this holds it drops where it stands: whatever held it up is gone.
+@export var drops_when := ""
 @export var beat := PackedVector3Array()
 
 var foe: Enemy
@@ -55,6 +57,9 @@ func is_on() -> bool:
 
 
 func _look() -> void:
+	if is_on() and drops_when and Conditions.met(drops_when):
+		foe.give_out()
+		return
 	if is_on() and foe.creature.fades and not foe.is_down() and not Conditions.met(condition):
 		foe.queue_free()  # its hour is over
 		return

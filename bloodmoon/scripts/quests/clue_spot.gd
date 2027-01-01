@@ -7,6 +7,8 @@ extends Node3D
 ## Told the first time instead of the clue's own words, when what is seen here is less or more
 ## than what ends up in the notes.
 @export_multiline var first_look := ""
+## Something written, held up to be read before anything is said about it.
+@export var page: Texture2D
 ## Other things that happen on finding it, as Effects.
 @export var also := ""
 @export var pose := &"read"
@@ -31,6 +33,13 @@ func _refresh() -> void:
 func _look(player: Player) -> void:
 	var hud := Hud.of(self)
 	player.begin_busy(pose, global_position)
+	if page:
+		Sounds.here(get_tree(), &"page", -8.0)
+		hud.show_document(page)
+		await hud.closed
+		if hud.take_interruption():
+			player.end_busy()
+			return
 	var known := CaseFile.clue_named(clue)
 	var line := SpokenLine.new()
 	line.text = first_look if first_look and not is_found() else known.text

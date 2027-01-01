@@ -1,0 +1,49 @@
+# The night shift's lockers, and who is in them by day.
+[start]
+if ash_dead -> empty
+if night -> out
+> Somebody has cut slots in the doors, from the inside.
+> There's a blanket in each one, and on each blanket there's somebody lying on their back with their shoes off. They aren't asleep. They're only stopped.
+if !case:night_shift=hunt -> end
+if !item:stake -> bare
+-> which
+
+[bare]
+> You've got nothing with you that would be any use. Hawthorn, it says in the book. There's some along the siding.
+-> end
+
+[which]
+? Number 1 -> ash
+? Number 41 -> pike {!pike_ended}
+? Leave them -> end
+
+[pike]
+do item:stake-1 pike_ended humanity-3 woke_ash
+> Forty-one is new paint. He's in the uniform they buried him in, with his time card in the pocket.
+> He says something about Sunday, and then he's a good deal older than he was, and then he's less than that.
+> In number 1, somebody has turned over.
+-> again
+
+[again]
+? Number 1 -> ash {item:stake}
+? Leave them -> end
+
+[ash]
+if woke_ash -> wakes
+do item:stake-1 ash_asleep ash_dead humanity-6
+> Number 1 is the oldest paint in the room. He opens his eyes at the last of it. He isn't surprised. He looks past you, at the clock.
+-> end
+
+[wakes]
+> Number 1 is open, and the blanket's folded.
+ASH: I did hope you'd leave it at Gus.
+do tell:ash_turns
+-> end
+
+[out]
+> Coats. Boots. A very old bible with the hinge gone. Everybody's at work.
+-> end
+
+[empty]
+> Blankets. Somebody ought to fold them.
+-> end

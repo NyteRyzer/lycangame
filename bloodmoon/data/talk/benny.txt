@@ -1,0 +1,47 @@
+# Benny, who sleeps in a boxcar on the siding.
+[start]
+if pike_ended -> after
+if met_benny -> again
+BENNY: This car's taken. They're all taken. I'm in all of them, I move about.
+> He's got a fire going in a drum, and his back against something solid, and he keeps both.
+do met_benny
+-> ask
+
+[again]
+BENNY: You again. Come round where I can see you've got a shadow.
+-> ask
+
+[ask]
+? Who stands there? -> stands {!benny_told}
+? Show me your neck -> neck {benny_told !clue:two_marks}
+? There's a cot at St. Brendan's. Say I sent you -> cot {met_moss clue:two_marks}
+? Here, take this (bandage 1) -> bandage {item:bandage clue:two_marks !benny_bandage}
+? Take care of yourself -> end
+
+[stands]
+BENNY: You can see where he's worn the gravel. Ten o'clock, or about, when he ought to be doing his rounds. He stands there and he listens to me. I lie there and I listen to him not breathing.
+BENNY: He used to bring me coffee. That's the thing. Gus. When he was alive he used to bring me coffee.
+do benny_told
+-> ask
+
+[neck]
+> He undoes the scarf as if it were somebody else's. Two marks, a finger apart, and very clean.
+BENNY: He only did it the once. He said sorry. He cried all down my good coat.
+do clue:two_marks
+-> ask
+
+[bandage]
+do item:bandage-1 benny_bandage humanity+2
+BENNY: That's store bought. Look at me. I'm a man of property.
+-> ask
+
+[cot]
+BENNY: A priest? What's he want for it?
+> You tell him, a hand with the stove. He thinks it over as if there were other offers.
+do benny_safe humanity+3
+BENNY: I'll go in the morning. I'm not walking out past him in the dark with it all still in me.
+-> end
+
+[after]
+BENNY: Quiet last night. I didn't care for it. I got up in the end and put a coffee out on the tie.
+-> end

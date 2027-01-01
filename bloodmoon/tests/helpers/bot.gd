@@ -376,13 +376,13 @@ func decide(case: StringName, creature: String) -> void:
 
 
 ## Learns a skill or makes a thing: the first button of an entry on a page.
-func in_journal(page: int, entry: String) -> void:
+func in_journal(page: String, entry: String) -> void:
 	if lost:
 		return
 	note("journal: %s" % entry)
 	await press(&"journal")
 	var journal := hud().journal
-	while journal.page != page:
+	while Journal.PAGES[journal.page] != page:
 		await _key(KEY_E)
 	await _pick_in(journal, entry)
 	await press(&"ui_accept")
@@ -559,6 +559,31 @@ func fight(limit := 180.0, done := Callable()) -> bool:
 				next_blow = 0.28
 				await press(&"attack")
 	return fail("still fighting after %.0f s: %s" % [limit, _foe().creature.display_name if _foe() else "nobody"])
+
+
+## Somebody lying there who would get up again.
+func _fallen() -> Enemy:
+	for enemy: Enemy in tree().get_nodes_in_group(Enemy.GROUP):
+		if enemy.would_be_finished_by(&"wood") and enemy.global_position.distance_to(player().global_position) < 25.0:
+			return enemy
+	return null
+
+
+## Knocks it down and puts a stake in it before it gets up, as often as that takes.
+func stake(done: Callable, tries := 8) -> void:
+	for i in tries:
+		if lost or done.call():
+			return
+		await fight(90.0, func() -> bool: return done.call() or _fallen() != null)
+		var lying := _fallen()
+		if lying == null:
+			continue
+		note("stakes %s" % lying.creature.display_name)
+		await be(0)
+		if await go_to(lying.global_position, 1.1, 6.0) and await hold(&"stake"):
+			look_along(lying.global_position - player().global_position)
+			await press(&"attack")
+			await wait(2.5)
 
 
 ## Beaten. The map begins again.

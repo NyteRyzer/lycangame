@@ -457,6 +457,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0.02, -0.8)
 [node name="More" type="Node3D" parent="."]
 
 [node name="Paper" type="Node3D" parent="More" instance=ExtResource("25_2fcn5")]
-transform = Transform3D(-0.9848077, 0, 0.1736483, 0, 1, 0, -0.1736483, 0, -0.9848077, -0.85, 0.8, -3.2)
+transform = Transform3D(-0.34202006, 0, -0.9396927, 0, 1, 0, 0.9396927, 0, -0.34202006, 2.45, 0.5, -2.9)
 script = ExtResource("26_lp874")
 paper = &"fan_mail"

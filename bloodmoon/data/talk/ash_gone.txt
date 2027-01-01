@@ -1,0 +1,11 @@
+# When Conrad Ash is finished, one way or the other.
+[start]
+> It goes through the building like a belt coming off a wheel. Somewhere a hook stops swinging. Whoever he made, he was all that was holding up.
+> What's left of the night shift is two aprons, and a pair of watchman's boots.
+if ash_asleep -> asleep
+> He hadn't hurt anybody since 1911. It didn't make it any easier.
+-> end
+
+[asleep]
+> He hadn't hurt anybody since 1911. You looked it up yourself. It's in the book, in his own hand.
+-> end

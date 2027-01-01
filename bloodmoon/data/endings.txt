@@ -27,6 +27,9 @@
 {!carl_home shifter_dead} They never found Carl Pruitt. Nell still sets his place, and doesn't look at the pasture.
 {!carl_home !shifter_dead} The Pruitts seem very happy. Everybody says so. He's got the laugh exactly right.
 
+{case:night_shift=closed !ash_dead} The ice house on Mill Row still runs nights. There's a card in the rack with a line ruled under it, and nobody has taken down the name.
+{ash_dead} The ice house closed in November. It took the town a while to work out what was missing, which was the whistle.
+
 [page]
 {told_dale} Sheriff Haskins took the hunter's name off a list, folded it, and put it in the stove. He drives the creek road himself now, on full moons, slowly.
 {lied_to_dale !told_dale} Sheriff Haskins closed the file on a bear. He measured it again that night, eleven inches across, and wrote down four.

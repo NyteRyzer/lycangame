@@ -557,6 +557,14 @@ func _come_down(power: float) -> void:
 		animator.play_back(&"fall", WINDED)
 
 
+## Nothing holds it up any more, whoever it was fighting.
+func give_out() -> void:
+	stays_down = true
+	if not is_down():
+		health.healing = 0.0
+		health.take(Blow.new(health.amount * 4.0, -global_basis.z, null))
+
+
 ## The one thing it can't get up from, while it is lying there.
 func finish(kind: StringName) -> void:
 	if would_be_finished_by(kind):

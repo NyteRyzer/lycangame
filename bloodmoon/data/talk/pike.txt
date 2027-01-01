@@ -1,0 +1,32 @@
+# Gus Pike, at the siding, after dark.
+[start]
+> They buried him in his uniform, and it's been brushed. He's standing a yard from the boxcar with his head on one side.
+PIKE: Sh. He's just gone off.
+? Gus. You fell -> fell
+? Get away from him -> fight
+? It's six, Gus. Clock out -> six {clue:time_card heard_sunday|ash_terms}
+? Leave him to it -> end
+
+[fell]
+PIKE: I know I did. Everybody tells me. I've got the Sunday shift.
+PIKE: I can't find where I'm meant to be warm. He's got so much of it, and he only lies there.
+? Get away from him -> fight
+? It's six, Gus. Clock out -> six {clue:time_card heard_sunday|ash_terms}
+? Leave him to it -> end
+
+[six]
+> He gets his watch out. It stopped when he did. He looks at it for a long time, and then at you.
+PIKE: Is it? I never heard the whistle.
+PIKE: I've never gone early. You can ask Mr. Ash.
+> You tell him that nobody would ever say so. You sit down with him on the end of a tie, facing east.
+> He tells you about the winter of '93, when the whole dock froze, and the sky behind Ashford goes grey, and then it goes pink.
+PIKE: There. Now that's six.
+do pike_ended pike_clocked_out humanity+8 sleep:7
+> There's a watchman's cap on the tie beside you, and a uniform, folded, and no weight in it.
+-> end
+
+[fight]
+> He turns round. It's the first time he's looked at you, and not at the noise you make.
+PIKE: You're warm, too.
+do tell:pike_turns
+-> end

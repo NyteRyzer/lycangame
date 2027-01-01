@@ -1,0 +1,111 @@
+# Conrad Ash, foreman of the night shift at the ice house since 1911.
+[start]
+if case:night_shift=closed -> after
+if pike_ended -> heard
+if ash_terms -> waiting
+if met_ash -> again
+> He stops at the edge of the lamplight as if there were a door in it. Clean apron, sleeves rolled. He has been fifty for a very long time.
+ASH: Good evening. We're working, or you'd have been met. May I come in?
+do met_ash
+? It's your building -> in
+? No -> out
+
+[in]
+> He steps over nothing at all, carefully, and is a good deal closer than one step should have made him.
+ASH: Thank you. People don't say it any more.
+do ash_invited
+-> ask
+
+[out]
+ASH: No. That's sensible. I'll say it from here, then.
+-> ask
+
+[again]
+ASH: Good evening. Mind the floor, it's always wet.
+-> ask
+
+[ask]
+? Who's Gus Pike? -> pike {!heard_sunday}
+? How long have you worked here? -> years
+? I know what you are -> know {case:night_shift=hunt}
+? Good night -> end
+
+[pike]
+ASH: Our night watchman. Twenty-two years, and never once left before six. He had a fall, off the number two dock. He's over it.
+ASH: He did say, while he was lying there, that he'd got the Sunday shift. I've thought about that a good deal.
+do heard_sunday
+-> ask
+
+[years]
+ASH: Since the building. I've had offers.
+-> ask
+
+[know]
+ASH: Then you'll know it isn't catching, unless somebody is sorry for you.
+ASH: Cattle, since 1911. It comes in bottles now, which is a mercy.
+ASH: Nobody on this shift has hurt a soul in ninety-five years. And then Gus fell, and I was the one who heard it, and I was sorry for him.
+ASH: He doesn't want the bottle. He goes out. There's a man in the boxcars who's only alive because Gus is ashamed of himself, and that isn't a thing that keeps.
+do heard_sunday
+? What do you want? -> want
+? You're done here -> fight
+
+[want]
+ASH: I've had the stake in my hand. He asked me if it was for the door.
+ASH: Put him down for me. Properly. He'll be at the siding. And after that, leave the three of us to our work.
+? I'll see to Gus -> terms
+? And if I come back for the rest of you? -> rest
+? You're done here -> fight
+
+[rest]
+ASH: Then you'll find three people who have been polite about it for ninety-five years. I can't promise you any more of it than that.
+-> want
+
+[terms]
+do ash_terms item:stake
+> He takes it out of his apron wrapped in a cloth, and holds it the way you'd hold something out of an oven.
+ASH: Hawthorn. I planted it myself, along the siding. One ought to.
+ASH: If there's some other way to get him to stop, I never thought of it. I only ever taught him to start.
+-> end
+
+[waiting]
+ASH: He's at the siding. I can hear him not doing it.
+? I'll see to him -> end
+? I've changed my mind. You're done here -> fight
+
+[heard]
+if pike_clocked_out -> card
+ASH: I heard him stop.
+> He takes a card out of the rack by the clock, squares it against the edge of his hand, and puts it in his apron.
+-> settle
+
+[card]
+ASH: He's punched out. Six o'clock, on the minute. In twenty-two years I never thought to tell him he could.
+-> settle
+
+[settle]
+if ash_terms -> close
+ASH: I don't know what you intend about the rest of us. We intend to go on as we have. It's a good job. Nobody was ever hurt doing it but Gus.
+? Then go on -> close
+? You're done here -> fight
+
+[close]
+do ash_terms case:night_shift=closed point humanity+6 standing.ashford+4 item:silver+4 item:vial+2
+ASH: These are from my first week's wages. Silver dollars. I can't say I've enjoyed having them in the building.
+ASH: If you should ever want something kept cold, and not talked about.
+-> end
+
+[after]
+ASH: Good evening. Two churns on Mondays, and a quiet siding. Was there something?
+? Something for the shoulder -> ice {!today:ash_ice}
+? Good night -> end
+
+[ice]
+> He packs it himself, out of the clear part of the block. It aches, and then it doesn't, and then for a while neither does anything else.
+do today:ash_ice control+30
+ASH: It only makes it slower. I've found that slower is most of it.
+-> end
+
+[fight]
+ASH: Ah. Well. I'd ask you to remember, afterwards, who it was that asked first.
+do tell:ash_turns
+-> end

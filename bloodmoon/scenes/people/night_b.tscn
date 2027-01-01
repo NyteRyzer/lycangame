@@ -1,0 +1,62 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/people/resident.gd" id="1_g33bn"]
+[ext_resource type="PackedScene" path="res://assets/characters/people/night_b.tscn" id="2_qku38"]
+[ext_resource type="Script" path="res://scripts/ai/costume.gd" id="3_xcldf"]
+[ext_resource type="Script" path="res://scripts/interaction/interactable.gd" id="4_a0hww"]
+[ext_resource type="Script" path="res://scripts/interaction/talker.gd" id="5_mgekm"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_kd4ab"]
+height = 1.75
+radius = 0.28
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mslfl"]
+size = Vector3(0.7, 1.4, 0.7)
+
+[node name="NightB" type="CharacterBody3D"]
+collision_layer = 16
+collision_mask = 17
+floor_max_angle = 0.8
+floor_snap_length = 0.36
+script = ExtResource("1_g33bn")
+full_name = "the night shift"
+fears_beasts = false
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = SubResource("CylinderShape3D_kd4ab")
+
+[node name="Model" type="Node3D" parent="."]
+
+[node name="NightB" type="Node3D" parent="Model" instance=ExtResource("2_qku38")]
+script = ExtResource("3_xcldf")
+tints = Dictionary[StringName, Color]({
+&"Apron": Color(0.8, 0.8, 0.82, 1),
+&"Belt": Color(0.16, 0.11, 0.08, 1),
+&"Body": Color(0.76, 0.81, 0.92, 1),
+&"Boots": Color(0.2, 0.16, 0.15, 1),
+&"Buns": Color(0.5, 0.36, 0.26, 1),
+&"Eyebrows": Color(0.45, 0.33, 0.25, 1),
+&"Legs": Color(0.76, 0.81, 0.92, 1),
+&"LongSkirt": Color(0.2, 0.2, 0.25, 1),
+&"Shirt": Color(0.42, 0.44, 0.52, 1)
+})
+wears = Array[StringName]([&"Shirt", &"LongSkirt", &"Apron", &"Boots", &"Buns", &"Legs"])
+
+[node name="Interactable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("4_a0hww")
+prompt = "Talk to the night shift"
+reach = 2.0
+needs = 2
+refused = "not like this"
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable"]
+shape = SubResource("BoxShape3D_mslfl")
+
+[node name="Talker" type="Node" parent="."]
+script = ExtResource("5_mgekm")
+talk = "night_hand"

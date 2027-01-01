@@ -26,6 +26,17 @@ map: ashford_block
 at: 22 46
 Two thousand people, one stoplight. The sheriff, the diner, the hotel.
 
+[road mill_road]
+when: case:hollow_creek=closed
+line: 22 46 17 50 12 54
+
+[place mill_row]
+title: Mill Row
+map: mill_row
+when: case:hollow_creek=closed
+at: 12 54
+The old mill district. One building still has its lights on, and it's the one that makes ice.
+
 [place blackwood]
 title: Blackwood yard
 map: blackwood_yard

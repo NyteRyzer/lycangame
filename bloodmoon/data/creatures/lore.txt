@@ -38,8 +38,8 @@ Photograph it. Whatever it does with its face, the eyes come out as two flat coi
 
 [creature vampire]
 title: Vampire
-signs: Bodies without blood. Never seen by day. Has to be asked in.
-Rare this far north. The nights are long enough but there are too few people to hide among.
+signs: Three nights between the burying and the getting up. Two small marks. No use for a mirror. Won't come in without being asked. Gets up from anything but wood.
+Rare this far north. The ones that last are careful, and have a routine, and look after it better than most people look after a house.
 
 [creature witch]
 title: Witch
@@ -58,3 +58,7 @@ Elias Mercer, the hunter's partner for five years. Not killed in 2004. Scratched
 title: Demon
 signs: Sulfur. Burned iron. Somebody who isn't themself, and knows things.
 The hunter has met one. Once was enough.
+
+[page vampire]
+title: Hawthorn
+Lead will put one on the floor and so will a fist. They rise again in less time than it takes to reload. A stake of green hawthorn, while they lie there, is the end of it. What one has made doesn't outlast it. By day they're shut up somewhere dark and can't lift a hand.
